@@ -10,7 +10,7 @@
 //  - POST /api/lead/; on 2xx the card moves to step 2 and GA4 generate_lead fires
 //  - on failure the payload is queued in localStorage and replayed on the next
 //    page view, and the visitor sees retry copy with the phone number
-import { dequeue, enqueue, getAttribution, leadKey, postLead, track } from './attribution';
+import { adsConversion, dequeue, enqueue, getAttribution, leadKey, postLead, track } from './attribution';
 
 const MIN_MS = 3000;
 const SCHEMA_VERSION = '1.0';
@@ -271,6 +271,7 @@ function initCard(card: HTMLElement): void {
       if (!res.ok) throw new Error('lead rejected');
       dequeue(payload);
       track('generate_lead', { reason: String(captured.reason), source_detail: res.source_detail });
+      adsConversion(payload.lead_key);
       show(next);
     } catch {
       // Keep the lead: it is replayed on the next page view. Never tell someone

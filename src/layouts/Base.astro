@@ -9,6 +9,7 @@ import '@/styles/global.css';
 import Header from '@/components/Header.astro';
 import MobileNav from '@/components/MobileNav.astro';
 import Footer from '@/components/Footer.astro';
+import LandingFooter from '@/components/LandingFooter.astro';
 import StickyCta from '@/components/StickyCta.astro';
 import business from '@/data/business.json';
 import { LCP_MAP } from '@/data/photos';
@@ -16,7 +17,7 @@ import { breadcrumbsFor } from '@/data/nav';
 import { HERO_DESKTOP_MEDIA, HERO_MOBILE_MEDIA, heroSources } from '@/lib/images';
 import { getReviews } from '@/lib/reviews';
 import { breadcrumbSchema, businessSchema } from '@/lib/schema';
-import { rebase } from '@/lib/site';
+import { ADS_PHONE, ADS_TEL, rebase } from '@/lib/site';
 import { token } from '@/lib/tokens';
 
 interface Props {
@@ -34,6 +35,11 @@ interface Props {
   confirmMeta?: string[];
   /** A page's own share image (guides: hero or first body image), absolute URL. Overrides `og`. */
   ogImage?: { url: string; width: number; height: number; alt: string };
+  /**
+   * Google Ads landing page (ADR-026): no nav, no menu, a short footer and the
+   * ads tracking number in the chrome. Pair with noindex.
+   */
+  landing?: boolean;
 }
 const {
   title,
@@ -45,6 +51,7 @@ const {
   hasLeadCard = false,
   confirmMeta = [],
   ogImage: pageShare,
+  landing = false,
 } = Astro.props;
 
 const canonical = rebase(path);
@@ -68,10 +75,15 @@ const graph = [
 const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
 
 const gaId = import.meta.env.PUBLIC_GA_ID as string | undefined;
+// Google Ads (ADR-026): the account tag (AW-...) and the lead conversion's
+// send_to (AW-.../label). Both empty until the conversion action exists.
+const gadsId = import.meta.env.PUBLIC_GADS_ID as string | undefined;
+const gadsSendTo = import.meta.env.PUBLIC_GADS_SEND_TO as string | undefined;
+const tagIds = [gaId, gadsId].filter((id): id is string => !!id);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-gads-send-to={gadsId && gadsSendTo ? gadsSendTo : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -120,17 +132,17 @@ const gaId = import.meta.env.PUBLIC_GA_ID as string | undefined;
     <script type="application/ld+json" set:html={jsonLd} />
 
     {
-      gaId && (
-        <script is:inline define:vars={{ gaId }}>
-          // GA4 loads after the page does: nothing third-party in the critical path.
+      tagIds.length > 0 && (
+        <script is:inline define:vars={{ tagIds }}>
+          // GA4 and Google Ads load after the page does: nothing third-party in the critical path.
           window.dataLayer = window.dataLayer || [];
           window.gtag = function () { window.dataLayer.push(arguments); };
           window.gtag('js', new Date());
-          window.gtag('config', gaId);
+          tagIds.forEach(function (id) { window.gtag('config', id); });
           window.addEventListener('load', function () {
             var s = document.createElement('script');
             s.async = true;
-            s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(tagIds[0]);
             document.head.appendChild(s);
           });
         </script>
@@ -139,13 +151,13 @@ const gaId = import.meta.env.PUBLIC_GA_ID as string | undefined;
   </head>
   <body>
     <a href="#main" class="btn btn-primary sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60]">Skip to content</a>
-    <Header />
-    <MobileNav />
+    {landing ? <Header landing phone={ADS_PHONE} tel={ADS_TEL} /> : <Header />}
+    {!landing && <MobileNav />}
     <main id="main" tabindex="-1" class="outline-none">
       <slot />
     </main>
-    <Footer />
-    <StickyCta hasLeadCard={hasLeadCard} />
+    {landing ? <LandingFooter phone={ADS_PHONE} tel={ADS_TEL} /> : <Footer />}
+    <StickyCta hasLeadCard={hasLeadCard} tel={landing ? ADS_TEL : undefined} />
     <script>
       import '@/scripts/botid';
       import '@/scripts/site';

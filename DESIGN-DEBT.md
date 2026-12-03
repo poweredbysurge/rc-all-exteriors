@@ -97,3 +97,7 @@ Carried from the design export, plus the ones the other pages call for:
 ## Hero styles, 2026-11-11 (ADR-024). Fix upstream in the next Mode A export
 
 - **The text hero has a split style.** `PageHero` with a `photo` draws the copy on the left and a 4:3 registry photo on the right from 1024px, under the copy on phones. First use: `/guides/roof-replacement-cost/`. Artboards: none draw a guide hero with a photo.
+
+## Ads landing pages, 2026-12-03 (ADR-026). Not in the artboards
+
+- **`/lp/` pages** use a landing header (logo without a link, call button, no nav or menu) and `LandingFooter` (NAP, credentials, legal links). Sections reuse the offer page's patterns: lead card hero, dark Why us band with cards, checklist with a job photo, steps, fixed review quotes with the rating chip, FAQ, CTA band. No artboard exists for any of it; add one to the next Mode A export if the pages stay.

@@ -12,8 +12,10 @@ interface Props {
   block?: boolean;
   icon?: string;
   class?: string;
+  /** The number "tel" dials. The /lp/ pages pass the ads tracking number (ADR-026). */
+  tel?: string;
 }
-const { to, variant = 'primary', block = false, icon, class: className } = Astro.props;
+const { to, variant = 'primary', block = false, icon, class: className, tel = TEL } = Astro.props;
 const classes = ['btn', `btn-${variant}`, block ? 'btn-block' : 'btn-block-mobile', className];
 ---
 
@@ -24,7 +26,7 @@ const classes = ['btn', `btn-${variant}`, block ? 'btn-block' : 'btn-block-mobil
       <slot />
     </button>
   ) : (
-    <a href={to === 'tel' ? TEL : to} class:list={classes} {...(/^https?:\/\//.test(to) ? { target: '_blank', rel: 'noopener' } : {})}>
+    <a href={to === 'tel' ? tel : to} class:list={classes} {...(/^https?:\/\//.test(to) ? { target: '_blank', rel: 'noopener' } : {})}>
       {icon && <Icon name={icon} size={20} />}
       <slot />
     </a>

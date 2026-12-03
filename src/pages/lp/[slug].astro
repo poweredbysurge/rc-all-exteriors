@@ -1,0 +1,162 @@
+---
+// Google Ads landing pages (ADR-026). Copy: batch-9, one page per ad group
+// theme, all with the same fixed sections so this one template renders them.
+// noindex, no site navigation (Base landing mode), the ads tracking number in
+// every call button, and the H1's town follows the searcher's location
+// (src/scripts/lp-geo.ts). The form is the site's own lead card; its form_id
+// tells the receiver which page the lead came from.
+import Base from '@/layouts/Base.astro';
+import Checklist from '@/components/Checklist.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import Faq from '@/components/Faq.astro';
+import Figure from '@/components/Figure.astro';
+import Hero from '@/components/Hero.astro';
+import Icon from '@/components/Icon.astro';
+import RatingChip from '@/components/RatingChip.astro';
+import ReviewCard from '@/components/ReviewCard.astro';
+import Rich from '@/components/Rich.astro';
+import Section from '@/components/Section.astro';
+import Steps from '@/components/Steps.astro';
+import type { PhotoKey } from '@/data/photos';
+import { blocksOf, faqs, first, getPage, plain, section, type CtaBlock } from '@/lib/copy';
+import { metaFor } from '@/lib/page';
+import { getReviews, quotedReview } from '@/lib/reviews';
+import { faqSchema, serviceSchema } from '@/lib/schema';
+import { ADS_PHONE, ADS_TEL } from '@/lib/site';
+
+interface Variant {
+  serviceType: string;
+  /** The Details photo, beside the list. */
+  photo: PhotoKey;
+  /** One icon per Why us card, in copy order. */
+  icons: string[];
+}
+const VARIANTS: Record<string, Variant> = {
+  'roof-repair': { serviceType: 'Roof Repair', photo: 'chimneyFlashing', icons: ['search', 'file-text', 'check', 'house'] },
+  'roof-replacement': { serviceType: 'Roof Replacement', photo: 'underlaymentCertainteed', icons: ['file-text', 'check', 'shield-check', 'credit-card'] },
+  'woodbridge-roofer': { serviceType: 'Roofing', photo: 'proOnRoof', icons: ['house', 'check', 'file-text', 'layout-grid'] },
+};
+
+export function getStaticPaths() {
+  return ['roof-repair', 'roof-replacement', 'woodbridge-roofer'].map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params as { slug: string };
+const variant = VARIANTS[slug];
+const path = `/lp/${slug}/`;
+const page = getPage(path);
+const meta = metaFor(page);
+const hero = section(page, 'Hero');
+const why = section(page, 'Why us');
+const details = section(page, 'Details');
+const process = section(page, 'Process');
+const proof = section(page, 'Reviews');
+const faq = section(page, 'FAQ');
+const cta = section(page, 'CTA');
+
+const h1 = plain(first(hero, 'h1')!.inline);
+// The call button is built here, not typed in the copy, so it always carries
+// the ads number (business.json adsPhone, else the main number).
+const call: CtaBlock = { type: 'cta', kind: 'secondary', label: `Call or text ${ADS_PHONE}`, href: null, confirm: null };
+const live = (await getReviews()).reviews;
+const reviews = blocksOf(proof, 'review')
+  .map((r) => quotedReview(r.hint, live))
+  .filter((r) => r !== null);
+---
+
+<Base
+  title={meta.title}
+  description={meta.description}
+  path={path}
+  og="service"
+  noindex
+  landing
+  hasLeadCard
+  schema={[serviceSchema({ path, name: h1, serviceType: variant.serviceType, description: meta.description }), faqSchema(faqs(page))]}
+>
+  <Hero
+    path={path}
+    h1={h1}
+    lede={first(hero, 'subhead')!.inline}
+    primary={blocksOf(hero, 'cta').find((c) => c.kind === 'primary') ?? null}
+    secondary={call}
+    trust={first(hero, 'trust')?.items ?? []}
+    formId={`lp-${slug}`}
+    cardFirstOnMobile
+    phone={ADS_PHONE}
+    tel={ADS_TEL}
+    geo
+  />
+
+  <!-- The page's dark band (ADR-006): white cards on the dark surface. -->
+  <Section bg="contrast" name="Why us">
+    <div class="flex flex-col gap-6 lg:gap-10">
+      <h2 class="heading text-center text-h2 text-fg lg:text-left"><Rich inline={first(why, 'h2')!.inline} /></h2>
+      <ul class="m-0 grid list-none grid-cols-1 gap-5 p-0 md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+        {
+          first(why, 'list')!.items.map((item, i) => (
+            <li class="card reveal flex flex-col gap-3" style={`--reveal-i:${i}`}>
+              <Icon name={variant.icons[i] ?? 'check'} size={32} class="text-accent" />
+              {item.title && <h3 class="text-body leading-snug font-semibold text-fg">{item.title}</h3>}
+              <p class="rich text-fg-muted"><Rich inline={item.inline} /></p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </Section>
+
+  <Section bg="surface" name="Details">
+    <div class="grid grid-cols-1 items-start gap-7 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
+      <div class="flex flex-col gap-6">
+        <h2 class="heading text-h2 text-fg"><Rich inline={first(details, 'h2')!.inline} /></h2>
+        <Checklist items={first(details, 'list')!.items} />
+        {blocksOf(details, 'p').map((p) => <p class="rich text-fg-muted"><Rich inline={p.inline} /></p>)}
+      </div>
+      <Figure photo={variant.photo} ratio={4 / 5} sizes="(min-width: 1024px) 480px, 100vw" />
+    </div>
+  </Section>
+
+  <Section bg="muted" name="Process">
+    <div class="flex flex-col gap-6 lg:gap-10">
+      <h2 class="heading text-h2 text-fg"><Rich inline={first(process, 'h2')!.inline} /></h2>
+      <Steps items={first(process, 'steps')!.items} />
+    </div>
+  </Section>
+
+  {
+    reviews.length > 0 && (
+      <Section bg="surface" name="Reviews">
+        <div class="flex flex-col gap-6 lg:gap-10">
+          <div class="flex flex-col items-start gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <h2 class="heading text-h2 text-fg"><Rich inline={first(proof, 'h2')!.inline} /></h2>
+            <RatingChip variant="light" />
+          </div>
+          <div class="grid grid-cols-1 items-start gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+            {reviews.map((review) => <ReviewCard review={review} class="reveal" />)}
+          </div>
+        </div>
+      </Section>
+    )
+  }
+
+  <Section bg="muted" name="FAQ">
+    <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
+      <h2 class="heading text-h2 text-fg"><Rich inline={first(faq, 'h2')!.inline} /></h2>
+      <Faq faqs={blocksOf(faq, 'faq')} />
+    </div>
+  </Section>
+
+  <CtaBand
+    heading={first(cta, 'h2')!.inline}
+    text={first(cta, 'p')?.inline ?? null}
+    primary={blocksOf(cta, 'cta')[0]}
+    formTarget="lead-card"
+    phone={ADS_PHONE}
+    tel={ADS_TEL}
+  />
+</Base>
+
+<script>
+  import '@/scripts/lp-geo';
+</script>

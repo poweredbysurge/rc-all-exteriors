@@ -1,5 +1,19 @@
 # Working order: RC All Exteriors
 
+## 2026-12-03: Google Ads landing pages (ADR-026). Branch `ads-landing-pages`, NOT merged
+
+**Done (on the branch):** three noindex landing pages for the RC search campaign, `/lp/roof-repair/`, `/lp/roof-replacement/`, `/lp/woodbridge-roofer/`, from `copy/batch-9.md` through `src/pages/lp/[slug].astro`. Landing chrome in `Base` (`landing`), `Header` (`landing`), new `LandingFooter`. `adsPhone` in `business.json` with `ADS_PHONE` / `ADS_TEL` falling back to the main number. Town in the H1 from `src/scripts/lp-geo.ts`. Google Ads conversion on lead step 1 when `PUBLIC_GADS_ID` and `PUBLIC_GADS_SEND_TO` are set. `check-integrity` knows the `/lp/` number rule.
+
+**Verified:** the batch-9 copy parses with the site's own parser (all sections, 4 FAQs and 3 review quotes per page). The build is checked on the Vercel preview for the branch, not locally (no `node_modules` in the session that wrote this).
+
+**Open**
+- Sam reviews the preview, then merge to main (goes live; the pages are noindex and unlinked, so only ad clicks reach them).
+- `adsPhone`: the tracking number from the Twilio setup (separate task).
+- `PUBLIC_GADS_ID` and `PUBLIC_GADS_SEND_TO` on Vercel once the website lead conversion action exists in the RC Google Ads account.
+- `GEO` map in `lp-geo.ts`: location IDs from the account after the campaign's locations are loaded.
+
+**Resume:** `npm run build && npm run check`, then `node scripts/serve-static.mjs 4399` and `BASE_URL=http://localhost:4399 npm run check:layout`. Look at each `/lp/` page at 390 and 1440, and `/lp/roof-repair/?area=fairfax` for the H1.
+
 ## 2026-11-13: Brava wording matches the certificate (ADR-025)
 
 **Done:** every Brava credential claim now reads "Brava Cedar Shake Level 1 certified installer" (short) or "Ricardo completed Brava's Cedar Shake Installation Training, Level 1, in May 2026." (long): `business.json` accreditations (footer), `brands.ts` (brand strip title), About list (`copy/batch-2.md`), roof replacement (`batch-1`), Fairfax Station cedar paragraph and the Why us lines (`batch-6/7/8`). Slate and tile certification claims dropped. `ownerCredentials` in `business.json` feeds `hasCredential` on the About Person and every guide author. Build and check pass; JSON-LD parses on About and all 7 guides.

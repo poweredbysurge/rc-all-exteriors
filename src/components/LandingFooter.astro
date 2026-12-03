@@ -1,0 +1,70 @@
+---
+// Ads landing page footer (ADR-026). The same dark surface and NAP block as
+// the site footer, without the service, area and company columns, so the
+// page has no ways off it beyond the legal links. The number is the page's
+// own (the ads one once it exists), and the NAP block keeps data-dni-skip.
+import CredentialBadge from './CredentialBadge.astro';
+import RatingChip from './RatingChip.astro';
+import business from '@/data/business.json';
+import { shingleMaster } from '@/data/brands';
+import { legalLinks } from '@/data/nav';
+import { confirmHtml, decorate } from '@/lib/render';
+import { PHONE, TEL } from '@/lib/site';
+
+interface Props {
+  phone?: string;
+  tel?: string;
+}
+const { phone = PHONE, tel = TEL } = Astro.props;
+const year = new Date().getFullYear();
+const linkRow = 'flex min-h-11 items-center text-body-sm font-medium text-fg-inverse-muted hover:text-fg-inverse hover:underline underline-offset-4';
+---
+
+<footer class="on-dark section-y-quiet gutter relative bg-surface-contrast pb-[calc(100px+84px)] nav:pb-[100px] lg:pb-16">
+  <div class="absolute top-[-1px] left-1/2 -translate-x-1/2 text-accent">
+    <svg aria-hidden="true" width="48" height="20" viewBox="0 0 48 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" class="block">
+      <path d="M2 18 L14 4 L26 18 H46"></path>
+    </svg>
+  </div>
+
+  <div class="container-site">
+    <div class="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between" data-dni-skip="true">
+      <div class="flex flex-col gap-5">
+        <img src="/logos/logo-white.svg" alt="RC All Exteriors" width="119" height="56" loading="lazy" decoding="async" class="block h-14 w-auto self-start" />
+        <p class="text-body-sm text-fg-inverse-muted" data-sm>
+          {business.legalName}<br />
+          {business.serviceAreaLine}<br />
+          <Fragment set:html={decorate(business.hours.display, { linkPhone: false })} />
+        </p>
+        <a href={tel} class="flex min-h-11 items-center self-start text-body font-bold text-fg-inverse hover:underline underline-offset-4" data-dni-skip="true">{phone}</a>
+      </div>
+      <div class="flex flex-col gap-4">
+        <p class="text-body-sm text-fg-inverse-muted" data-sm>
+          {business.licence.label}{' '}
+          {business.licence.number ? <span>#{business.licence.number}</span> : <Fragment set:html={confirmHtml('licence number')} />}
+          <br />
+          {business.accreditations.filter((a) => a !== shingleMaster.claim).join(' · ')}
+        </p>
+        <CredentialBadge size="footer" class="-mt-1" />
+        <RatingChip variant="dark" class="self-start" />
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-fg-inverse/[0.14] pt-6">
+      <ul class="flex flex-wrap gap-x-5">
+        {
+          legalLinks.map((l) => (
+            <li>
+              <a href={l.href} class={linkRow}>
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="text-body-sm font-medium text-fg-inverse-muted" data-sm>
+        &copy; {year} {business.legalName}
+      </p>
+    </div>
+  </div>
+</footer>

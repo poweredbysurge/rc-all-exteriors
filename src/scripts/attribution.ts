@@ -128,6 +128,23 @@ export function track(event: 'generate_lead' | 'lead_qualified', params: Record<
   }
 }
 
+/**
+ * Google Ads lead conversion (ADR-026). Fires only when the build has a
+ * conversion label (PUBLIC_GADS_SEND_TO, written to <html data-gads-send-to>
+ * by Base.astro). The lead key is a random session id, not PII, and doubles as
+ * the transaction id so a replayed submission never counts twice.
+ */
+export function adsConversion(key: string | undefined): void {
+  try {
+    const sendTo = document.documentElement.dataset.gadsSendTo;
+    const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+    if (!sendTo || typeof gtag !== 'function') return;
+    gtag('event', 'conversion', { send_to: sendTo, ...(key ? { transaction_id: key } : {}) });
+  } catch {
+    // swallowed on purpose
+  }
+}
+
 /** Replays submissions whose POST failed on an earlier page view. */
 export async function retryQueue(): Promise<void> {
   for (const payload of readQueue()) {
@@ -136,6 +153,7 @@ export async function retryQueue(): Promise<void> {
       dequeue(payload);
       if (res.ok && payload.step === 1) {
         track('generate_lead', { reason: String(payload.reason ?? ''), source_detail: res.source_detail });
+        adsConversion(typeof payload.lead_key === 'string' ? payload.lead_key : undefined);
       }
     } catch {
       // Still offline or the endpoint is still down. Leave it queued for next time.

@@ -23,6 +23,12 @@ const LIVE = siteTs.match(/export const LIVE = '([^']+)'/)[1];
 const LAUNCH = siteTs.match(/export const LAUNCH = '([^']+)'/)[1];
 const SITE = /export const SITE: string = LIVE/.test(siteTs) ? LIVE : LAUNCH;
 
+// Ads landing pages (/lp/, ADR-026) show the Google Ads tracking number in
+// every call button and in the footer, once business.json has one. Until then
+// they show the main number like every other page.
+const isLanding = (route) => route.startsWith('/lp/');
+const phoneFor = (route) => (isLanding(route) && business.adsPhone?.e164 ? business.adsPhone : business.phone);
+
 if (!existsSync(out)) {
   console.error('No build output. Run: npm run build');
   process.exit(1);
@@ -145,7 +151,7 @@ for (const file of htmlFiles) {
 
   // NAP
   const footer = doc.querySelector('footer');
-  if (footer && !footer.text.includes(business.phone.display)) fail(route, 'footer does not show the business.json phone number');
+  if (footer && !footer.text.includes(phoneFor(route).display)) fail(route, 'footer does not show the business.json phone number');
   if (footer && !footer.querySelector('[data-dni-skip]')) fail(route, 'footer NAP is missing data-dni-skip');
 
   // Content
@@ -245,7 +251,7 @@ for (const p of pages) {
     else if (href.startsWith('#')) {
       if (!p.doc.querySelector(`[id="${href.slice(1)}"]`)) fail(p.route, `in-page link to a missing id: ${href}`);
     } else if (/^(tel:|mailto:)/.test(href)) {
-      if (href.startsWith('tel:') && href !== `tel:${business.phone.e164}`) fail(p.route, `tel link is not the business.json number: ${href}`);
+      if (href.startsWith('tel:') && href !== `tel:${phoneFor(p.route).e164}`) fail(p.route, `tel link is not the business.json number: ${href}`);
     } else if (/^https?:\/\//.test(href)) {
       /* external */
     } else {

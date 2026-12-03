@@ -594,6 +594,10 @@ export const LCP_MAP: Record<string, PhotoKey | 'text'> = {
   '/service-areas/alexandria-va/': 'tanRidge',
   '/service-areas/fairfax-station-va/': 'colonialChimney',
   '/service-areas/arlington-va/': 'newVsOld1',
+  // Ads landing pages (ADR-026): noindex, so they may share a hero with a site page.
+  '/lp/roof-repair/': 'tanRidge',
+  '/lp/roof-replacement/': 'twoStory',
+  '/lp/woodbridge-roofer/': 'colonial',
   // Guides open on a text hero; the H1 is the LCP (ADR-018).
   '/resources/': 'text',
   '/guides/does-insurance-cover-roof-replacement/': 'text',

@@ -27,6 +27,13 @@ export const PHONE = business.phone.display;
 export const TEL = `tel:${business.phone.e164}`;
 export const MAILTO = `mailto:${business.email}`;
 
+// The /lp/ ads landing pages show the Google Ads tracking number, so ad calls
+// are counted once and never mixed with GBP or LSA calls (ADR-026). Until
+// business.json has one, they show the main number.
+const ads = business.adsPhone.e164 ? business.adsPhone : business.phone;
+export const ADS_PHONE = ads.display;
+export const ADS_TEL = `tel:${ads.e164}`;
+
 /** Consent copy version stored with every submission (master prompt section 10). */
 export const CONSENT_TEXT_VERSION = 'sms-consent-2026-10-v1';
 export const CONSENT_TEXT = `Yes, I'd like to receive text messages from ${business.name} about my inquiry, including appointment confirmations and quote updates. Message frequency varies. Msg & data rates may apply. Reply STOP to unsubscribe. Consent is not a condition of purchase. See our Privacy Policy and SMS Terms.`;

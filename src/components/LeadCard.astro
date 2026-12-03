@@ -26,6 +26,9 @@ interface Props {
   sub?: string;
   submitLabel?: string;
   class?: string;
+  /** The number shown and dialed in the card. The /lp/ pages pass the ads tracking number (ADR-026). */
+  phone?: string;
+  tel?: string;
 }
 const {
   formId,
@@ -34,6 +37,8 @@ const {
   sub = 'Two quick steps. We do the rest.',
   submitLabel = 'Book a Free Roof Inspection',
   class: className,
+  phone = PHONE,
+  tel = TEL,
 } = Astro.props;
 
 const isContact = variant === 'contact';
@@ -56,8 +61,8 @@ const step2Panes = ['address', 'roof_age', 'urgency', 'best_time'] as const;
   data-form-id={formId}
   data-variant={variant}
   data-consent-version={CONSENT_TEXT_VERSION}
-  data-phone={PHONE}
-  data-tel={TEL}
+  data-phone={phone}
+  data-tel={tel}
   class:list={['flex w-full flex-col rounded-lg bg-surface px-5 py-6 text-fg shadow-md lg:p-8', className]}
 >
   <!-- Step 1: pane 1 (reason) then pane 2 (contact). One form, so no-JS still works. -->
@@ -154,7 +159,7 @@ const step2Panes = ['address', 'roof_age', 'urgency', 'best_time'] as const;
     </div>
 
     <p class="text-center text-body-sm text-fg-muted" data-sm>
-      Or call or text <a href={TEL} class="font-bold whitespace-nowrap text-accent hover:underline">{PHONE}</a>
+      Or call or text <a href={tel} class="font-bold whitespace-nowrap text-accent hover:underline">{phone}</a>
     </p>
   </form>
 
@@ -255,7 +260,7 @@ const step2Panes = ['address', 'roof_age', 'urgency', 'best_time'] as const;
       What happens next: we confirm a time, inspect the roof, and give you a straight answer with a written estimate if work is needed.
     </p>
     <p class="text-fg">
-      Need us sooner? Call or text <a href={TEL} class="font-bold whitespace-nowrap text-accent hover:underline">{PHONE}</a>.
+      Need us sooner? Call or text <a href={tel} class="font-bold whitespace-nowrap text-accent hover:underline">{phone}</a>.
     </p>
     <div class="flex flex-col">
       <a href="/roof-replacement/" class="link-arrow">Roof replacement <Icon name="arrow-right" size={18} /></a>

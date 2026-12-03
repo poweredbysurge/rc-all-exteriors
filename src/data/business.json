@@ -22,6 +22,11 @@
     "display": "(703) 677-1976",
     "e164": "+17036771976"
   },
+  "adsPhone": {
+    "display": "",
+    "e164": "",
+    "note": "Google Ads tracking number for the /lp/ landing pages (ADR-026). Empty until the number exists; the pages fall back to phone."
+  },
   "email": "Info@rcallexteriors.com",
   "address": {
     "addressLocality": "Woodbridge",

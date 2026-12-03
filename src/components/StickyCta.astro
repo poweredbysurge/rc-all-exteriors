@@ -8,8 +8,10 @@ import { TEL } from '@/lib/site';
 interface Props {
   /** True on pages that carry a lead card: the right button scrolls to it instead of navigating. */
   hasLeadCard?: boolean;
+  /** The /lp/ pages pass the ads tracking number (ADR-026). */
+  tel?: string;
 }
-const { hasLeadCard = false } = Astro.props;
+const { hasLeadCard = false, tel = TEL } = Astro.props;
 ---
 
 <div
@@ -18,7 +20,7 @@ const { hasLeadCard = false } = Astro.props;
   aria-hidden="true"
   inert
 >
-  <a href={TEL} class="btn btn-secondary px-3">
+  <a href={tel} class="btn btn-secondary px-3">
     <Icon name="phone" size={20} />
     Call or text
   </a>
