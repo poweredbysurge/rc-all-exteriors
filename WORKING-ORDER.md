@@ -1,5 +1,28 @@
 # Working order: RC All Exteriors
 
+## 2026-12-03: January pages built behind a flag (ADR-026). Committed, NOT pushed
+
+**Done**
+- Six pages built from `copy/batch-9.md` and `copy/guides-4.md`: `/service-areas/woodbridge-va/`, `/roof-leak-repair/`, `/brava-cedar-shake/`, `/guides/roof-leak-repair-cost/`, `/guides/roof-wind-damage/`, `/guides/brava-vs-cedar-shake/`.
+- `src/data/january-placeholders.ts`: the flag `JANUARY_PAGES_LIVE = false` and eight placeholders, all null. Plain-words list in `PLACEHOLDERS-JANUARY.md`.
+- While the flag is false all six carry `noindex`, are out of the sitemap, and nothing links to them. Checked in the built output.
+- New copy tags `[NEEDS] id` and `[FILL] id` (legend in `copy/batch-9.md`).
+- Lorton, Fairfax and Springfield: Brava "carries a 50-year warranty" now reads "is covered by Brava's Limited Lifetime Warranty" (`copy/batch-5.md`).
+- Gates: build, `npm run check`, `check:layout` pass. `audit:rhythm` prints its usual advisory note on the three long pages (exit 0, same note as the live city pages). Looked at all six at 390 and 1440.
+
+**Open**
+- Eight placeholders wait on Ricardo (one on Surge): see `PLACEHOLDERS-JANUARY.md`.
+- Before Woodbridge is indexable: its title lead matches the homepage title lead, and `check-integrity` will fail on it. Pick which title changes.
+- `/emergency-roof-repair/` and `/roof-leak-repair/` overlap in `copy/SITEMAP.md`. Decide the lanes.
+- Brava "50-year limited warranty" wording is still in `copy/batch-1.md` and `copy/batch-7.md`.
+- `mansardShakeFront` shows a house number and is still on live pages (homepage and city service cards, siding hero, Springfield). The new pages use `mansardShakeYardSign`.
+- Source links (Angi, NWS, Prince William County, Brava) are not added: the copy has no URLs.
+- A keyless local build draws the schematic map, where the "Fairfax Station" label is cut on every city page. Check the real map on a preview deploy.
+
+**Launch day (Dec 18):** set `JANUARY_PAGES_LIVE = true`, then `npm run build && npm run check:production`, look at the hubs and menus, push. Woodbridge stays hidden until `woodbridge-jobs` and `woodbridge-review` are filled.
+
+**Resume:** `npm run build && npm run check`, then `node scripts/serve-static.mjs 4399` and open `http://localhost:4399/roof-leak-repair/`.
+
 ## 2026-11-13: Brava wording matches the certificate (ADR-025)
 
 **Done:** every Brava credential claim now reads "Brava Cedar Shake Level 1 certified installer" (short) or "Ricardo completed Brava's Cedar Shake Installation Training, Level 1, in May 2026." (long): `business.json` accreditations (footer), `brands.ts` (brand strip title), About list (`copy/batch-2.md`), roof replacement (`batch-1`), Fairfax Station cedar paragraph and the Why us lines (`batch-6/7/8`). Slate and tile certification claims dropped. `ownerCredentials` in `business.json` feeds `hasCredential` on the About Person and every guide author. Build and check pass; JSON-LD parses on About and all 7 guides.

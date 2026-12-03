@@ -594,6 +594,10 @@ export const LCP_MAP: Record<string, PhotoKey | 'text'> = {
   '/service-areas/alexandria-va/': 'tanRidge',
   '/service-areas/fairfax-station-va/': 'colonialChimney',
   '/service-areas/arlington-va/': 'newVsOld1',
+  // January pages (ADR-026).
+  '/service-areas/woodbridge-va/': 'newVsOld2',
+  '/roof-leak-repair/': 'chimneyFlashing',
+  '/brava-cedar-shake/': 'mansardShakeYardSign',
   // Guides open on a text hero; the H1 is the LCP (ADR-018).
   '/resources/': 'text',
   '/guides/does-insurance-cover-roof-replacement/': 'text',
@@ -603,6 +607,9 @@ export const LCP_MAP: Record<string, PhotoKey | 'text'> = {
   '/guides/roof-replacement-cost/': 'text',
   '/guides/storm-damage-checklist/': 'text',
   '/guides/gutter-installation-cost/': 'text',
+  '/guides/roof-leak-repair-cost/': 'text',
+  '/guides/roof-wind-damage/': 'text',
+  '/guides/brava-vs-cedar-shake/': 'text',
   '/services/': 'text',
   '/service-areas/': 'text',
   '/warranty/': 'text',

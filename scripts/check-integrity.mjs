@@ -188,7 +188,8 @@ for (const file of htmlFiles) {
   // Guide body images (PAGE-TEMPLATES 4.4, blog and guide images): at least 3 figures in the
   // article, each with alt text and a figcaption.
   if (route.startsWith('/guides/') && route !== '/guides/') {
-    const figures = doc.querySelectorAll('article figure');
+    // A quoted review in the article is a <figure> too (ADR-026); it is not a body image.
+    const figures = doc.querySelectorAll('article figure').filter((fig) => !fig.querySelector('[data-review-text]'));
     if (figures.length < 3) fail(route, `${figures.length} body <figure> images, the guide template needs at least 3`);
     for (const fig of figures) {
       const img = fig.querySelector('img');

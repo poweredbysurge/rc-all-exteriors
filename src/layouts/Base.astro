@@ -11,6 +11,7 @@ import MobileNav from '@/components/MobileNav.astro';
 import Footer from '@/components/Footer.astro';
 import StickyCta from '@/components/StickyCta.astro';
 import business from '@/data/business.json';
+import { isHidden } from '@/data/january-placeholders';
 import { LCP_MAP } from '@/data/photos';
 import { breadcrumbsFor } from '@/data/nav';
 import { HERO_DESKTOP_MEDIA, HERO_MOBILE_MEDIA, heroSources } from '@/lib/images';
@@ -40,13 +41,15 @@ const {
   description,
   path,
   og = 'default',
-  noindex = false,
+  noindex: noindexProp = false,
   schema = [],
   hasLeadCard = false,
   confirmMeta = [],
   ogImage: pageShare,
 } = Astro.props;
 
+// A January page that is built but not live yet is noindex (ADR-026).
+const noindex = noindexProp || isHidden(path);
 const canonical = rebase(path);
 // The business schema keeps the site card; og and twitter take the page's own when it has one.
 const ogImage = rebase(`/og/${og}.jpg`);

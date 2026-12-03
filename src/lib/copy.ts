@@ -8,6 +8,8 @@
 // The parser fails loudly: an unknown tag or a line it cannot place throws at
 // build time with the batch and line number. Silence is the defect.
 
+import { fill, isHidden, januaryServices, redactions } from '@/data/january-placeholders';
+
 // Guides and blog posts (copy/guides-*.md, copy/blog-*.md, ADR-018) use the
 // same format plus four tags.
 const files = import.meta.glob(['../../copy/batch-*.md', '../../copy/guides-*.md', '../../copy/blog-*.md'], {
@@ -74,6 +76,8 @@ export interface ImageBlock {
   type: 'image';
   desc: string;
   confirm: string | null;
+  /** A registry photo key, when the slot came from a filled placeholder ([FILL], ADR-026). */
+  photo?: string;
 }
 export interface FormBlock {
   type: 'form';
@@ -120,6 +124,8 @@ export type Block =
 export interface Section {
   name: string;
   blocks: Block[];
+  /** Set by [NEEDS] while its placeholder is empty: the section is dropped from the page (ADR-026). */
+  hidden?: boolean;
 }
 export interface CopyPage {
   url: string;
@@ -182,6 +188,8 @@ const TAGS = [
   'TABLE',
   'NOTE',
   'CTA',
+  'NEEDS',
+  'FILL',
 ];
 const TAG_RE = new RegExp(`^\\**\\[(${TAGS.join('|')})\\]\\**\\s*(.*)$`);
 
@@ -291,8 +299,21 @@ function parseLinks(body: string): LinksBlock {
   return { type: 'links', links };
 }
 
-function parseBatch(path: string, raw: string): CopyPage[] {
+/** The blocks a filled placeholder adds where its [NEEDS] or [FILL] tag sits: paragraphs, photos, a review. */
+function fillBlocks(id: string): Block[] {
+  const value = fill(id);
+  if (!value) return [];
+  return [
+    ...(value.text ?? []).map((t): Block => ({ type: 'p', inline: parseInline(t) })),
+    ...(value.photos ?? []).map((key): Block => ({ type: 'image', desc: '', confirm: null, photo: key })),
+    ...(value.review ? [{ type: 'review', hint: value.review } as Block] : []),
+  ];
+}
+
+function parseBatch(path: string, source: string): CopyPage[] {
   const batch = path.split('/').pop()!;
+  // Unconfirmed facts the copy states (the Brava job month) read as their safe wording until confirmed (ADR-026).
+  const raw = redactions.reduce((text, r) => text.replaceAll(r.from, r.to), source);
   const lines = raw.split('\n').map((l) => unescape(l.replace(/\s+$/, '')));
   const pages: CopyPage[] = [];
 
@@ -315,6 +336,7 @@ function parseBatch(path: string, raw: string): CopyPage[] {
     page.modified = spec['[MODIFIED]'] ?? null;
     page.shortTitle = spec['[SHORT TITLE]'] ?? null;
     page.summary = spec['[SUMMARY]'] ? parseInline(spec['[SUMMARY]']) : null;
+    page.sections = page.sections.filter((s) => !s.hidden);
     pages.push(page);
     page = null;
   };
@@ -472,6 +494,14 @@ function parseBatch(path: string, raw: string): CopyPage[] {
         case 'CTA':
           blocks.push({ type: 'action', inline: parseInline(body) });
           break;
+        case 'NEEDS':
+          // The section exists only once this placeholder is filled.
+          if (fill(body.trim()) === null) section.hidden = true;
+          else blocks.push(...fillBlocks(body.trim()));
+          break;
+        case 'FILL':
+          blocks.push(...fillBlocks(body.trim()));
+          break;
       }
       return;
     }
@@ -515,6 +545,18 @@ const all: CopyPage[] = Object.entries(files)
   .flatMap(([path, raw]) => parseBatch(path, raw));
 
 const byUrl = new Map(all.map((p) => [p.url, p]));
+
+// The January service pages join the services hub when they go live (ADR-026).
+// The card is the page's own approved subhead, placed after its neighbor.
+for (const s of januaryServices) {
+  const page = byUrl.get(s.href);
+  const roofing = byUrl.get('/services/')?.sections.find((x) => x.name === 'Roofing');
+  if (!page || !roofing || isHidden(s.href)) continue;
+  const subhead = page.sections.flatMap((x) => x.blocks).find((b): b is TextBlock => b.type === 'subhead');
+  const card: CardBlock = { type: 'card', title: s.label, inline: subhead?.inline ?? [], href: s.href, soon: false, template: false };
+  const at = roofing.blocks.findIndex((b) => b.type === 'card' && b.href === s.after);
+  roofing.blocks.splice(at >= 0 ? at + 1 : roofing.blocks.length, 0, card);
+}
 
 export function getPage(url: string): CopyPage {
   const page = byUrl.get(url);

@@ -7,14 +7,15 @@ import Icon from '@/components/Icon.astro';
 import Rich from '@/components/Rich.astro';
 import Section from '@/components/Section.astro';
 import business from '@/data/business.json';
-import { routeByPath } from '@/data/nav';
+import { isLinkable, woodbridgeHref } from '@/data/nav';
 import { blocksOf, first, getPage, section } from '@/lib/copy';
 import { sentenceCase } from '@/lib/text';
 
 const path = '/service-areas/';
 const cities = section(getPage(path), 'Cities');
-const cards = blocksOf(cities, 'card');
-const isLive = (href: string | null) => !!href && (href === '/' || routeByPath.has(href));
+// The Woodbridge card links home until the Woodbridge city page is live (ADR-026).
+const cards = blocksOf(cities, 'card').map((card) => (card.href === '/' ? { ...card, href: woodbridgeHref } : card));
+const isLive = (href: string | null) => !!href && (href === '/' || isLinkable(href));
 ---
 
 <TrustPage path={path} pageType="CollectionPage" skip={['Cities']}>

@@ -18,23 +18,23 @@ import Rich from '@/components/Rich.astro';
 import Section from '@/components/Section.astro';
 import ServiceCard from '@/components/ServiceCard.astro';
 import { BADGE_SECTIONS } from '@/data/brands';
-import { chipLabel, routeByPath, serviceByHref, services } from '@/data/nav';
+import { builtServiceByHref, chipLabel, hiddenServices, isLinkable, serviceByHref, services } from '@/data/nav';
 import { materials, repairOrReplace } from '@/data/roof-replacement';
 import { blocksOf, faqs, first, getPage, plain, section, type ListBlock, type Section as CopySection } from '@/lib/copy';
 import { metaFor } from '@/lib/page';
 import { LCP_MAP, type PhotoKey } from '@/data/photos';
 import { planRhythm, faqSurface } from '@/lib/rhythm';
-import { faqSchema, serviceSchema } from '@/lib/schema';
+import { faqSchema, personSchema, serviceSchema } from '@/lib/schema';
 import { sentenceCase } from '@/lib/text';
 
 export function getStaticPaths() {
-  return services
+  return [...services, ...hiddenServices]
     .filter((s) => s.href !== '/free-roof-inspection/')
     .map((s) => ({ params: { service: s.href.replace(/\//g, '') } }));
 }
 
 const path = `/${Astro.params.service}/`;
-const service = serviceByHref.get(path)!;
+const service = builtServiceByHref.get(path)!;
 const page = getPage(path);
 const meta = metaFor(page);
 const isReplacement = path === '/roof-replacement/';
@@ -86,7 +86,7 @@ const inlineLinks = new Set(
     ),
   ).filter((n) => n.t === 'link').map((n) => (n as { href: string }).href),
 );
-const more = page.internalLinks.filter((href) => href !== '/' && href !== path && !serviceByHref.has(href) && !inlineLinks.has(href) && routeByPath.has(href));
+const more = page.internalLinks.filter((href) => href !== '/' && href !== path && !serviceByHref.has(href) && !inlineLinks.has(href) && isLinkable(href));
 
 const stepMedia = isReplacement ? (['chimneyFlashing', 'proYardSign', 'newDecking', 'mansardShakeYardSign'] as const) : undefined;
 
@@ -96,7 +96,12 @@ const IMAGE_SLOTS: Record<string, PhotoKey[]> = {
   '/roof-replacement/': ['newVsOld2'],
   '/roof-repair/': ['chimneyFlashing'],
   '/certainteed-roofing/': ['colonialFront'],
+  // January pages (ADR-026): the photos the copy names, in its order.
+  '/roof-leak-repair/': ['fsSkylightBefore', 'fsSkylightAfter'],
+  '/brava-cedar-shake/': ['shakeInstall', 'proYardSign'],
 };
+// Pages whose copy names the owner's training carry his Person node, with hasCredential (ADR-025, ADR-026).
+const OWNER_SCHEMA = new Set(['/roof-leak-repair/', '/brava-cedar-shake/']);
 const slotImages = IMAGE_SLOTS[path] ?? [];
 ---
 
@@ -110,6 +115,7 @@ const slotImages = IMAGE_SLOTS[path] ?? [];
   schema={[
     serviceSchema({ path, name: plain(first(hero, 'h1')!.inline), serviceType: service.serviceType, description: meta.description }),
     faqSchema(faqs(page)),
+    OWNER_SCHEMA.has(path) ? personSchema() : null,
   ]}
 >
   <Hero
