@@ -1,5 +1,14 @@
 # Working order: RC All Exteriors
 
+## 2026-12-04: Flat Roof and TPO Repair page (ADR-027)
+
+**Done**
+- New service page `/flat-roof-repair/` from `copy/batch-10.md` (slot 6 of the Nov 18 to Dec 17 month). Hero `flat`, body photos `flatTpo` and `proFlatRoof`. In the services menu and hub after Commercial Roofing. Commercial Roofing's flat roof FAQ links to it.
+- Gates: build and `npm run check`.
+
+**Open**
+- Ricardo's answers (Mario's draft reply, Dec 4): other flat systems, a flat repair job with photos, whether the 60-day repair warranty covers flat roofs, any manufacturer certification, optional price range. Add the job as proof when it arrives.
+
 ## 2026-12-03: January pages built behind a flag (ADR-026). Committed, NOT pushed
 
 **Done**

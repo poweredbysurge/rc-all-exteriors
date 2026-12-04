@@ -110,7 +110,7 @@ FAQ
 
 [FAQ Q] Do you repair flat roofs?
 
-[FAQ A] Yes. Flat roofing systems are part of what we install and repair.
+[FAQ A] Yes. Flat roofing systems are part of what we install and repair. Our [flat roof and TPO repair](/flat-roof-repair/) page covers leaks, seams and standing water.
 
 CTA
 
@@ -291,6 +291,8 @@ Roofing
 [CARD] Metal Roofing \| Long-lasting metal roofs for homes and businesses. \| /metal-roofing/
 
 [CARD] Commercial Roofing \| Flat and low-slope, metal, and shingle roofs for commercial buildings. \| /commercial-roofing/
+
+[CARD] Flat Roof and TPO Repair \| Leaking seams, flashing and standing water on flat roofs, fixed with matching membrane. \| /flat-roof-repair/
 
 [CARD] Skylights \| Leaking skylights repaired or replaced and reflashed. \| /skylights/
 

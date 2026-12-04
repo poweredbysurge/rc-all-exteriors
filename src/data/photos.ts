@@ -584,6 +584,7 @@ export const LCP_MAP: Record<string, PhotoKey | 'text'> = {
   '/certainteed-roofing/': 'colonialFront',
   '/metal-roofing/': 'tanRidge',
   '/commercial-roofing/': 'flatTpo',
+  '/flat-roof-repair/': 'flat',
   '/skylights/': 'twoStory',
   '/windows-doors/': 'mansard',
   '/gutters/': 'colonialChimney',
