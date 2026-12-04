@@ -32,3 +32,15 @@ Six pages are approved for January: `/service-areas/woodbridge-va/`, `/roof-leak
 - The source lines in the guides and the Brava page name Angi, the National Weather Service, Prince William County and Brava without links, because the copy gave no URLs.
 - The wind and leak guides use general RC photos until Ricardo's job photos arrive.
 - The Brava page's opening photo is a shingle roof, picked by the template's rule (ADR-006), because the registry has three usable Brava photos and all three are placed. More Brava photos would fix it.
+
+## Addendum, Dec 4 2026: Ricardo's answers filled
+
+From Ricardo's Dec 4 email, five placeholders are filled in `src/data/january-placeholders.ts`:
+
+- `woodbridge-jobs`: Compass Circle, July 2026, and Southgate Court, November 2023, both full roof replacements. Street names only. Text for now; photos to follow.
+- `woodbridge-review`: Jose Escobar's Google review (November 2026), verbatim from the GBP listing. Ricardo named Jose as the Compass Circle customer. With jobs and review both filled, Woodbridge goes live with the others when `JANUARY_PAGES_LIVE` flips.
+- `woodbridge-neighborhoods`: all seven confirmed.
+- `fairfax-station-date`: October 2022. No review yet.
+- `brava-job-details`: October 2026 confirmed (the "recent job" swap is now off), Annandale, Brava Shake in Natural Cedar, four days, HOA approved Brava and DaVinci, homeowners chose Brava, two Brava roofs in that neighborhood. No review yet.
+
+Still empty: `leak-repair-job` (Ricardo is doing a repair the week of Dec 7), `woodbridge-build-dates` (Surge to verify), `brava-price`. Ricardo gave "$2,300 to $2,800, depends on the size of the house" but not the unit, so it stays out until he confirms it is per square.

@@ -46,21 +46,33 @@ export const placeholders: Placeholder[] = [
     pages: ['/service-areas/woodbridge-va/'],
     missing: '1 or 2 real Woodbridge jobs (street name only, month and year, work done, photos)',
     whileNull: 'The "Recent work in Woodbridge" section is hidden',
-    value: null,
+    value: {
+      // Ricardo, email Dec 4 2026. Photos to follow (Media > Roofing > Roof Replacement > Woodbridge).
+      text: [
+        'In July 2026 we replaced the whole roof on a home on Compass Circle, in the 22191 part of Woodbridge. Jose, the homeowner, left the review below.',
+        'In November 2023 we did a full roof replacement on Southgate Court, in 22193.',
+      ],
+    },
   },
   {
     id: 'woodbridge-review',
     pages: ['/service-areas/woodbridge-va/'],
     missing: 'A Google review from a Woodbridge customer',
     whileNull: 'No review card in "Recent work in Woodbridge"',
-    value: null,
+    value: {
+      // Google review by Jose Escobar (the Compass Circle job), posted November 2026. Verbatim.
+      review: '"They do an excellent job. They are very professional. I highly recommend them!" Jose Escobar, Google review, November 2026',
+    },
   },
   {
     id: 'woodbridge-neighborhoods',
     pages: ['/service-areas/woodbridge-va/'],
     missing: "Ricardo's check of the neighborhood list",
     whileNull: 'Only Lake Ridge and Dale City show, plus the "still in range" line',
-    value: null,
+    value: {
+      // Ricardo, email Dec 4 2026: "The list looks good."
+      list: ['Lake Ridge', 'Dale City', 'Occoquan', 'Belmont Bay', 'Marumsco', 'Rippon Landing', 'Westridge'],
+    },
   },
   {
     id: 'woodbridge-build-dates',
@@ -81,14 +93,23 @@ export const placeholders: Placeholder[] = [
     pages: ['/roof-leak-repair/'],
     missing: 'Month and year of the Fairfax Station skylight job, and a review from that customer',
     whileNull: 'The example shows without a date or a review',
-    value: null,
+    value: {
+      // Ricardo, email Dec 4 2026: October 2022. No review from this customer yet (he can ask).
+      text: ['We finished this job in October 2022.'],
+    },
   },
   {
     id: 'brava-job-details',
     pages: ['/brava-cedar-shake/', '/guides/brava-vs-cedar-shake/'],
     missing: "Month confirmed (we have October 2026), town, Brava color, days on site, the customer's reason for choosing Brava, a review",
     whileNull: 'The job shows as written, with "October 2026" replaced by "a recent job"',
-    value: null,
+    value: {
+      // Ricardo, email Dec 4 2026. October 2026 confirmed. No review yet.
+      text: [
+        'This one is in Annandale, and the roof took four days. A mansard is slow work, because the steep walls take longer than the top. The color is Brava Shake in Natural Cedar.',
+        'Every home in that neighborhood has a real cedar shake roof. The HOA approved Brava and DaVinci as alternatives to cedar, and after looking at the Brava product, the homeowners chose it. We have now put two Brava roofs on in that neighborhood.',
+      ],
+    },
   },
   {
     id: 'brava-price',

@@ -326,3 +326,7 @@ node scripts/generate-og.mjs        # after a hero photo or logo change
 ### Dec 4 2026 (later): repeated photos fixed
 - Done: slot counter bug fixed, two RC flat roof photos added from Drive, 0 pages repeat a photo (ADR-027 addendum). check:production passes.
 - Still open: more flat roof photos requested from Ricardo in the Dec 4 email draft.
+
+### Dec 4 2026 (evening): January copy updated with Ricardo's answers
+- Done: 5 of 8 January placeholders filled (ADR-026 addendum, PLACEHOLDERS-JANUARY.md). Pages still hidden until Dec 18.
+- Waiting: leak repair job and photos, Woodbridge photos, Brava price unit, flat roof answers and photos.
