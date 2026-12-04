@@ -18,6 +18,8 @@ import colonialChimney from '@/assets/photos/rc-colonial-chimney-side.jpg';
 import tanRidge from '@/assets/photos/rc-tan-townhouse-ridge-aerial.jpg';
 import flatTpo from '@/assets/photos/rc-flat-tpo-membrane.jpg';
 import proFlatRoof from '@/assets/photos/rc-ricardo-flat-roof.jpg';
+import flatParapet from '@/assets/photos/rc-flat-tpo-parapet-corner.jpg';
+import flatPipeBoots from '@/assets/photos/rc-flat-membrane-pipe-boots.jpg';
 import proOnRoof from '@/assets/photos/rc-ricardo-on-roof.jpg';
 import proYardSign from '@/assets/photos/rc-ricardo-front-yard-sign.jpg';
 import redRidge from '@/assets/photos/rc-red-shingle-ridge-aerial.jpg';
@@ -141,6 +143,22 @@ export const photos = {
     caption: 'Flat roof, white TPO membrane',
     job: 'Commercial',
     position: 'center 60%',
+    town: null,
+  },
+  flatParapet: {
+    src: flatParapet,
+    alt: 'White TPO membrane turned up and fastened at a parapet wall corner, installed by RC All Exteriors',
+    caption: 'Flat roof, TPO flashed up a parapet wall',
+    job: 'Commercial',
+    position: 'center 55%',
+    town: null,
+  },
+  flatPipeBoots: {
+    src: flatPipeBoots,
+    alt: 'Flat roof membrane with flashed pipe boots and a roof vent, beside a shingle roof, installed by RC All Exteriors',
+    caption: 'Flat roof, pipe boots and vent flashed into the membrane',
+    job: 'Commercial',
+    position: 'center 45%',
     town: null,
   },
   proFlatRoof: {

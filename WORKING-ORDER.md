@@ -321,3 +321,8 @@ node scripts/generate-og.mjs        # after a hero photo or logo change
 
 - Repo seeded from the workspace: `design/` (Gate A export, 27 artboards, padding amended), `copy/` (5 batches + SITEMAP), `brand/`, `adr/ADR-002`, master prompt v1.2, Mode B prompt, photo selects, README, CLAUDE.md.
 - `GATE-A.md` signed by Sam 2026-10-07, four decisions approved as written. `design/` is read-only.
+
+
+### Dec 4 2026 (later): repeated photos fixed
+- Done: slot counter bug fixed, two RC flat roof photos added from Drive, 0 pages repeat a photo (ADR-027 addendum). check:production passes.
+- Still open: more flat roof photos requested from Ricardo in the Dec 4 email draft.

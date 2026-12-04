@@ -26,7 +26,7 @@ import ServiceCard from '@/components/ServiceCard.astro';
 import StatStrip from '@/components/StatStrip.astro';
 import { fill } from '@/data/january-placeholders';
 import { chipLabel, isLinkable, liveCities, woodbridgeCity, woodbridgeHref } from '@/data/nav';
-import type { PhotoKey } from '@/data/photos';
+import { LCP_MAP, type PhotoKey } from '@/data/photos';
 import { asTitled } from '@/lib/blocks';
 import { blocksOf, faqs, first, getPage, maybeSection, plain, section } from '@/lib/copy';
 import { metaFor } from '@/lib/page';
@@ -109,9 +109,12 @@ const quoted = reviewSlot ? quotedReview(reviewSlot, (await getReviews()).review
 // A card photo that is already in the proof block gives way, so no photo shows twice.
 // Woodbridge (ADR-026) takes the yard-sign frame of the same roof: the front
 // frame shows the house number, and no new page shows one.
-const SERVICE_PHOTOS: PhotoKey[] = [name === 'Woodbridge' ? 'mansardShakeYardSign' : 'mansardShakeFront', 'chimneyFlashing', 'twoStoryWalk', 'colonialGarage'].map((k) =>
-  proofKeys.includes(k as PhotoKey) ? 'twoStory' : k,
-) as PhotoKey[];
+// The stand-in is never the page's hero photo either.
+const cardBase: PhotoKey[] = [name === 'Woodbridge' ? 'mansardShakeYardSign' : 'mansardShakeFront', 'chimneyFlashing', 'twoStoryWalk', 'colonialGarage'];
+const standIns = (['twoStory', 'colonialChimney', 'redRidge', 'crewRidgeCap'] as PhotoKey[]).filter(
+  (k) => !proofKeys.includes(k) && LCP_MAP[Astro.url.pathname] !== k && !cardBase.includes(k),
+);
+const SERVICE_PHOTOS: PhotoKey[] = cardBase.map((k) => (proofKeys.includes(k) ? standIns.shift() ?? k : k));
 // Woodbridge (ADR-026): the copy has its own neighborhoods section. Until Ricardo
 // checks the list (placeholder woodbridge-neighborhoods) only the two names the
 // rest of the page already relies on show, with the copy's "still in range" line.

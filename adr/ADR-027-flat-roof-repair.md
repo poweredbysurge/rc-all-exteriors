@@ -23,3 +23,13 @@ The Nov 18 to Dec 17 billing month promised 6 pieces. Five went live on Nov 11 (
 ## Addendum, Dec 4 (later): copy redone with surge-copy-max
 
 Draft 1 skipped the surge-copy-max skill and the Copy for Review doc template. It was rewritten the same day with the skill (drafts 2 to 4, fresh-grader scores 67 then 78, last fixes applied after the second loop) and delivered as "draft, pending facts" in the client doc "RC All Exteriors | December 2026 | Flat Roof and TPO Repair + What We Need From You". H1 is now "Flat Roof Repair in Northern Virginia: TPO and EPDM", the title tag "Flat Roof Repair in Northern Virginia | RC All Exteriors". Drain clearing was cut until Ricardo confirms it. Fact ledger: copy/batch-10-ledger.md.
+
+## Addendum, Dec 4 2026: no photo shows twice on a page
+
+Mario saw the TPO drain photo four times on /flat-roof-repair/. Cause: BlockFlow counts [IMAGE] slots per section, so every section with a slot took the first slot photo, and the opening companion photo could pick that same photo too.
+
+- `[service].astro` now hands each section the slots after the ones earlier sections used (`slotOffset`).
+- `planRhythm` takes `exclude`, and the opening photo never repeats a slot photo (or, on /roof-replacement/, a material card or process step photo).
+- Two unused RC photos from Drive (Media > Roofing > Commercial and Flat Roofing) added: `flatParapet` (TPO at a parapet corner) and `flatPipeBoots` (flashed pipe boots and vent). No AI images were needed.
+- The same check found four older repeats, now fixed: home (process step 1 now `redRidge`), /roof-replacement/, /certainteed-roofing/ (slot now `colonialChimney`), Springfield (stand-in card photo never matches the hero).
+- A site-wide scan of the build shows 0 pages with a repeated photo.

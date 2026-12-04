@@ -55,7 +55,21 @@ const bandAfter = stepsIndex >= 0 && stepsIndex < body.length - 1 ? stepsIndex :
 // Surface rhythm and the opening photo (ADR-006). Sections that carry an
 // attached quiet sub-band on roof replacement stay light so the pair matches.
 const avoid = isReplacement ? body.map((s, i) => (s.name === 'Signs' || /included/i.test(s.name) ? i : -1)).filter((i) => i >= 0) : [];
-const { plans: plan, bandAfterFaq } = planRhythm(body, { route: path, heroPhoto: LCP_MAP[path] ?? null, bandAfter, tailLights: faqSection ? 1 : 0, offset: 1, job: path === '/commercial-roofing/' || path === '/flat-roof-repair/' ? 'Commercial' : 'Roof replacement', avoid });
+// Real photos for the copy's [IMAGE] slots, in order, where the subject exists
+// (2026-10-19 photos). Slots with no matching photo stay as labeled gaps.
+const IMAGE_SLOTS: Record<string, PhotoKey[]> = {
+  '/roof-replacement/': ['newVsOld2'],
+  '/roof-repair/': ['chimneyFlashing'],
+  '/certainteed-roofing/': ['colonialChimney'],
+  // Flat roof repair (ADR-027): RC's own flat roof jobs.
+  '/flat-roof-repair/': ['flatTpo', 'proFlatRoof'],
+  // January pages (ADR-026): the photos the copy names, in its order.
+  '/roof-leak-repair/': ['fsSkylightBefore', 'fsSkylightAfter'],
+  '/brava-cedar-shake/': ['shakeInstall', 'proYardSign'],
+};
+// Pages whose copy names the owner's training carry his Person node, with hasCredential (ADR-025, ADR-026).
+const OWNER_SCHEMA = new Set(['/roof-leak-repair/', '/brava-cedar-shake/']);
+const { plans: plan, bandAfterFaq } = planRhythm(body, { route: path, heroPhoto: LCP_MAP[path] ?? null, bandAfter, tailLights: faqSection ? 1 : 0, offset: 1, exclude: [...(IMAGE_SLOTS[path] ?? []), ...(path === '/roof-replacement/' ? (['colonialFront', 'flatTpo', 'chimneyFlashing', 'proYardSign', 'newDecking', 'mansardShakeYardSign'] as PhotoKey[]) : [])], job: path === '/commercial-roofing/' || path === '/flat-roof-repair/' ? 'Commercial' : 'Roof replacement', avoid });
 const bgOf = (i: number) => plan[i].bg;
 const faqBg = faqSurface(plan);
 const relatedBg = faqSection ? (faqBg === 'surface' ? 'muted' : 'surface') : faqSurface(plan);
@@ -90,21 +104,10 @@ const more = page.internalLinks.filter((href) => href !== '/' && href !== path &
 
 const stepMedia = isReplacement ? (['chimneyFlashing', 'proYardSign', 'newDecking', 'mansardShakeYardSign'] as const) : undefined;
 
-// Real photos for the copy's [IMAGE] slots, in order, where the subject exists
-// (2026-10-19 photos). Slots with no matching photo stay as labeled gaps.
-const IMAGE_SLOTS: Record<string, PhotoKey[]> = {
-  '/roof-replacement/': ['newVsOld2'],
-  '/roof-repair/': ['chimneyFlashing'],
-  '/certainteed-roofing/': ['colonialFront'],
-  // Flat roof repair (ADR-027): RC's own flat roof jobs.
-  '/flat-roof-repair/': ['flatTpo', 'proFlatRoof'],
-  // January pages (ADR-026): the photos the copy names, in its order.
-  '/roof-leak-repair/': ['fsSkylightBefore', 'fsSkylightAfter'],
-  '/brava-cedar-shake/': ['shakeInstall', 'proYardSign'],
-};
-// Pages whose copy names the owner's training carry his Person node, with hasCredential (ADR-025, ADR-026).
-const OWNER_SCHEMA = new Set(['/roof-leak-repair/', '/brava-cedar-shake/']);
 const slotImages = IMAGE_SLOTS[path] ?? [];
+// Each section's [IMAGE] slots continue where the previous section's left off,
+// so two slots on one page never show the same photo (ADR-027 addendum).
+const slotOffset = (i: number) => body.slice(0, i).reduce((n, s) => n + blocksOf(s, 'image').length, 0);
 ---
 
 <Base
@@ -138,7 +141,7 @@ const slotImages = IMAGE_SLOTS[path] ?? [];
             section={inc.section}
             bg={bgOf(i)}
             photo={plan[i].photo}
-            images={blocksOf(s, 'image').length ? slotImages : undefined}
+            images={blocksOf(s, 'image').length ? slotImages.slice(slotOffset(i)) : undefined}
             badge={BADGE_SECTIONS[path] === s.name}
             eyebrow={isReplacement && /included/i.test(s.name) ? 'What is included' : undefined}
             media={blocksOf(s, 'steps').length && /process/i.test(s.name) ? (stepMedia as never) : undefined}
