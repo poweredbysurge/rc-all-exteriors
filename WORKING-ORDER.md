@@ -5,6 +5,7 @@
 **Done**
 - New service page `/flat-roof-repair/` from `copy/batch-10.md` (slot 6 of the Nov 18 to Dec 17 month). Hero `flat`, body photos `flatTpo` and `proFlatRoof`. In the services menu and hub after Commercial Roofing. Commercial Roofing's flat roof FAQ links to it.
 - Gates: build and `npm run check`.
+- Copy redone later the same day with surge-copy-max (draft 4, ledger in copy/batch-10-ledger.md), shipped as draft pending facts.
 
 **Open**
 - Ricardo's answers (Mario's draft reply, Dec 4): other flat systems, a flat repair job with photos, whether the 60-day repair warranty covers flat roofs, any manufacturer certification, optional price range. Add the job as proof when it arrives.

@@ -1,4 +1,4 @@
-Written Dec 4, 2026 by Surge with surge-copy-max (workspace: clients/rc-all-exterior/copy-pipeline/website-copy-batch-10-flat-roof.md). Billing month Nov 18 to Dec 17, 2026, slot 6. Published under the RC publish-first rule (ADR-023, ADR-027). No [CONFIRM] placeholders in page copy. Facts still owed by Ricardo are listed in the workspace file and are left out of the page, not guessed.
+Written Dec 4, 2026 by Surge with surge-copy-max, draft 4 (replaces the Dec 4 draft 1, which skipped the skill). Billing month Nov 18 to Dec 17, 2026, slot 6. Published under the RC publish-first rule (ADR-023, ADR-027). No [CONFIRM] placeholders in page copy. Facts still owed by Ricardo are left out of the page, not guessed, and are listed in the client doc "RC All Exteriors | December 2026 | Flat Roof and TPO Repair + What We Need From You" (Documents folder).
 
 # RC All Exteriors Website Copy: Batch 10
 
@@ -22,11 +22,11 @@ Value
 
 [META TITLE]
 
-Flat Roof and TPO Repair in Northern Virginia \| RC
+Flat Roof Repair in Northern Virginia \| RC All Exteriors
 
 [META DESCRIPTION]
 
-Flat roof and TPO repair for homes and commercial buildings in Woodbridge and Northern Virginia. We trace the leak, show you photos and give a written price.
+Flat roof repair in Woodbridge and Northern Virginia. We find the leaking seam, flashing or drain and fix it with matching TPO or EPDM. Free inspection.
 
 [SCHEMA]
 
@@ -34,9 +34,9 @@ Service (serviceType: Flat Roof Repair, areaServed: Northern Virginia) · FAQPag
 
 Hero
 
-[H1] Flat Roof and TPO Repair in Northern Virginia
+[H1] Flat Roof Repair in Northern Virginia: TPO and EPDM
 
-[SUBHEAD] Leaks, open seams, standing water and worn flashing on flat and low-slope roofs, for homes and commercial buildings. We find where the water gets in and fix that spot.
+[SUBHEAD] Water sits on a flat roof until it finds the weakest seam. A Class A licensed roofer finds that spot and repairs it with matching membrane, with a written price before any work starts.
 
 [CTA PRIMARY] Book a Free Roof Inspection
 
@@ -46,56 +46,105 @@ Hero
 
 Intro
 
-[P] We repair flat and low-slope roofs in Woodbridge and across Northern Virginia: TPO and EPDM membranes on porches, additions, rowhouse rear roofs, offices, stores and warehouses. The inspection is free and you get a written price before any work starts.
+[P] RC All Exteriors, run by Ricardo Castro, in roofing since 2014, repairs flat and low-slope roofs in Woodbridge and across Northern Virginia. That covers TPO and EPDM roofs on porches, additions, rowhouse rear roofs and commercial buildings. The inspection is free.
 
-[P] A flat roof doesn't shed water the way a pitched roof does. Water sits, finds the weakest seam or flashing edge, and runs under the membrane before it shows on a ceiling.
+[P] Maybe it's a stain on the ceiling under the porch roof, or a puddle up top that never seems to dry. You want to know where the water gets in, and whether this is a repair or a new roof.
 
-[P] Most flat roof leaks are a repair, not a new roof, when they're caught early. If water is coming in right now, call (703) 677-1976. We tarp first and repair after.
+[P] If water is coming in right now, call (703) 677-1976. We tarp first and repair after, and we answer emergency calls after hours. See [emergency roof repair](/emergency-roof-repair/).
 
-Where flat roofs leak
+Why flat roofs leak
 
-[H2] Where flat roofs leak
+[H2] Why flat roofs leak where they do
 
-[P] A flat roof leak almost always starts at a joint, an edge or a low spot, not in the middle of a sound sheet of membrane. These are the places we check first:
+[P] A pitched roof sheds water in seconds. A flat roof holds it, so every rain tests the seams, the edges and the drains. Those are the first places we check.
 
 [LIST]
 
-- Seams. A TPO roof is made of sheets joined by heat welding. Sun, heat and cold work those welds loose over the years, and a seam that opens lets water run under the membrane.
-- Flashing. Where the roof meets a wall, a parapet, a curb, a skylight or a vent pipe, the membrane turns up and is sealed. Those edges pull away as the metal and the membrane expand and shrink at different rates.
-- Drains and scuppers. A clogged drain or gutter outlet backs water up onto the roof and into every weak spot.
-- Ponding water. Water still standing 48 hours after a rain wears the membrane faster and finds any seam or patch that isn't sealed.
-- Punctures. Foot traffic, dropped tools, fallen branches and hail can cut or puncture a membrane.
+- Seams. A TPO roof is sheets of membrane joined by heat welding. Summer heat and winter cold work those welds, and an open seam lets water run under the membrane.
+- Flashing. Where the roof turns up a wall, a parapet, an HVAC curb or a vent pipe, the membrane is sealed to it. That edge pulls away as the metal and the membrane expand and shrink at different rates.
+- Drains and scuppers. Leaves and grit clog them, and the water backs up into every weak spot.
+- Ponding. Water still sitting 48 hours after a rain wears the membrane and works into any seam that isn't sealed.
+- Punctures. Foot traffic, dropped tools, branches and hail cut or puncture a membrane.
 
-[P] On a commercial building, add rooftop units. HVAC curbs and their service traffic are a common source of punctures and lifted flashing.
+[P] Leave it, and the water doesn't stay where it got in. It runs under the membrane, soaks the insulation and the deck, and shows up on a ceiling somewhere else. Wet insulation is what turns a seam repair into a section of new roof.
 
-What a flat roof repair looks like
+[P] Older rowhouses in [Alexandria](/service-areas/alexandria-va/) often have a flat rear roof behind the pitched front. In the Parker-Gray historic district, flat and low-slope roofs are not reviewed by the Board of Architectural Review, so a repair there doesn't wait on a hearing.
 
-[H2] What a flat roof repair looks like
+Why patches fail
+
+[H2] Why a sealant patch doesn't last on a membrane roof
 
 [IMAGE] Flat roof, white TPO membrane with a drain
 
-[P] The fix has to match the roof. A TPO membrane is repaired with new TPO heat welded onto the old sheet, so the patch fuses with the roof instead of sitting on top of it. Caulk and a can of roof sealant over a TPO seam usually buy a few weeks, then the leak comes back.
+[P] A TPO membrane is repaired with new TPO heat welded onto the old sheet. The patch fuses with the roof instead of sitting on top of it.
 
-[P] An EPDM rubber roof is repaired with EPDM patches and seam tape made for it. Mixing products from different systems is one of the most common reasons a flat roof patch fails.
+[P] Roof cement or sealant smeared over a TPO seam doesn't bond to the membrane. The seam keeps moving under it, and the leak comes back.
 
-[IMAGE] On site, flat roof installation
+[P] An EPDM rubber roof gets EPDM patches and seam tape made for it. We repair each roof with its own system, never a mix.
 
-How we repair a flat roof
+How we repair it
 
 [H2] How we repair a flat roof
 
 [STEPS]
 
-1. We find the source. Ricardo walks the roof, checks the seams, flashing and drains, and traces the water to where it gets in. You get photos of what we find.
-2. You get a written price. The repair plan lists the work and the materials. We don't quote flat roof repairs online, because the fix depends on what we find.
-3. We repair it with matching materials. Heat-welded TPO patches and seams, new flashing at walls and curbs, EPDM patches on rubber roofs, and cleared drains where water is backing up.
-4. We check the repair. Seams and patches are checked once the work is done, and you get photos of the finished repair.
+1. We find the source. Ricardo walks the roof and traces the water to where it gets in. You get photos of what we find.
+2. You get a written price. The repair plan lists the work and the materials, because the fix depends on what we find.
+3. We repair it with matching materials. Heat-welded TPO patches and seams, new flashing at walls and curbs and EPDM patches on rubber roofs.
+4. We check it and show you. Seams and patches are checked once the work is done. You get photos of the finished repair.
 
-What flat roof repairs cost
+Proof
+
+[H2] Flat roofs we've worked on
+
+[IMAGE] On site, flat roof installation
+
+[P] On Duke Street in Old Town Alexandria, we replaced a worn roof, rebuilt the roof beams underneath and installed a full TPO flat roof system. Ricardo ran the job from quote to sign-off.
+
+[P] The photos on this page are RC's own flat roof jobs, not stock images.
+
+What you get
+
+[H2] What's included in a flat roof repair
+
+[LIST]
+
+- A free inspection with photos of where the water gets in.
+- A written repair price before any work starts.
+- Repairs in the same membrane as your roof: TPO welded to TPO, EPDM to EPDM.
+- New flashing at walls, curbs and pipes where the old seal has failed.
+- A tarp first, if water is coming in and the repair has to wait for dry weather.
+- Photos of the finished repair.
+
+[P] Not included: interior repairs like ceiling tiles, drywall and paint. We tell you what we saw so your contractor or your insurer knows.
+
+Doubts
+
+[H2] The worries we hear most
+
+[P] "You'll tell me I need a whole new roof." If a repair will do, we say so and quote the repair. A customer wrote in December 2025: "Fixed my roof, didn't try to sell me a bunch of stuff I didn't need."
+
+[P] When the membrane is worn out everywhere, we show you the photos and explain why a patch won't hold. The decision stays yours.
+
+[P] "The price will change once you're up there." You get the written price first. If we open the roof and find wet insulation we couldn't see, you see it and its price before we go further.
+
+[P] "Roof work will shut down my business." It doesn't have to. After-hours and weekend work is available for commercial buildings, and we provide a certificate of insurance on request.
+
+Who stands behind it
+
+[H2] Who stands behind the repair
+
+[P] Ricardo Castro, the owner, has worked in roofing since 2014 and spent years with a major roofing supplier before starting RC All Exteriors in 2025. He inspects, quotes and signs off on every job himself.
+
+[P] RC All Exteriors is a Virginia Class A Contractor, license 2705196138, and BBB Accredited.
+
+[REVIEW] "His communication, initial quote, installation, crew onsite, follow-up, and every interaction were incredibly professional and kind." Megan Hawkins, Google review, September 2026
+
+Cost
 
 [H2] What flat roof repairs cost
 
-[P] Published national numbers give you a starting point. These ranges come from [Fixr's flat roof repair cost guide](https://www.fixr.com/resources/how-to-repair-a-flat-roof), updated January 2026. They are national averages, not our prices.
+[P] Published national figures give you a starting point. These ranges come from [Fixr's flat roof repair cost guide](https://www.fixr.com/resources/how-to-repair-a-flat-roof), updated January 2026. They are national averages, not our prices.
 
 [TABLE]
 | Repair | National range (Fixr, Jan 2026) |
@@ -103,29 +152,21 @@ What flat roof repairs cost
 | Seam repair | $200 to $1,000 |
 | Flashing repair | $200 to $750 |
 | Drain repair | $70 to $500 |
+| Fixing water pooling | $70 to $750 |
+| Leak repair, by severity | $150 to $4,000 |
 | Repair priced by area | $2 to $10 per square foot |
 
-[P] What moves the price: how long the water has been getting in, whether the insulation or decking under the membrane is wet, how easy the roof is to reach, and how many spots need work. You get our written price after the inspection.
+[P] What moves your price: how long the water has been getting in, whether the insulation or deck under the membrane is wet, how easy the roof is to reach, and how many spots need work.
 
 [NOTE] National averages from a third-party cost guide, shown for planning only. Your price depends on your roof and comes in writing after the inspection.
 
 Repair or replace
 
-[H2] Repair or replace a flat roof?
+[H2] When a flat roof needs replacing instead
 
-[P] Repair is the right call when the leak comes from one or a few spots and the membrane is sound around them. Seams, flashing, punctures and drains are all repairs.
+[P] A repair is the right call when the leak comes from one or a few spots and the membrane around them is sound. Seams, flashing, punctures and drains are repairs.
 
-[P] Replacement starts to make sense when the membrane is worn or shrinking across the whole roof, the insulation under it is soaked, or the leaks keep moving to new spots after each repair. If that's what we see, we say so and show you why. The decision stays yours.
-
-[P] If replacement is the answer, our [commercial roofing](/commercial-roofing/) page covers new flat roofs for businesses, and [roof replacement](/roof-replacement/) covers homes.
-
-Who does the work
-
-[H2] Who stands behind the repair
-
-[P] Ricardo Castro, the owner, has worked in roofing since 2014. He inspects and quotes every job and signs off on it. RC All Exteriors is a Virginia Class A Contractor, license 2705196138, BBB Accredited, and fully licensed and insured.
-
-[P] For property managers and business owners, we provide a certificate of insurance on request and can schedule work after hours or on weekends so your business keeps running.
+[P] Replacement starts to make sense when the membrane is worn across the whole roof, the insulation is soaked, or the leaks keep moving after each repair. Our [commercial roofing](/commercial-roofing/) page covers new flat roofs for businesses, and [roof replacement](/roof-replacement/) covers homes. For shingle roofs, see [roof repair](/roof-repair/) and our guide, [roof repair or replacement?](/guides/roof-repair-or-replacement/)
 
 FAQ
 
@@ -133,36 +174,32 @@ FAQ
 
 [FAQ Q] Can a leaking flat roof be repaired instead of replaced?
 
-[FAQ A] Yes, most of the time. If the membrane is in good shape and the water comes in at a seam, a flashing edge, a puncture or a drain, a repair fixes it. Replacement makes sense when the membrane is worn across the whole roof or the insulation under it is soaked.
+[FAQ A] Yes, when the membrane is sound and the water comes in at a seam, a flashing edge, a puncture or a drain. Replacement makes sense when the membrane is worn across the whole roof or the insulation under it is soaked through.
 
 [FAQ Q] How do you repair a TPO roof?
 
-[FAQ A] With new TPO heat welded to the existing membrane. The area is cleaned, a TPO patch or flashing piece is welded over the damage, and the edges are checked. Sealant alone over a TPO seam is a short-term fix.
+[FAQ A] With new TPO heat welded to the existing membrane. We clean the area, weld a TPO patch or flashing piece over the damage and check the edges. Sealant alone over a TPO seam is short-term, because it doesn't bond to the membrane.
 
 [FAQ Q] Is standing water on a flat roof a problem?
 
-[FAQ A] If it's gone within a day or two after rain, it's normal. Water still there 48 hours later is called ponding, and it wears the membrane and finds weak seams. It usually comes from a clogged drain or a low spot in the deck.
+[FAQ A] It is when it's still there 48 hours after rain. That's called ponding, and it wears the membrane faster and works into weak seams. Water that's gone within a day or two is normal. Ponding usually comes from a clogged drain or a low spot in the deck, and both can be fixed.
 
-[FAQ Q] Do you repair flat roofs on houses, or only commercial buildings?
+[FAQ Q] Do you repair flat roofs on houses, or only on commercial buildings?
 
-[FAQ A] Both. We repair flat and low-slope sections on homes, like porches, additions and rowhouse rear roofs, and flat roofs on offices, stores and warehouses.
-
-[FAQ Q] Can you work around our business hours?
-
-[FAQ A] Yes. After-hours and weekend work is available. Tell us your hours and we'll plan the repair around them.
+[FAQ A] Both. We repair flat and low-slope roofs on homes, like porches, additions and rowhouse rear roofs, and on commercial buildings. The repair is the same membrane work either way, and Ricardo inspects and quotes both kinds himself. The inspection is free.
 
 [FAQ Q] Will insurance pay for a flat roof repair?
 
-[FAQ A] It can, when a storm caused the damage, like hail punctures or wind lifting the membrane. Wear from age usually isn't covered. Our [insurance claims](/insurance-claims/) page explains how a claim works in Virginia.
+[FAQ A] It can, when a storm caused the damage, like hail punctures or wind lifting the membrane at an edge. Wear from age usually isn't covered, and a repair under your deductible pays nothing. Our [insurance claims](/insurance-claims/) page explains how a claim works.
 
 CTA
 
 [H2] Find the leak before the next rain finds it
 
-[P] Tell us what you're seeing on the roof or the ceiling. We come out, trace the water and give you a written repair price. Call or text (703) 677-1976.
+[P] Every rain sends more water under the membrane. Tell us what you're seeing, and we come out, trace the water and give you a written repair price. Call or text (703) 677-1976.
 
 [CTA PRIMARY] Book a Free Roof Inspection
 
 [CTA SECONDARY] Call or text (703) 677-1976
 
-Internal links on this page: /commercial-roofing/ · /roof-repair/ · /emergency-roof-repair/ · /roof-replacement/ · /insurance-claims/ · /storm-damage-roof-repair/
+Internal links on this page: /emergency-roof-repair/ · /service-areas/alexandria-va/ · /commercial-roofing/ · /roof-replacement/ · /roof-repair/ · /guides/roof-repair-or-replacement/ · /insurance-claims/

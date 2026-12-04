@@ -19,3 +19,7 @@ The Nov 18 to Dec 17 billing month promised 6 pieces. Five went live on Nov 11 (
 
 - When Ricardo answers, add his flat roof job as a proof paragraph under "What a flat roof repair looks like" and, if he confirms it, the repair warranty line.
 - The commercial page and this page both mention flat roofs. Watch Search Console for the two swapping on "flat roof repair" queries.
+
+## Addendum, Dec 4 (later): copy redone with surge-copy-max
+
+Draft 1 skipped the surge-copy-max skill and the Copy for Review doc template. It was rewritten the same day with the skill (drafts 2 to 4, fresh-grader scores 67 then 78, last fixes applied after the second loop) and delivered as "draft, pending facts" in the client doc "RC All Exteriors | December 2026 | Flat Roof and TPO Repair + What We Need From You". H1 is now "Flat Roof Repair in Northern Virginia: TPO and EPDM", the title tag "Flat Roof Repair in Northern Virginia | RC All Exteriors". Drain clearing was cut until Ricardo confirms it. Fact ledger: copy/batch-10-ledger.md.
