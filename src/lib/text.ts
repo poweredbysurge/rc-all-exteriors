@@ -38,6 +38,8 @@ const KEEP = [
   'GAF',
   'Owens Corning',
   'HOA',
+  'TPO',
+  'EPDM',
 ];
 
 export function sentenceCase(input: string): string {
