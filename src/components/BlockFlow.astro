@@ -78,7 +78,8 @@ let image = 0;
             </a>
           ) : null;
         case 'image': {
-          const key = images[image++];
+          // A slot from a filled placeholder names its own registry photo (ADR-026).
+          const key = block.photo ? (block.photo as PhotoKey) : images[image++];
           return key ? (
             <Figure photo={key} ratio={3 / 2} sizes="(min-width: 1024px) 640px, 92vw" showTown class="reveal max-w-[720px]" />
           ) : (

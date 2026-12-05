@@ -28,7 +28,7 @@ export const TEL = `tel:${business.phone.e164}`;
 export const MAILTO = `mailto:${business.email}`;
 
 // The /lp/ ads landing pages show the Google Ads tracking number, so ad calls
-// are counted once and never mixed with GBP or LSA calls (ADR-026). Until
+// are counted once and never mixed with GBP or LSA calls (ADR-028). Until
 // business.json has one, they show the main number.
 const ads = business.adsPhone.e164 ? business.adsPhone : business.phone;
 export const ADS_PHONE = ads.display;

@@ -33,12 +33,12 @@ function hash(s: string): number {
  * The first photo in the registry that is not the page's hero photo, rotated
  * by route so sibling pages do not all open on the same picture.
  */
-export function companionPhoto(route: string, exclude: PhotoKey | 'text' | null, job = 'Roof replacement'): PhotoKey {
+export function companionPhoto(route: string, exclude: PhotoKey | 'text' | null, job = 'Roof replacement', also: PhotoKey[] = []): PhotoKey {
   // Only photos of the page's own job type: a flat membrane beside a shingle
   // replacement intro reads wrong. Residential pages all draw from the
   // replacement set, the only finished-house photos we have.
-  const typed = KEYS.filter((k) => photos[k].job === job && photos[k].pool !== false && k !== exclude);
-  const pool = typed.length ? typed : KEYS.filter((k) => photos[k].pool !== false && k !== exclude);
+  const typed = KEYS.filter((k) => photos[k].job === job && photos[k].pool !== false && k !== exclude && !also.includes(k));
+  const pool = typed.length ? typed : KEYS.filter((k) => photos[k].pool !== false && k !== exclude && !also.includes(k));
   return pool[hash(route) % pool.length];
 }
 
@@ -64,6 +64,8 @@ export function planRhythm(
     firstPhoto?: boolean;
     /** Job type for the opening photo (photos.ts `job`). */
     job?: string;
+    /** Photos already placed on the page (the copy's [IMAGE] slots), never reused as the opening photo. */
+    exclude?: PhotoKey[];
     avoid?: number[];
   },
 ): Rhythm {
@@ -100,7 +102,7 @@ export function planRhythm(
 
   // The photo: beside the first section when it is prose or a split.
   if (opts.firstPhoto !== false && body.length && (kinds[0] === 'prose' || kinds[0] === 'split')) {
-    plans[0].photo = companionPhoto(opts.route, opts.heroPhoto, opts.job);
+    plans[0].photo = companionPhoto(opts.route, opts.heroPhoto, opts.job, opts.exclude);
   }
 
   // When the CTA band's natural spot (after the process section) is within one

@@ -74,7 +74,7 @@ Local proof
 
 [IMAGE] Mansard roof replacement with Brava synthetic shake: in progress and finished
 
-[P] One recent job, from the first day to the last: a brick home with a worn mansard roof. The old shingles came off, the rotted decking under them was replaced, CertainTeed underlayment went down, and the new roof is Brava synthetic shake, a composite that looks like cedar and carries a 50-year warranty. Ricardo quoted it, worked it, and signed off on it. Fairfax projects will take this spot as we finish them.
+[P] One recent job, from the first day to the last: a brick home with a worn mansard roof. The old shingles came off, the rotted decking under them was replaced, CertainTeed underlayment went down, and the new roof is Brava synthetic shake, a composite that looks like cedar and is covered by Brava's Limited Lifetime Warranty. Ricardo quoted it, worked it, and signed off on it. Fairfax projects will take this spot as we finish them.
 
 [LINK] See more of our work → /projects/
 
@@ -189,7 +189,7 @@ Local proof
 
 [IMAGE] Mansard roof replacement with Brava synthetic shake: in progress and finished
 
-[P] One recent job, from the first day to the last: a brick home with a worn mansard roof. The old shingles came off, the rotted decking under them was replaced, CertainTeed underlayment went down, and the new roof is Brava synthetic shake, a composite that looks like cedar and carries a 50-year warranty. Ricardo quoted it, worked it, and signed off on it. Springfield projects will take this spot as we finish them.
+[P] One recent job, from the first day to the last: a brick home with a worn mansard roof. The old shingles came off, the rotted decking under them was replaced, CertainTeed underlayment went down, and the new roof is Brava synthetic shake, a composite that looks like cedar and is covered by Brava's Limited Lifetime Warranty. Ricardo quoted it, worked it, and signed off on it. Springfield projects will take this spot as we finish them.
 
 [REVIEW] [Pull from GBP: a review from a Springfield customer, if one exists]
 
@@ -302,7 +302,7 @@ Local proof
 
 [IMAGE] Mansard roof replacement with Brava synthetic shake: in progress and finished
 
-[P] One recent job, from the first day to the last: a brick home with a worn mansard roof. The old shingles came off, the rotted decking under them was replaced, CertainTeed underlayment went down, and the new roof is Brava synthetic shake, a composite that looks like cedar and carries a 50-year warranty. Ricardo quoted it, worked it, and signed off on it. Lorton projects will take this spot as we finish them.
+[P] One recent job, from the first day to the last: a brick home with a worn mansard roof. The old shingles came off, the rotted decking under them was replaced, CertainTeed underlayment went down, and the new roof is Brava synthetic shake, a composite that looks like cedar and is covered by Brava's Limited Lifetime Warranty. Ricardo quoted it, worked it, and signed off on it. Lorton projects will take this spot as we finish them.
 
 [REVIEW] [Pull from GBP: a review from a Lorton customer, if one exists]
 

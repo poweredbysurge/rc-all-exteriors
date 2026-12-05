@@ -1,10 +1,12 @@
 # Working order: RC All Exteriors
 
-## 2026-12-03: Google Ads landing pages (ADR-026). Branch `ads-landing-pages`, NOT merged
+## 2026-12-03: Google Ads landing pages (ADR-028). Branch `ads-landing-pages`, NOT merged
 
-**Done (on the branch):** three noindex landing pages for the RC search campaign, `/lp/roof-repair/`, `/lp/roof-replacement/`, `/lp/woodbridge-roofer/`, from `copy/batch-9.md` through `src/pages/lp/[slug].astro`. Landing chrome in `Base` (`landing`), `Header` (`landing`), new `LandingFooter`. `adsPhone` in `business.json` with `ADS_PHONE` / `ADS_TEL` falling back to the main number. Town in the H1 from `src/scripts/lp-geo.ts`. Google Ads conversion on lead step 1 when `PUBLIC_GADS_ID` and `PUBLIC_GADS_SEND_TO` are set. `check-integrity` knows the `/lp/` number rule.
+**Dec 5:** main merged into the branch. The landing copy moved from `copy/batch-9.md` to `copy/batch-11.md` and the ADR from 026 to 028, because main took both for the January pages and the flat roof page.
 
-**Verified:** the batch-9 copy parses with the site's own parser (all sections, 4 FAQs and 3 review quotes per page). The build is checked on the Vercel preview for the branch, not locally (no `node_modules` in the session that wrote this).
+**Done (on the branch):** three noindex landing pages for the RC search campaign, `/lp/roof-repair/`, `/lp/roof-replacement/`, `/lp/woodbridge-roofer/`, from `copy/batch-11.md` through `src/pages/lp/[slug].astro`. Landing chrome in `Base` (`landing`), `Header` (`landing`), new `LandingFooter`. `adsPhone` in `business.json` with `ADS_PHONE` / `ADS_TEL` falling back to the main number. Town in the H1 from `src/scripts/lp-geo.ts`. Google Ads conversion on lead step 1 when `PUBLIC_GADS_ID` and `PUBLIC_GADS_SEND_TO` are set. `check-integrity` knows the `/lp/` number rule.
+
+**Verified:** the batch-11 copy parses with the site's own parser (all sections, 4 FAQs and 3 review quotes per page). The build is checked on the Vercel preview for the branch, not locally (no `node_modules` in the session that wrote this).
 
 **Open**
 - Sam reviews the preview, then merge to main (goes live; the pages are noindex and unlinked, so only ad clicks reach them).
@@ -13,6 +15,39 @@
 - `GEO` map in `lp-geo.ts`: location IDs from the account after the campaign's locations are loaded.
 
 **Resume:** `npm run build && npm run check`, then `node scripts/serve-static.mjs 4399` and `BASE_URL=http://localhost:4399 npm run check:layout`. Look at each `/lp/` page at 390 and 1440, and `/lp/roof-repair/?area=fairfax` for the H1.
+
+## 2026-12-04: Flat Roof and TPO Repair page (ADR-027)
+
+**Done**
+- New service page `/flat-roof-repair/` from `copy/batch-10.md` (slot 6 of the Nov 18 to Dec 17 month). Hero `flat`, body photos `flatTpo` and `proFlatRoof`. In the services menu and hub after Commercial Roofing. Commercial Roofing's flat roof FAQ links to it.
+- Gates: build and `npm run check`.
+- Copy redone later the same day with surge-copy-max (draft 4, ledger in copy/batch-10-ledger.md), shipped as draft pending facts.
+
+**Open**
+- Ricardo's answers (Mario's draft reply, Dec 4): other flat systems, a flat repair job with photos, whether the 60-day repair warranty covers flat roofs, any manufacturer certification, optional price range. Add the job as proof when it arrives.
+
+## 2026-12-03: January pages built behind a flag (ADR-026). Committed, NOT pushed
+
+**Done**
+- Six pages built from `copy/batch-9.md` and `copy/guides-4.md`: `/service-areas/woodbridge-va/`, `/roof-leak-repair/`, `/brava-cedar-shake/`, `/guides/roof-leak-repair-cost/`, `/guides/roof-wind-damage/`, `/guides/brava-vs-cedar-shake/`.
+- `src/data/january-placeholders.ts`: the flag `JANUARY_PAGES_LIVE = false` and eight placeholders, all null. Plain-words list in `PLACEHOLDERS-JANUARY.md`.
+- While the flag is false all six carry `noindex`, are out of the sitemap, and nothing links to them. Checked in the built output.
+- New copy tags `[NEEDS] id` and `[FILL] id` (legend in `copy/batch-9.md`).
+- Lorton, Fairfax and Springfield: Brava "carries a 50-year warranty" now reads "is covered by Brava's Limited Lifetime Warranty" (`copy/batch-5.md`).
+- Gates: build, `npm run check`, `check:layout` pass. `audit:rhythm` prints its usual advisory note on the three long pages (exit 0, same note as the live city pages). Looked at all six at 390 and 1440.
+
+**Open**
+- Eight placeholders wait on Ricardo (one on Surge): see `PLACEHOLDERS-JANUARY.md`.
+- Before Woodbridge is indexable: its title lead matches the homepage title lead, and `check-integrity` will fail on it. Pick which title changes.
+- `/emergency-roof-repair/` and `/roof-leak-repair/` overlap in `copy/SITEMAP.md`. Decide the lanes.
+- Brava "50-year limited warranty" wording is still in `copy/batch-1.md` and `copy/batch-7.md`.
+- `mansardShakeFront` shows a house number and is still on live pages (homepage and city service cards, siding hero, Springfield). The new pages use `mansardShakeYardSign`.
+- Source links (Angi, NWS, Prince William County, Brava) are not added: the copy has no URLs.
+- A keyless local build draws the schematic map, where the "Fairfax Station" label is cut on every city page. Check the real map on a preview deploy.
+
+**Launch day (Dec 18):** set `JANUARY_PAGES_LIVE = true`, then `npm run build && npm run check:production`, look at the hubs and menus, push. Woodbridge stays hidden until `woodbridge-jobs` and `woodbridge-review` are filled.
+
+**Resume:** `npm run build && npm run check`, then `node scripts/serve-static.mjs 4399` and open `http://localhost:4399/roof-leak-repair/`.
 
 ## 2026-11-13: Brava wording matches the certificate (ADR-025)
 
@@ -302,3 +337,12 @@ node scripts/generate-og.mjs        # after a hero photo or logo change
 
 - Repo seeded from the workspace: `design/` (Gate A export, 27 artboards, padding amended), `copy/` (5 batches + SITEMAP), `brand/`, `adr/ADR-002`, master prompt v1.2, Mode B prompt, photo selects, README, CLAUDE.md.
 - `GATE-A.md` signed by Sam 2026-10-07, four decisions approved as written. `design/` is read-only.
+
+
+### Dec 4 2026 (later): repeated photos fixed
+- Done: slot counter bug fixed, two RC flat roof photos added from Drive, 0 pages repeat a photo (ADR-027 addendum). check:production passes.
+- Still open: more flat roof photos requested from Ricardo in the Dec 4 email draft.
+
+### Dec 4 2026 (evening): January copy updated with Ricardo's answers
+- Done: 5 of 8 January placeholders filled (ADR-026 addendum, PLACEHOLDERS-JANUARY.md). Pages still hidden until Dec 18.
+- Waiting: leak repair job and photos, Woodbridge photos, Brava price unit, flat roof answers and photos.

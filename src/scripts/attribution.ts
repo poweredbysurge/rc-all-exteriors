@@ -129,7 +129,7 @@ export function track(event: 'generate_lead' | 'lead_qualified', params: Record<
 }
 
 /**
- * Google Ads lead conversion (ADR-026). Fires only when the build has a
+ * Google Ads lead conversion (ADR-028). Fires only when the build has a
  * conversion label (PUBLIC_GADS_SEND_TO, written to <html data-gads-send-to>
  * by Base.astro). The lead key is a random session id, not PII, and doubles as
  * the transaction id so a replayed submission never counts twice.

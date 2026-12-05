@@ -12,6 +12,7 @@ import Base from '@/layouts/Base.astro';
 import AreaMap from '@/components/AreaMap.astro';
 import Bullets from '@/components/Bullets.astro';
 import CityChips from '@/components/CityChips.astro';
+import ContentSection from '@/components/ContentSection.astro';
 import CtaBand from '@/components/CtaBand.astro';
 import Eyebrow from '@/components/Eyebrow.astro';
 import Faq from '@/components/Faq.astro';
@@ -23,8 +24,9 @@ import Rich from '@/components/Rich.astro';
 import Section from '@/components/Section.astro';
 import ServiceCard from '@/components/ServiceCard.astro';
 import StatStrip from '@/components/StatStrip.astro';
-import { liveCities } from '@/data/nav';
-import type { PhotoKey } from '@/data/photos';
+import { fill } from '@/data/january-placeholders';
+import { chipLabel, isLinkable, liveCities, woodbridgeCity, woodbridgeHref } from '@/data/nav';
+import { LCP_MAP, type PhotoKey } from '@/data/photos';
 import { asTitled } from '@/lib/blocks';
 import { blocksOf, faqs, first, getPage, maybeSection, plain, section } from '@/lib/copy';
 import { metaFor } from '@/lib/page';
@@ -32,7 +34,8 @@ import { getReviews, quotedReview } from '@/lib/reviews';
 import { faqSchema, serviceSchema } from '@/lib/schema';
 
 export function getStaticPaths() {
-  return liveCities.map((c) => ({ params: { city: c.slug }, props: { name: c.name } }));
+  // Woodbridge (ADR-026) is built with the rest but stays noindex and unlinked until it has a local job and review.
+  return [...liveCities, woodbridgeCity].map((c) => ({ params: { city: c.slug }, props: { name: c.name } }));
 }
 const { name } = Astro.props as { name: string };
 const path = `/service-areas/${Astro.params.city}/`;
@@ -41,14 +44,15 @@ const meta = metaFor(page);
 
 const hero = section(page, 'Hero');
 const intro = section(page, 'Intro');
-const proof = section(page, 'Local proof');
+// Woodbridge has no proof section until its job placeholder is filled ([NEEDS], ADR-026).
+const proof = maybeSection(page, 'Local proof');
 const services = section(page, 'Services');
 // Second-wave pages carry extra sections; launch pages do not (ADR-017).
 // Any section between the intro and the proof is a local-angle section
 // (Alexandria's historic districts, Fairfax Station's permits and shake
 // roofs), drawn in copy order on light surfaces so Services stays the one
 // dark band (ADR-006, ADR-021).
-const extras = page.sections.slice(page.sections.indexOf(intro) + 1, page.sections.indexOf(proof));
+const extras = page.sections.slice(page.sections.indexOf(intro) + 1, page.sections.indexOf(proof ?? services));
 const price = maybeSection(page, 'What drives the price');
 const why = section(page, 'Why us');
 const faq = section(page, 'FAQ');
@@ -73,7 +77,9 @@ const proofPhotos: Record<string, PhotoKey[]> = {
   // its caption and alt text name no town. Never show a house number.
   Arlington: ['twoStoryWalk'],
 };
-const solo = proofPhotos[name].length === 1;
+// A proof section filled from a placeholder brings its own photos (ADR-026).
+const proofKeys: PhotoKey[] = proof ? [...blocksOf(proof, 'image').flatMap((b) => (b.photo ? [b.photo as PhotoKey] : [])), ...(proofPhotos[name] ?? [])] : [];
+const solo = proofKeys.length === 1;
 // Neighborhood names: public geography, researched 2026-10-19 (ADR-007). Not
 // a claim that RC has worked in each one; the heading says "we serve". A city
 // without a researched list skips the section (Fairfax Station, ADR-021).
@@ -90,19 +96,34 @@ const extraPhotos: Record<string, Record<string, PhotoKey>> = {
   'Fairfax Station': { 'Shake roofs': 'shakeInstall' },
   // Arlington's permit rule turns on the decking, so that section shows decking.
   Arlington: { Permits: 'newDecking' },
+  // Woodbridge (ADR-026): an aging roof beside the aging-roofs section, decking beside the decking permit rule.
+  Woodbridge: { 'Why so many Woodbridge roofs are coming due': 'redRidge', "Permits in Prince William County: what's required": 'newDecking' },
 };
 const mapTowns = ['Woodbridge', 'Lake Ridge', 'Lorton', 'Fairfax Station', 'Fairfax', 'Springfield'];
 // A city outside the launch map adds itself, so the launch pages' maps do not change.
 const towns = mapTowns.includes(name) ? mapTowns : [...mapTowns, name];
 // [REVIEW] is either a hint (no card until a live review fits) or a fixed quote.
-const reviewSlot = first(proof, 'review')!.hint;
-const quoted = quotedReview(reviewSlot, (await getReviews()).reviews);
+const reviewSlot = proof ? (first(proof, 'review')?.hint ?? null) : null;
+const quoted = reviewSlot ? quotedReview(reviewSlot, (await getReviews()).reviews) : null;
 // Homepage card order: replacement, repair, storm, other (ADR-005).
 // A card photo that is already in the proof block gives way, so no photo shows twice.
-const SERVICE_PHOTOS: PhotoKey[] = ['mansardShakeFront', 'chimneyFlashing', 'twoStoryWalk', 'colonialGarage'].map((k) =>
-  proofPhotos[name].includes(k as PhotoKey) ? 'twoStory' : k,
-) as PhotoKey[];
-const areas = neighborhoods[name] ?? [];
+// Woodbridge (ADR-026) takes the yard-sign frame of the same roof: the front
+// frame shows the house number, and no new page shows one.
+// The stand-in is never the page's hero photo either.
+const cardBase: PhotoKey[] = [name === 'Woodbridge' ? 'mansardShakeYardSign' : 'mansardShakeFront', 'chimneyFlashing', 'twoStoryWalk', 'colonialGarage'];
+const standIns = (['twoStory', 'colonialChimney', 'redRidge', 'crewRidgeCap'] as PhotoKey[]).filter(
+  (k) => !proofKeys.includes(k) && LCP_MAP[Astro.url.pathname] !== k && !cardBase.includes(k),
+);
+const SERVICE_PHOTOS: PhotoKey[] = cardBase.map((k) => (proofKeys.includes(k) ? standIns.shift() ?? k : k));
+// Woodbridge (ADR-026): the copy has its own neighborhoods section. Until Ricardo
+// checks the list (placeholder woodbridge-neighborhoods) only the two names the
+// rest of the page already relies on show, with the copy's "still in range" line.
+const hoods = maybeSection(page, 'Neighborhoods');
+const areas = hoods ? (fill('woodbridge-neighborhoods')?.list ?? ['Lake Ridge', 'Dale City']) : (neighborhoods[name] ?? []);
+const hoodsLine = hoods ? (plain(first(hoods, 'p')!.inline).match(/If you're in .*$/)?.[0] ?? null) : null;
+const isHome = name === 'Woodbridge';
+// Guides in the copy's internal links have no card on a city page, so they join the closing chips.
+const guideLinks = page.internalLinks.filter((href) => href.startsWith('/guides/') && isLinkable(href));
 ---
 
 <Base
@@ -129,12 +150,14 @@ const areas = neighborhoods[name] ?? [];
         <p class="rich text-body-lg text-fg"><Rich inline={lead.inline} /></p>
         {rest.map((p) => <p class="rich text-fg-muted"><Rich inline={p.inline} /></p>)}
       </div>
-      <AreaMap only={towns} ratio={420 / 320} caption={`${name} from our Woodbridge base.`} class="w-full max-w-[420px]" />
+      <AreaMap only={towns} ratio={420 / 320} caption={isHome ? 'Woodbridge, our home base.' : `${name} from our Woodbridge base.`} class="w-full max-w-[420px]" />
     </div>
   </Section>
 
   {
-    extras.map((s, i) => (
+    extras.map((s, i) => blocksOf(s, 'steps').length ? (
+      <ContentSection section={s} bg={i % 2 === 0 ? 'surface' : 'muted'} />
+    ) : (
       <Section bg={i % 2 === 0 ? 'surface' : 'muted'} name={s.name}>
         {extraPhotos[name]?.[s.name] ? (
           <div class="grid grid-cols-1 items-center gap-7 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
@@ -156,6 +179,7 @@ const areas = neighborhoods[name] ?? [];
     ))
   }
 
+  {proof && (
   <Section bg={extras.length % 2 === 1 ? 'muted' : 'surface'} name="Local proof">
     <div class="flex flex-col gap-6 lg:gap-10">
       <div class="flex flex-col gap-4">
@@ -165,18 +189,19 @@ const areas = neighborhoods[name] ?? [];
       <!-- One proof photo sits beside the copy and the review; two sit above them. -->
       <div class:list={['grid grid-cols-1 gap-6', solo ? 'items-start md:grid-cols-2 lg:gap-12' : 'lg:gap-10']}>
         <div class:list={[!solo && 'grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6']}>
-          {proofPhotos[name].map((key) => <Figure photo={key} ratio={3 / 2} sizes="(min-width: 768px) 620px, 92vw" class="reveal" />)}
+          {proofKeys.map((key) => <Figure photo={key} ratio={3 / 2} sizes="(min-width: 768px) 620px, 92vw" class="reveal" />)}
         </div>
         <div class:list={['grid grid-cols-1 items-start gap-6', !solo && 'lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12']}>
           <div class="flex flex-col gap-4">
             {blocksOf(proof, 'p').map((p) => <p class="rich text-fg-muted"><Rich inline={p.inline} /></p>)}
             {blocksOf(proof, 'links').map((l) => l.links.map((link) => <a href={link.href} class="link-arrow self-start">{link.text} <Icon name="arrow-right" size={18} /></a>))}
           </div>
-          <ReviewCard review={quoted} hint={reviewSlot} />
+          {quoted && <ReviewCard review={quoted} hint={reviewSlot ?? undefined} />}
         </div>
       </div>
     </div>
   </Section>
+  )}
 
   <!-- The page's dark band (ADR-006): image-led service cards, as on the homepage. -->
   <Section bg="contrast" name="Services">
@@ -206,6 +231,11 @@ const areas = neighborhoods[name] ?? [];
             <Bullets items={first(price, 'list')!.items} />
           )}
         </div>
+        {blocksOf(price, 'p').length > 0 && (
+          <div class="mt-6 flex max-w-[720px] flex-col gap-4 lg:mt-8">
+            {blocksOf(price, 'p').map((p) => <p class="rich text-fg-muted"><Rich inline={p.inline} /></p>)}
+          </div>
+        )}
       </Section>
     )
   }
@@ -224,11 +254,11 @@ const areas = neighborhoods[name] ?? [];
     areas.length > 0 && (
       <Section bg="muted" quiet name="Neighborhoods">
         <div class="flex flex-col gap-5">
-          <h2 class="heading text-h3 text-fg">{name} neighborhoods we serve</h2>
+          <h2 class="heading text-h3 text-fg">{hoods ? <Rich inline={first(hoods, 'h2')!.inline} /> : `${name} neighborhoods we serve`}</h2>
           <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
             {areas.map((n) => <li><span class="chip cursor-default">{n}</span></li>)}
           </ul>
-          <p class="text-body-sm text-fg-muted" data-sm>And the streets around them. If you are in {name} and not on this list, you are still in range.</p>
+          <p class="text-body-sm text-fg-muted" data-sm>{hoodsLine ? `And the streets around them. ${hoodsLine}` : `And the streets around them. If you are in ${name} and not on this list, you are still in range.`}</p>
         </div>
       </Section>
     )
@@ -247,11 +277,12 @@ const areas = neighborhoods[name] ?? [];
       <h2 class="heading text-h3 text-fg">Nearby service areas</h2>
       <CityChips current={path} />
       <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
-        <li><a href="/" class="chip">Woodbridge</a></li>
+        {!isHome && <li><a href={woodbridgeHref} class="chip">Woodbridge</a></li>}
         <li><a href="/projects/" class="chip">Our work</a></li>
+        {guideLinks.map((href) => <li><a href={href} class="chip">{chipLabel(href)}</a></li>)}
       </ul>
     </div>
   </Section>
 
-  <CtaBand heading={first(cta, 'h2')!.inline} primary={blocksOf(cta, 'cta')[0]} />
+  <CtaBand heading={first(cta, 'h2')!.inline} text={first(cta, 'p')?.inline} primary={blocksOf(cta, 'cta')[0]} />
 </Base>

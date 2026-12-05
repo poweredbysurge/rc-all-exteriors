@@ -12,6 +12,7 @@ import Footer from '@/components/Footer.astro';
 import LandingFooter from '@/components/LandingFooter.astro';
 import StickyCta from '@/components/StickyCta.astro';
 import business from '@/data/business.json';
+import { isHidden } from '@/data/january-placeholders';
 import { LCP_MAP } from '@/data/photos';
 import { breadcrumbsFor } from '@/data/nav';
 import { HERO_DESKTOP_MEDIA, HERO_MOBILE_MEDIA, heroSources } from '@/lib/images';
@@ -36,7 +37,7 @@ interface Props {
   /** A page's own share image (guides: hero or first body image), absolute URL. Overrides `og`. */
   ogImage?: { url: string; width: number; height: number; alt: string };
   /**
-   * Google Ads landing page (ADR-026): no nav, no menu, a short footer and the
+   * Google Ads landing page (ADR-028): no nav, no menu, a short footer and the
    * ads tracking number in the chrome. Pair with noindex.
    */
   landing?: boolean;
@@ -46,7 +47,7 @@ const {
   description,
   path,
   og = 'default',
-  noindex = false,
+  noindex: noindexProp = false,
   schema = [],
   hasLeadCard = false,
   confirmMeta = [],
@@ -54,6 +55,8 @@ const {
   landing = false,
 } = Astro.props;
 
+// A January page that is built but not live yet is noindex (ADR-026).
+const noindex = noindexProp || isHidden(path);
 const canonical = rebase(path);
 // The business schema keeps the site card; og and twitter take the page's own when it has one.
 const ogImage = rebase(`/og/${og}.jpg`);
@@ -75,7 +78,7 @@ const graph = [
 const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
 
 const gaId = import.meta.env.PUBLIC_GA_ID as string | undefined;
-// Google Ads (ADR-026): the account tag (AW-...) and the lead conversion's
+// Google Ads (ADR-028): the account tag (AW-...) and the lead conversion's
 // send_to (AW-.../label). Both empty until the conversion action exists.
 const gadsId = import.meta.env.PUBLIC_GADS_ID as string | undefined;
 const gadsSendTo = import.meta.env.PUBLIC_GADS_SEND_TO as string | undefined;

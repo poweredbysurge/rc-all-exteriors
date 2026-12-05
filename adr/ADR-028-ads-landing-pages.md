@@ -1,4 +1,4 @@
-# ADR-026: Google Ads landing pages
+# ADR-028: Google Ads landing pages
 
 **Date:** 2026-12-03
 **Status:** Proposed. On branch `ads-landing-pages`, not merged. Goes live only after Sam approves the preview.
@@ -9,7 +9,7 @@ The RC search campaign (approved by Sam on Dec 3, launch Dec 14, build sheet in 
 
 ## Decision
 
-1. **Routes:** `/lp/roof-repair/`, `/lp/roof-replacement/`, `/lp/woodbridge-roofer/`, one template (`src/pages/lp/[slug].astro`), copy in `copy/batch-9.md` with fixed section names (Hero, Why us, Details, Process, Reviews, FAQ, CTA). Every line comes from approved copy in batches 1, 2 and 8 and reviews already checked; nothing new is claimed.
+1. **Routes:** `/lp/roof-repair/`, `/lp/roof-replacement/`, `/lp/woodbridge-roofer/`, one template (`src/pages/lp/[slug].astro`), copy in `copy/batch-11.md` with fixed section names (Hero, Why us, Details, Process, Reviews, FAQ, CTA). Every line comes from approved copy in batches 1, 2 and 8 and reviews already checked; nothing new is claimed.
 2. **noindex, follow.** Not in the route registry, so not in the sitemap, the nav, or breadcrumbs. Exempt from the title, description, inlink and sitemap rules like `/thank-you/`. These pages are exempt from PAGE-TEMPLATES (they are not service, city or hub pages); this ADR is their spec.
 3. **Landing chrome** (`Base` `landing`): header with the logo (not a link) and a call button, no nav and no mobile menu, `LandingFooter` (NAP, licence, accreditations, rating, legal links only). The sticky bottom bar stays.
 4. **Ads phone:** `business.json` `adsPhone` (empty until the number exists). `ADS_PHONE` and `ADS_TEL` in `site.ts` fall back to the main number, so the pages work before the number is set up. Every call button on an `/lp/` page, the lead card's fallback messages and the footer use it; `Cta`, `CtaBand`, `Hero`, `LeadCard` and `StickyCta` take optional `phone` and `tel` props for this. The copy never types a phone number. JSON-LD keeps the main number. `check-integrity` requires the ads number on `/lp/` routes once it is set.

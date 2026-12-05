@@ -25,7 +25,7 @@
   "adsPhone": {
     "display": "",
     "e164": "",
-    "note": "Google Ads tracking number for the /lp/ landing pages (ADR-026). Empty until the number exists; the pages fall back to phone."
+    "note": "Google Ads tracking number for the /lp/ landing pages (ADR-028). Empty until the number exists; the pages fall back to phone."
   },
   "email": "Info@rcallexteriors.com",
   "address": {

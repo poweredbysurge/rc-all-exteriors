@@ -7,6 +7,10 @@ const KEEP = [
   'RC All Exteriors LLC',
   'RC All Exteriors',
   'Northern Virginia',
+  'Prince William County',
+  'Dale City',
+  'Brava',
+  'VELUX',
   'Fairfax Station',
   'Fairfax County',
   'Great Falls',
@@ -34,6 +38,8 @@ const KEEP = [
   'GAF',
   'Owens Corning',
   'HOA',
+  'TPO',
+  'EPDM',
 ];
 
 export function sentenceCase(input: string): string {

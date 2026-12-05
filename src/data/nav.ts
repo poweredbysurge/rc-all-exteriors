@@ -1,6 +1,7 @@
 // Site structure: services, cities, navigation, breadcrumbs. One registry so
 // header, footer, mobile panel, sitemap and check-integrity agree.
 import { allCopyPages, first, plain, section, type Inline } from '@/lib/copy';
+import { isHidden, januaryServices, WOODBRIDGE_PATH } from '@/data/january-placeholders';
 
 export interface Service {
   href: string;
@@ -11,7 +12,7 @@ export interface Service {
 }
 
 // Order follows the footer on the Gate A artboards. Icons are the names in design/icons.md.
-export const services: Service[] = [
+const launchServices: Service[] = [
   { href: '/roof-replacement/', label: 'Roof Replacement', icon: 'house', group: 'roofing', serviceType: 'Roof Replacement' },
   { href: '/roof-repair/', label: 'Roof Repair', icon: 'droplet', group: 'roofing', serviceType: 'Roof Repair' },
   { href: '/emergency-roof-repair/', label: 'Emergency Roof Repair', icon: 'phone', group: 'roofing', serviceType: 'Emergency Roof Repair' },
@@ -21,13 +22,29 @@ export const services: Service[] = [
   { href: '/certainteed-roofing/', label: 'CertainTeed Roofing', icon: 'award', group: 'roofing', serviceType: 'CertainTeed Roof Installation' },
   { href: '/metal-roofing/', label: 'Metal Roofing', icon: 'layers', group: 'roofing', serviceType: 'Metal Roof Installation' },
   { href: '/commercial-roofing/', label: 'Commercial Roofing', icon: 'building-2', group: 'roofing', serviceType: 'Commercial Roofing' },
+  { href: '/flat-roof-repair/', label: 'Flat Roof and TPO Repair', icon: 'panel-top', group: 'roofing', serviceType: 'Flat Roof Repair' },
   { href: '/skylights/', label: 'Skylights', icon: 'sun', group: 'roofing', serviceType: 'Skylight Installation and Repair' },
   { href: '/windows-doors/', label: 'Windows and Doors', icon: 'square', group: 'exteriors', serviceType: 'Window and Door Replacement' },
   { href: '/gutters/', label: 'Gutters', icon: 'droplets', group: 'exteriors', serviceType: 'Gutter Installation' },
   { href: '/siding/', label: 'Siding', icon: 'layout-panel-left', group: 'exteriors', serviceType: 'Siding Installation and Repair' },
 ];
 
+// The January service pages (ADR-026). A live one sits after its neighbor in
+// every services list; a hidden one is built but appears in none of them.
+const withJanuary = (hidden: boolean): Service[] =>
+  januaryServices
+    .filter((j) => isHidden(j.href) === hidden)
+    .map(({ href, label, icon, group, serviceType }) => ({ href, label, icon, group, serviceType }));
+export const services: Service[] = launchServices.flatMap((s) => [
+  s,
+  ...withJanuary(false).filter((j) => januaryServices.find((x) => x.href === j.href)!.after === s.href),
+]);
+/** Built, noindex, and linked from nowhere until JANUARY_PAGES_LIVE flips. */
+export const hiddenServices: Service[] = withJanuary(true);
+
 export const serviceByHref = new Map(services.map((s) => [s.href, s]));
+/** Every service page that is built, live or hidden: for the page's own lookup, never for links. */
+export const builtServiceByHref = new Map([...services, ...hiddenServices].map((s) => [s.href, s]));
 
 /** The five services the mobile panel lists before "All services" (nav-open-390). */
 export const mobileNavServices = [
@@ -63,6 +80,10 @@ export const homeBase = { name: 'Woodbridge', lat: 38.6582, lon: -77.2497 };
 export const lakeRidge = { name: 'Lake Ridge', lat: 38.6879, lon: -77.2978 };
 
 export const liveCities = cities.filter((c) => c.href);
+// Woodbridge is the home base, drawn on the map as such, so its city page
+// (ADR-026) is not in `cities`. Until that page is live, "Woodbridge" links home.
+export const woodbridgeCity = { name: 'Woodbridge', slug: 'woodbridge-va', href: WOODBRIDGE_PATH };
+export const woodbridgeHref = isHidden(WOODBRIDGE_PATH) ? '/' : WOODBRIDGE_PATH;
 export const soonCities = cities.filter((c) => !c.href);
 
 export const primaryNav = [
@@ -74,7 +95,7 @@ export const primaryNav = [
 ];
 
 export const footerAreas = [
-  { href: '/', label: 'Woodbridge' },
+  { href: woodbridgeHref, label: 'Woodbridge' },
   { href: '/service-areas/lorton-va/', label: 'Lorton' },
   { href: '/service-areas/fairfax-va/', label: 'Fairfax' },
   { href: '/service-areas/springfield-va/', label: 'Springfield' },
@@ -133,7 +154,10 @@ const batchOf: Record<string, string> = {
   '/certainteed-roofing/': 'batch-3.md',
   '/metal-roofing/': 'batch-3.md',
   '/commercial-roofing/': 'batch-4.md',
+  '/flat-roof-repair/': 'batch-10.md',
   '/skylights/': 'batch-4.md',
+  '/roof-leak-repair/': 'batch-9.md',
+  '/brava-cedar-shake/': 'batch-9.md',
 };
 
 // Guides and blog posts register themselves from their copy files (ADR-018):
@@ -155,7 +179,10 @@ const articlesUnder = (prefix: string): Article[] =>
       return { href: p.url, title, shortTitle: p.shortTitle ?? title, summary: p.summary ?? p.metaDescription, published: p.published!, batch: p.batch };
     })
     .sort((a, b) => b.published.localeCompare(a.published));
-export const guides = articlesUnder('/guides/');
+const builtGuides = articlesUnder('/guides/');
+export const guides = builtGuides.filter((g) => !isHidden(g.href));
+/** Built, noindex, and linked from nowhere until JANUARY_PAGES_LIVE flips (ADR-026). */
+export const hiddenGuides = builtGuides.filter((g) => isHidden(g.href));
 export const posts = articlesUnder('/blog/');
 // The blog switches on with its first post: the /blog/ index, its menu and
 // footer link, the hub section and the sitemap entry. Zero posts, none of it.
@@ -176,6 +203,7 @@ export const routes: RouteEntry[] = [
   ...services
     .filter((s) => s.href !== '/free-roof-inspection/')
     .map((s) => svc(s, batchOf[s.href])),
+  ...hiddenServices.map((s): RouteEntry => ({ ...svc(s, batchOf[s.href]), noindex: true })),
   {
     path: '/free-roof-inspection/',
     label: 'Free Roof Inspection',
@@ -198,6 +226,14 @@ export const routes: RouteEntry[] = [
       sources: ['src/pages/service-areas/[city].astro', `copy/${cityBatch[c.slug] ?? 'batch-5.md'}`],
     }),
   ),
+  {
+    path: WOODBRIDGE_PATH,
+    label: 'Woodbridge',
+    kind: 'city',
+    parent: '/service-areas/',
+    sources: ['src/pages/service-areas/[city].astro', 'copy/batch-9.md'],
+    ...(isHidden(WOODBRIDGE_PATH) ? { noindex: true } : {}),
+  },
   { path: '/warranty/', label: 'Warranty', kind: 'trust', sources: ['src/pages/warranty.astro', 'copy/batch-2.md'] },
   { path: '/financing/', label: 'Financing', kind: 'trust', sources: ['src/pages/financing.astro', 'copy/batch-2.md'] },
   { path: '/about/', label: 'About', kind: 'trust', sources: ['src/pages/about.astro', 'copy/batch-2.md'] },
@@ -206,6 +242,7 @@ export const routes: RouteEntry[] = [
   { path: '/projects/', label: 'Projects', kind: 'trust', sources: ['src/pages/projects/index.astro', 'copy/batch-5.md'] },
   { path: '/resources/', label: 'Resources', kind: 'hub', sources: ['src/pages/resources.astro', 'copy/guides-1.md'] },
   ...guides.map((g): RouteEntry => ({ path: g.href, label: g.title, short: g.shortTitle, kind: 'guide', parent: '/resources/', sources: ['src/pages/guides/[slug].astro', `copy/${g.batch}`] })),
+  ...hiddenGuides.map((g): RouteEntry => ({ path: g.href, label: g.title, short: g.shortTitle, kind: 'guide', parent: '/resources/', noindex: true, sources: ['src/pages/guides/[slug].astro', `copy/${g.batch}`] })),
   ...(hasBlog ? [{ path: '/blog/', label: 'Blog', kind: 'hub' as const, parent: '/resources/', sources: ['src/pages/blog/[...index].astro'] }] : []),
   ...posts.map((p): RouteEntry => ({ path: p.href, label: p.title, short: p.shortTitle, kind: 'post', parent: '/blog/', sources: ['src/pages/blog/[slug].astro', `copy/${p.batch}`] })),
   { path: '/privacy-policy/', label: 'Privacy Policy', kind: 'legal', sources: ['src/pages/privacy-policy.astro'] },
@@ -221,6 +258,8 @@ export const routes: RouteEntry[] = [
 ];
 
 export const routeByPath = new Map(routes.map((r) => [r.path, r]));
+/** A route other pages may link to: it exists and is not a hidden January page (ADR-026). */
+export const isLinkable = (path: string) => routeByPath.has(path) && !isHidden(path);
 /** The label for a chip or menu link to a route: short for guides and posts. */
 export const chipLabel = (path: string) => {
   const r = routeByPath.get(path)!;

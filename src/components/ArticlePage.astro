@@ -18,12 +18,14 @@ import Icon from '@/components/Icon.astro';
 import LeadCard from '@/components/LeadCard.astro';
 import Note from '@/components/Note.astro';
 import PageHero from '@/components/PageHero.astro';
+import ReviewCard from '@/components/ReviewCard.astro';
 import Rich from '@/components/Rich.astro';
 import Section from '@/components/Section.astro';
-import { chipLabel, routeByPath } from '@/data/nav';
+import { chipLabel, isLinkable } from '@/data/nav';
 import { photos, type PhotoKey } from '@/data/photos';
 import { blocksOf, faqs, first, getPage, maybeSection, plain, section, type Inline } from '@/lib/copy';
 import { metaFor } from '@/lib/page';
+import { getReviews, quotedReview } from '@/lib/reviews';
 import { articleSchema, faqSchema } from '@/lib/schema';
 import { rebase } from '@/lib/site';
 import { slugify } from '@/lib/text';
@@ -54,6 +56,8 @@ const ctaAfter = withH2[Math.ceil(withH2.length / 2) - 1];
 const IMAGES: Record<string, PhotoKey[]> = {
   '/guides/certainteed-landmark-shingles/': ['colonialFront'],
   '/guides/storm-damage-checklist/': ['guideStormHail'],
+  // The two photos the copy names under "Looks" (ADR-026).
+  '/guides/brava-vs-cedar-shake/': ['shakeInstall', 'proYardSign'],
 };
 // Body illustrations, by route and H2 (ADR-023 addendum). Each draws after the
 // first block under its H2 (paragraph, table, list or steps), lazy, at a fixed
@@ -95,6 +99,21 @@ const BODY_IMAGES: Record<string, Record<string, PhotoKey>> = {
     'Side by side': 'guideLandmarkShingles',
     'Why algae protection matters here': 'guideLandmarkAlgae',
   },
+  // January guides (ADR-026): real RC job photos only, each captioned as the
+  // registry captions it. Swap for Ricardo's leak and wind photos when they arrive.
+  '/guides/roof-leak-repair-cost/': {
+    'Cost by what caused the leak': 'chimneyFlashing',
+    'What moves the price': 'newDecking',
+    'What a leak repair looks like with us': 'proOnRoof',
+  },
+  '/guides/roof-wind-damage/': {
+    'How much wind does it take?': 'redRidge',
+    "When a patch isn't enough": 'newVsOld1',
+    'What to do this week': 'proOnRoof',
+  },
+  '/guides/brava-vs-cedar-shake/': {
+    'Side by side': 'mansardShakeYardSign',
+  },
 };
 const CONTENT = new Set(['p', 'table', 'list', 'steps']);
 const imageAfter = new Map<object, PhotoKey>();
@@ -115,14 +134,17 @@ const HERO_PHOTO: Record<string, PhotoKey> = {
 const heroPhoto = HERO_PHOTO[path] ?? null;
 const images = [...(IMAGES[path] ?? [])];
 
-const related = page.internalLinks.filter((href) => href !== path && routeByPath.has(href));
+const related = page.internalLinks.filter((href) => href !== path && isLinkable(href));
+// A fixed verbatim quote in the copy ([REVIEW]) draws as a review card (ADR-026).
+const liveReviews = body.some((s) => blocksOf(s, 'review').length) ? (await getReviews()).reviews : [];
 
 // Every body image in page order: the copy's [IMAGE] slots and BODY_IMAGES.
 const slotQueue = [...images];
 const bodyKeys: PhotoKey[] = [];
 for (const s of body)
   for (const b of s.blocks) {
-    if (b.type === 'image' && slotQueue.length) bodyKeys.push(slotQueue.shift()!);
+    if (b.type === 'image' && b.photo) bodyKeys.push(b.photo as PhotoKey);
+    else if (b.type === 'image' && slotQueue.length) bodyKeys.push(slotQueue.shift()!);
     if (imageAfter.has(b)) bodyKeys.push(imageAfter.get(b)!);
   }
 // The img title is the caption without the "(illustration)" label.
@@ -216,9 +238,13 @@ const [authorLead, ...authorRest] = plain(byline?.author ?? []).split(', ');
                   case 'table':
                     return <CopyTable rows={b.rows} />;
                   case 'image': {
-                    const slot = images.shift();
+                    const slot = b.photo ? (b.photo as PhotoKey) : images.shift();
                     if (!slot) return null;
                     return <Figure photo={slot} ratio={3 / 2} sizes="(min-width: 1024px) 720px, 92vw" class="reveal" title={titleOf(slot)} intrinsic />;
+                  }
+                  case 'review': {
+                    const review = quotedReview(b.hint, liveReviews);
+                    return review ? <ReviewCard review={review} hint={b.hint} /> : null;
                   }
                   default:
                     return null;

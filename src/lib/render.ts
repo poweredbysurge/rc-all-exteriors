@@ -2,6 +2,7 @@
 // to be rendered with its CONFIRM slots, links and phone number intact.
 import type { Inline } from '@/lib/copy';
 import business from '@/data/business.json';
+import { isHidden } from '@/data/january-placeholders';
 import { getReviews } from '@/lib/reviews';
 import { PHONE, TEL } from '@/lib/site';
 import { NOWRAP_TERMS } from '@/lib/text';
@@ -44,6 +45,8 @@ export function renderInline(inline: Inline[], opts: { linkPhone?: boolean } = {
         case 'confirm':
           return ` ${confirmHtml(node.v)} `;
         case 'link':
+          // A page that is built but not live yet is never linked: its words stay, as plain text (ADR-026).
+          if (isHidden(node.href.split('#')[0])) return decorate(node.text, opts);
           // Off-site sources (the guides' statute links) open in a new tab.
           return /^https?:\/\//.test(node.href)
             ? `<a href="${esc(node.href)}" target="_blank" rel="noopener">${esc(liveCount(node.text))}</a>`

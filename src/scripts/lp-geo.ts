@@ -1,4 +1,4 @@
-// Ads landing pages (ADR-026): put the searcher's town in the headline.
+// Ads landing pages (ADR-028): put the searcher's town in the headline.
 //
 // Google Ads appends rc_loc={loc_physical_ms}&rc_int={loc_interest_ms} to
 // every ad click (campaign final URL suffix). Those are Google location

@@ -23,7 +23,7 @@ const LIVE = siteTs.match(/export const LIVE = '([^']+)'/)[1];
 const LAUNCH = siteTs.match(/export const LAUNCH = '([^']+)'/)[1];
 const SITE = /export const SITE: string = LIVE/.test(siteTs) ? LIVE : LAUNCH;
 
-// Ads landing pages (/lp/, ADR-026) show the Google Ads tracking number in
+// Ads landing pages (/lp/, ADR-028) show the Google Ads tracking number in
 // every call button and in the footer, once business.json has one. Until then
 // they show the main number like every other page.
 const isLanding = (route) => route.startsWith('/lp/');
@@ -194,7 +194,8 @@ for (const file of htmlFiles) {
   // Guide body images (PAGE-TEMPLATES 4.4, blog and guide images): at least 3 figures in the
   // article, each with alt text and a figcaption.
   if (route.startsWith('/guides/') && route !== '/guides/') {
-    const figures = doc.querySelectorAll('article figure');
+    // A quoted review in the article is a <figure> too (ADR-026); it is not a body image.
+    const figures = doc.querySelectorAll('article figure').filter((fig) => !fig.querySelector('[data-review-text]'));
     if (figures.length < 3) fail(route, `${figures.length} body <figure> images, the guide template needs at least 3`);
     for (const fig of figures) {
       const img = fig.querySelector('img');
