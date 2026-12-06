@@ -9,7 +9,7 @@
 **Open**
 - DC job wording and month confirmed by Ricardo the same day (October 2026, new white metal edge to stop the leak). Applied.
 - More flat roof photos are coming from Ricardo (Media > Roofing > Commercial and Flat Roofing). Copy the DC originals into the Drive Media folder too.
-- `brava-price` stays empty: Ricardo's "$2,300 to $2,800, depends on house size" has no unit. Pricing advice for Ricardo is with Mario (range on the page, not a quote); needs Ricardo's OK and a unit before it is filled.
+- Decision Dec 6 (Mario): no RC prices on the site. `brava-price` stays empty and the flat roof page keeps only the labeled Fixr national table.
 - `leak-repair-job` stays empty: Ricardo is doing a leak repair the week of Dec 7.
 
 ## 2026-12-04: Flat Roof and TPO Repair page (ADR-027)

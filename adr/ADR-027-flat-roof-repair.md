@@ -45,3 +45,5 @@ Ricardo answered the Dec 4 questions by email on Dec 5 (evening). Applied to `co
 - **Duke Street:** April 2023, here and on the Alexandria page (`copy/batch-6.md`).
 - **Certification:** none. Nothing claimed.
 - **Price:** not published. Ricardo has no repair figure; his "$13k small townhouse" is a full flat roof, not a repair. The Fixr national table stays as the page's price anchor.
+
+**Decision, Dec 6 (Mario):** RC prices stay off the site, on this page and on the January pages (`brava-price` stays empty). Only labeled third-party national figures are shown.
