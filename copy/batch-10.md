@@ -1,4 +1,4 @@
-Written Dec 4, 2026 by Surge with surge-copy-max, draft 4 (replaces the Dec 4 draft 1, which skipped the skill). Billing month Nov 18 to Dec 17, 2026, slot 6. Published under the RC publish-first rule (ADR-023, ADR-027). No [CONFIRM] placeholders in page copy. Facts still owed by Ricardo are left out of the page, not guessed, and are listed in the client doc "RC All Exteriors | December 2026 | Flat Roof and TPO Repair + What We Need From You" (Documents folder).
+Written Dec 4, 2026 by Surge with surge-copy-max, draft 4, updated Dec 6 with Ricardo's Dec 5 answers (flat systems, 60-day warranty, drains, DC repair job, Duke Street date) (replaces the Dec 4 draft 1, which skipped the skill). Billing month Nov 18 to Dec 17, 2026, slot 6. Published under the RC publish-first rule (ADR-023, ADR-027). No [CONFIRM] placeholders in page copy. Facts still owed by Ricardo are left out of the page, not guessed, and are listed in the client doc "RC All Exteriors | December 2026 | Flat Roof and TPO Repair + What We Need From You" (Documents folder).
 
 # RC All Exteriors Website Copy: Batch 10
 
@@ -26,7 +26,7 @@ Flat Roof Repair in Northern Virginia \| RC All Exteriors
 
 [META DESCRIPTION]
 
-Flat roof repair in Woodbridge and Northern Virginia. We find the leaking seam, flashing or drain and fix it with matching TPO or EPDM. Free inspection.
+Flat roof repair in Woodbridge and Northern Virginia. We find the leaking seam, edge or drain and fix it with matching TPO, EPDM or torch-down. Free inspection.
 
 [SCHEMA]
 
@@ -42,11 +42,11 @@ Hero
 
 [CTA SECONDARY] Call or text (703) 677-1976
 
-[TRUST BAR] Virginia Class A Contractor #2705196138 · Residential and commercial · Fully licensed and insured · Written price before work starts
+[TRUST BAR] Virginia Class A Contractor #2705196138 · Residential and commercial · 60-day repair warranty · Written price before work starts
 
 Intro
 
-[P] RC All Exteriors, run by Ricardo Castro, in roofing since 2014, repairs flat and low-slope roofs in Woodbridge and across Northern Virginia. That covers TPO and EPDM roofs on porches, additions, rowhouse rear roofs and commercial buildings. The inspection is free.
+[P] RC All Exteriors, run by Ricardo Castro, in roofing since 2014, repairs flat and low-slope roofs in Woodbridge and across Northern Virginia. That covers TPO, EPDM and modified bitumen (torch-down) roofs, plus Gaco roof coatings, on porches, additions, rowhouse rear roofs and commercial buildings. The inspection is free.
 
 [P] Maybe it's a stain on the ceiling under the porch roof, or a puddle up top that never seems to dry. You want to know where the water gets in, and whether this is a repair or a new roof.
 
@@ -80,7 +80,7 @@ Why patches fail
 
 [P] Roof cement or sealant smeared over a TPO seam doesn't bond to the membrane. The seam keeps moving under it, and the leak comes back.
 
-[P] An EPDM rubber roof gets EPDM patches and seam tape made for it. We repair each roof with its own system, never a mix.
+[P] An EPDM rubber roof gets EPDM patches and seam tape made for it, and a torch-down roof gets new modified bitumen. We repair each roof with its own system, never a mix.
 
 How we repair it
 
@@ -90,16 +90,20 @@ How we repair it
 
 1. We find the source. Ricardo walks the roof and traces the water to where it gets in. You get photos of what we find.
 2. You get a written price. The repair plan lists the work and the materials, because the fix depends on what we find.
-3. We repair it with matching materials. Heat-welded TPO patches and seams, new flashing at walls and curbs and EPDM patches on rubber roofs.
-4. We check it and show you. Seams and patches are checked once the work is done. You get photos of the finished repair.
+3. We repair it with matching materials. Heat-welded TPO patches and seams, new flashing at walls, curbs and roof edges, EPDM patches on rubber roofs, and clogged drains cleared.
+4. We check it and stand behind it. Seams and patches are checked once the work is done, and you get photos of the finished repair. The repaired area carries a 60-day warranty.
 
 Proof
 
 [H2] Flat roofs we've worked on
 
-[IMAGE] On site, flat roof installation
+[IMAGE] Before, membrane held by a termination bar with no drip edge, Washington, DC
 
-[P] On Duke Street in Old Town Alexandria, we replaced a worn roof, rebuilt the roof beams underneath and installed a full TPO flat roof system. Ricardo ran the job from quote to sign-off.
+[IMAGE] After, new metal edge with the membrane sealed over it, Washington, DC
+
+[P] In September 2026 we repaired the edge of a flat roof above a mansard in Washington, DC. Whoever worked on it before had held the membrane down with a termination bar along the edge instead of installing a drip edge, and the membrane was pulling away from it. We put on a proper metal edge and sealed the membrane over it.
+
+[P] In April 2023, on Duke Street in Old Town Alexandria, we replaced a worn roof, rebuilt the roof beams underneath and installed a full TPO flat roof system. Ricardo ran the job from quote to sign-off.
 
 [P] The photos on this page are RC's own flat roof jobs, not stock images.
 
@@ -111,8 +115,10 @@ What you get
 
 - A free inspection with photos of where the water gets in.
 - A written repair price before any work starts.
-- Repairs in the same membrane as your roof: TPO welded to TPO, EPDM to EPDM.
-- New flashing at walls, curbs and pipes where the old seal has failed.
+- Repairs in the same material as your roof: TPO welded to TPO, EPDM to EPDM, torch-down to torch-down.
+- New flashing at walls, curbs, pipes and roof edges where the old seal has failed.
+- Clogged drains and scuppers cleared, so water leaves the roof again.
+- A 60-day warranty on the repaired area.
 - A tarp first, if water is coming in and the repair has to wait for dry weather.
 - Photos of the finished repair.
 
@@ -182,7 +188,15 @@ FAQ
 
 [FAQ Q] Is standing water on a flat roof a problem?
 
-[FAQ A] It is when it's still there 48 hours after rain. That's called ponding, and it wears the membrane faster and works into weak seams. Water that's gone within a day or two is normal. Ponding usually comes from a clogged drain or a low spot in the deck, and both can be fixed.
+[FAQ A] It is when it's still there 48 hours after rain. That's called ponding, and it wears the membrane faster and works into weak seams. Water that's gone within a day or two is normal. Ponding usually comes from a clogged drain or a low spot in the deck, and both can be fixed. We clear clogged drains as part of the repair.
+
+[FAQ Q] Which kinds of flat roofs do you repair?
+
+[FAQ A] TPO, EPDM rubber and modified bitumen (torch-down) roofs, and we apply Gaco roof coatings. Each roof is repaired with its own material, so a TPO roof gets TPO and a torch-down roof gets modified bitumen.
+
+[FAQ Q] Is a flat roof repair under warranty?
+
+[FAQ A] Yes. The repaired area carries a 60-day warranty, the same as our other roof repairs. If it leaks there again, call (703) 677-1976 with your address and what you're seeing, and we come out and find the cause.
 
 [FAQ Q] Do you repair flat roofs on houses, or only on commercial buildings?
 

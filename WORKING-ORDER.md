@@ -1,5 +1,17 @@
 # Working order: RC All Exteriors
 
+## 2026-12-06: Ricardo's flat roof answers and DC repair photos (ADR-027 addendum)
+
+**Done**
+- `/flat-roof-repair/`: torch-down and Gaco coatings added, 60-day repair warranty (trust bar, steps, included list, FAQ), drain clearing back in, two new FAQs, and Ricardo's Washington, DC edge repair as proof with before and after photos (`flatDcEdgeBefore`, `flatDcEdgeAfter`). Duke Street dated April 2023 here and on Alexandria.
+- Gates: build, `check`, `check:production`, `check:layout` (47 pages x 15 widths) pass, `audit:rhythm` advisory only. Proof section looked at in headless Chrome at 390 and 1440.
+
+**Open**
+- Ricardo to confirm the DC wording ("We put on a proper metal edge and sealed the membrane over it") and the month (taken from the photo date, Sept 26, 2026).
+- More flat roof photos are coming from Ricardo (Media > Roofing > Commercial and Flat Roofing). Copy the DC originals into the Drive Media folder too.
+- `brava-price` stays empty: Ricardo's "$2,300 to $2,800, depends on house size" has no unit. Pricing advice for Ricardo is with Mario (range on the page, not a quote); needs Ricardo's OK and a unit before it is filled.
+- `leak-repair-job` stays empty: Ricardo is doing a leak repair the week of Dec 7.
+
 ## 2026-12-04: Flat Roof and TPO Repair page (ADR-027)
 
 **Done**

@@ -74,7 +74,7 @@ Local proof
 
 [IMAGE] TPO flat roof installation by our crew
 
-[P] Our most recent Old Town job was on Duke Street: we replaced the roof, rebuilt the roof beams underneath, and installed a full TPO flat roof system. We've done several other replacements and repairs around Old Town. Ricardo quotes, checks and signs off on every one.
+[P] Our most recent Old Town job was on Duke Street, in April 2023: we replaced the roof, rebuilt the roof beams underneath, and installed a full TPO flat roof system. We've done several other replacements and repairs around Old Town. Ricardo quotes, checks and signs off on every one.
 
 [LINK] See more of our work → /projects/
 

@@ -20,6 +20,10 @@ import flatTpo from '@/assets/photos/rc-flat-tpo-membrane.jpg';
 import proFlatRoof from '@/assets/photos/rc-ricardo-flat-roof.jpg';
 import flatParapet from '@/assets/photos/rc-flat-tpo-parapet-corner.jpg';
 import flatPipeBoots from '@/assets/photos/rc-flat-membrane-pipe-boots.jpg';
+// 2026-12-06: Ricardo's Washington, DC flat roof edge repair (ADR-027 addendum).
+// Phone photos from the "Roof repairs" folder Mario shared, EXIF and GPS stripped.
+import flatDcEdgeBefore from '@/assets/photos/rc-flat-dc-edge-before.jpg';
+import flatDcEdgeAfter from '@/assets/photos/rc-flat-dc-edge-after.jpg';
 import proOnRoof from '@/assets/photos/rc-ricardo-on-roof.jpg';
 import proYardSign from '@/assets/photos/rc-ricardo-front-yard-sign.jpg';
 import redRidge from '@/assets/photos/rc-red-shingle-ridge-aerial.jpg';
@@ -160,6 +164,25 @@ export const photos = {
     job: 'Commercial',
     position: 'center 45%',
     town: null,
+  },
+  flatDcEdgeBefore: {
+    src: flatDcEdgeBefore,
+    alt: 'Flat roof edge above a mansard, with the membrane held by a screwed-down termination bar and a gap opening along the edge',
+    caption: 'Before: membrane held by a termination bar, no drip edge',
+    job: 'Commercial',
+    position: 'center',
+    town: 'Washington, DC',
+    pool: false,
+    gallery: false,
+  },
+  flatDcEdgeAfter: {
+    src: flatDcEdgeAfter,
+    alt: 'Repaired flat roof edge with new white metal edge and the membrane sealed over it, above a slate mansard',
+    caption: 'After: new metal edge with the membrane sealed over it',
+    job: 'Commercial',
+    position: 'center',
+    town: 'Washington, DC',
+    pool: false,
   },
   proFlatRoof: {
     src: proFlatRoof,
