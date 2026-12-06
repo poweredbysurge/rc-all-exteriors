@@ -31,7 +31,7 @@
 | Repairs modified bitumen (torch-down) and applies Gaco roof coatings, besides TPO and EPDM | Ricardo, answer 5 |
 | 60-day warranty covers flat roof repairs, on the area repaired | Ricardo, answer 3 |
 | Clears clogged drains as part of the repair | Ricardo, answer 4 |
-| Washington, DC edge repair: membrane held by a termination bar instead of a drip edge, new metal edge put on | Ricardo, answer 1; before and after phone photos in the "Roof repairs" folder Mario shared Dec 6 (IMG_6159 to 6168). "Before" photos are camera-dated Sept 26, 2026, which is where "September 2026" comes from. The "new metal edge" wording is read from the after photos: Ricardo to confirm |
+| Washington, DC edge repair: membrane held by a termination bar instead of a drip edge, new metal edge put on | Ricardo, answer 1; before and after phone photos in the "Roof repairs" folder Mario shared Dec 6 (IMG_6159 to 6168). Ricardo confirmed Dec 6 (via Mario): completed October 2026, "we installed a new metal edge white to stop the leak". Before photos are camera-dated Sept 26, 2026 (the inspection) |
 | Duke Street job: April 2023 | Ricardo, answer 2 (also added to the Alexandria page, batch-6) |
 | No flat roof manufacturer certification | Ricardo, answer 6. Nothing claimed |
 | No RC price on the page | Ricardo, answer 8: no repair figure he can give; "small townhouse roughly $13k" is a full roof, not a repair. Price advice sent to Mario Dec 6 |

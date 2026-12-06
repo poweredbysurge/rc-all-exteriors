@@ -101,7 +101,7 @@ Proof
 
 [IMAGE] After, new metal edge with the membrane sealed over it, Washington, DC
 
-[P] In September 2026 we repaired the edge of a flat roof above a mansard in Washington, DC. Whoever worked on it before had held the membrane down with a termination bar along the edge instead of installing a drip edge, and the membrane was pulling away from it. We put on a proper metal edge and sealed the membrane over it.
+[P] In October 2026 we repaired a leaking edge on a flat roof above a mansard in Washington, DC. Whoever worked on it before had held the membrane down with a termination bar along the edge instead of installing a drip edge, and the membrane was pulling away from it. We installed a new white metal edge to stop the leak and sealed the membrane over it.
 
 [P] In April 2023, on Duke Street in Old Town Alexandria, we replaced a worn roof, rebuilt the roof beams underneath and installed a full TPO flat roof system. Ricardo ran the job from quote to sign-off.
 

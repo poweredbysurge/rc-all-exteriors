@@ -7,7 +7,7 @@
 - Gates: build, `check`, `check:production`, `check:layout` (47 pages x 15 widths) pass, `audit:rhythm` advisory only. Proof section looked at in headless Chrome at 390 and 1440.
 
 **Open**
-- Ricardo to confirm the DC wording ("We put on a proper metal edge and sealed the membrane over it") and the month (taken from the photo date, Sept 26, 2026).
+- DC job wording and month confirmed by Ricardo the same day (October 2026, new white metal edge to stop the leak). Applied.
 - More flat roof photos are coming from Ricardo (Media > Roofing > Commercial and Flat Roofing). Copy the DC originals into the Drive Media folder too.
 - `brava-price` stays empty: Ricardo's "$2,300 to $2,800, depends on house size" has no unit. Pricing advice for Ricardo is with Mario (range on the page, not a quote); needs Ricardo's OK and a unit before it is filled.
 - `leak-repair-job` stays empty: Ricardo is doing a leak repair the week of Dec 7.

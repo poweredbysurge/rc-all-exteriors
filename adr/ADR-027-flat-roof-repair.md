@@ -41,7 +41,7 @@ Ricardo answered the Dec 4 questions by email on Dec 5 (evening). Applied to `co
 - **Flat systems:** TPO, EPDM, modified bitumen (torch-down) and Gaco roof coatings. Intro, patch section, included list and a new FAQ.
 - **Warranty:** the 60-day repair warranty covers flat roof repairs (repaired area). Trust bar ("Fully licensed and insured" swapped for "60-day repair warranty", licence is still in the first item), step 4, included list, new FAQ.
 - **Drains:** RC clears clogged drains. Back in step 3, the included list and the ponding FAQ (draft 2 had cut it until confirmed).
-- **Proof:** Ricardo's Washington, DC edge repair (termination bar used where a drip edge belonged). Before and after photos `flatDcEdgeBefore` and `flatDcEdgeAfter`, from the "Roof repairs" folder Mario shared, EXIF and GPS stripped, no house number in frame. They take the proof section's slots; `proFlatRoof` leaves this page. "September 2026" comes from the camera date on the before photos.
+- **Proof:** Ricardo's Washington, DC edge repair (termination bar used where a drip edge belonged). Before and after photos `flatDcEdgeBefore` and `flatDcEdgeAfter`, from the "Roof repairs" folder Mario shared, EXIF and GPS stripped, no house number in frame. They take the proof section's slots; `proFlatRoof` leaves this page. Ricardo confirmed Dec 6: finished October 2026, new white metal edge installed to stop the leak (the before photos, dated Sept 26, are the inspection).
 - **Duke Street:** April 2023, here and on the Alexandria page (`copy/batch-6.md`).
 - **Certification:** none. Nothing claimed.
 - **Price:** not published. Ricardo has no repair figure; his "$13k small townhouse" is a full flat roof, not a repair. The Fixr national table stays as the page's price anchor.
