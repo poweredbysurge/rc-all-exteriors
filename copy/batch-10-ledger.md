@@ -24,16 +24,28 @@
 | TPO seams are heat welded; sealant doesn't bond to TPO; EPDM repaired with EPDM patches and seam tape | Industry standard repair method (TPO and EPDM manufacturer repair instructions); stated as method, no frequencies or numbers |
 | Ponding = water still there 48 hours after rain | Common industry definition (NRCA usage) |
 
+## Rows added Dec 6, 2026 (Ricardo's email reply, sent Dec 5 evening, thread "6 new pages going live Dec 18")
+
+| Claim in copy | Source |
+|---|---|
+| Repairs modified bitumen (torch-down) and applies Gaco roof coatings, besides TPO and EPDM | Ricardo, answer 5 |
+| 60-day warranty covers flat roof repairs, on the area repaired | Ricardo, answer 3 |
+| Clears clogged drains as part of the repair | Ricardo, answer 4 |
+| Washington, DC edge repair: membrane held by a termination bar instead of a drip edge, new metal edge put on | Ricardo, answer 1; before and after phone photos in the "Roof repairs" folder Mario shared Dec 6 (IMG_6159 to 6168). Ricardo confirmed Dec 6 (via Mario): completed October 2026, "we installed a new metal edge white to stop the leak". Before photos are camera-dated Sept 26, 2026 (the inspection) |
+| Duke Street job: April 2023 | Ricardo, answer 2 (also added to the Alexandria page, batch-6) |
+| No flat roof manufacturer certification | Ricardo, answer 6. Nothing claimed |
+| No RC price on the page | Ricardo, answer 8: no repair figure he can give; "small townhouse roughly $13k" is a full roof, not a repair. Price advice sent to Mario Dec 6 |
+
 ## Proof placement
 
 | Claim, doubt or service | Proof beside it |
 |---|---|
-| We repair flat roofs | Duke Street TPO job; RC flat roof photos |
+| We repair flat roofs | DC edge repair, before and after photos; Duke Street TPO job (April 2023) |
 | "You'll sell me a new roof" | Dec 2025 Google review quote |
 | Who stands behind it | Class A licence number, BBB, since 2014, Megan Hawkins review |
 | Cost worries | Fixr national table, labeled third-party |
 
-## Needed from Ricardo
+## Needed from Ricardo (items 1 to 5 answered Dec 5; still open: more flat roof photos, which Ricardo is uploading)
 
 1. One real flat roof repair (not a new roof): town, month and year, what failed (seam, flashing, drain, puncture, ponding), before and after photos. Goes in "Flat roofs we've worked on". Biggest gap on the page.
 2. The month and year of the Duke Street job, and a review from that customer if there is one.

@@ -2,7 +2,7 @@
 
 ## 2026-12-03: Google Ads landing pages (ADR-028). Branch `ads-landing-pages`, NOT merged
 
-**Dec 5:** main merged into the branch. The landing copy moved from `copy/batch-9.md` to `copy/batch-11.md` and the ADR from 026 to 028, because main took both for the January pages and the flat roof page.
+**Dec 5:** main merged into the branch. The landing copy moved from `copy/batch-9.md` to `copy/batch-11.md` and the ADR from 026 to 028, because main took both for the January pages and the flat roof page. **Dec 7:** main merged again (flat roof updates); no landing page changes.
 
 **Done (on the branch):** three noindex landing pages for the RC search campaign, `/lp/roof-repair/`, `/lp/roof-replacement/`, `/lp/woodbridge-roofer/`, from `copy/batch-11.md` through `src/pages/lp/[slug].astro`. Landing chrome in `Base` (`landing`), `Header` (`landing`), new `LandingFooter`. `adsPhone` in `business.json` with `ADS_PHONE` / `ADS_TEL` falling back to the main number. Town in the H1 from `src/scripts/lp-geo.ts`. Google Ads conversion on lead step 1 when `PUBLIC_GADS_ID` and `PUBLIC_GADS_SEND_TO` are set. `check-integrity` knows the `/lp/` number rule.
 
@@ -15,6 +15,18 @@
 - `GEO` map in `lp-geo.ts`: location IDs from the account after the campaign's locations are loaded.
 
 **Resume:** `npm run build && npm run check`, then `node scripts/serve-static.mjs 4399` and `BASE_URL=http://localhost:4399 npm run check:layout`. Look at each `/lp/` page at 390 and 1440, and `/lp/roof-repair/?area=fairfax` for the H1.
+
+## 2026-12-06: Ricardo's flat roof answers and DC repair photos (ADR-027 addendum)
+
+**Done**
+- `/flat-roof-repair/`: torch-down and Gaco coatings added, 60-day repair warranty (trust bar, steps, included list, FAQ), drain clearing back in, two new FAQs, and Ricardo's Washington, DC edge repair as proof with before and after photos (`flatDcEdgeBefore`, `flatDcEdgeAfter`). Duke Street dated April 2023 here and on Alexandria.
+- Gates: build, `check`, `check:production`, `check:layout` (47 pages x 15 widths) pass, `audit:rhythm` advisory only. Proof section looked at in headless Chrome at 390 and 1440.
+
+**Open**
+- DC job wording and month confirmed by Ricardo the same day (October 2026, new white metal edge to stop the leak). Applied.
+- More flat roof photos are coming from Ricardo (Media > Roofing > Commercial and Flat Roofing). Copy the DC originals into the Drive Media folder too.
+- Decision Dec 6 (Mario): no RC prices on the site. `brava-price` stays empty and the flat roof page keeps only the labeled Fixr national table.
+- `leak-repair-job` stays empty: Ricardo is doing a leak repair the week of Dec 7.
 
 ## 2026-12-04: Flat Roof and TPO Repair page (ADR-027)
 
