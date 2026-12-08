@@ -1,6 +1,6 @@
 # ADR-028: Services hub expanded (WQA 2026-11-02 page upgrade)
 
-Date: 2026-12-08. Status: drafted on branch, waiting on Mario's approval to merge.
+Date: 2026-12-08. Status: accepted. Mario approved publishing on Dec 8.
 
 ## Context
 The Nov 2 WQA flagged `/services/` as a thin money page (496 words): "expand to 1,000w+ with conversion content, social proof, FAQs". The Agency OS task "WQA 2026-11-02: page upgrades" was past due (Dec 2).

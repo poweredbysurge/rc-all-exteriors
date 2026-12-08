@@ -1,13 +1,13 @@
 # Working order: RC All Exteriors
 
-## 2026-12-08: Services hub expanded (ADR-028). On branch claude/services-hub-upgrade, NOT on main
+## 2026-12-08: Services hub expanded (ADR-028). Published to main (Mario approved Dec 8)
 
 **Done**
 - `/services/` rewritten to the hub blueprint (about 1,215 words, was 496), Fable copy scored 84. Image-led cards for 10 of 14 children.
 - Gates: build, `check`, `check:production`, `check:layout` (47 pages x 15 widths) pass. `audit:rhythm` gives the usual four-light-bands advisory.
 
 **Open**
-- Mario approves, then merge to main and push (publishes). Request indexing for /services/ the same day.
+- Request indexing for /services/ (Dec 8).
 - Duke Street 2023 wording (see ADR-028).
 
 **Resume:** `git checkout claude/services-hub-upgrade && npm run build && npm run check`, then `node scripts/serve-static.mjs 4399` and open `http://localhost:4399/services/`.
