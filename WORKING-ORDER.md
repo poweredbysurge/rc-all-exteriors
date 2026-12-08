@@ -1,5 +1,19 @@
 # Working order: RC All Exteriors
 
+## 2026-12-08: on-page checks, image weight (ADR-028). NOT build-verified, NOT pushed
+
+**Done (in the working tree on `task/c8ebb1e7`)**
+- Speed: `src/lib/images.ts` steps quality down by pixel count; `scripts/fit-image-budget.mjs` runs at the end of `npm run build` and re-encodes any WebP or AVIF in `_astro` over 290,000 bytes, failing the build if one cannot fit.
+- Read from the rendered pages in `dist/client` (47 pages): every `<img>` has width and height, the hero is eager with `fetchpriority="high"`, the rest are lazy, fonts are self-hosted and preloaded (no font host to preconnect to).
+- Noindex and schema: no change needed. Sitemap lists 40 indexable pages; the six January pages and `/thank-you/` carry noindex and are out of it. RoofingContractor on every page, Service on service and town pages, BreadcrumbList on inner pages, FAQPage where questions show, Article on guides.
+
+**Blocked: the full build never finished in the agent run.** The checks tool stops after 300 silent seconds and a cold image build takes longer. Pages rendered, but `fit-image-budget` did not run, so the 300 KB line is not measured.
+
+**Open**
+- Guides emit `Article`, not `BlogPosting`. The on-page check did not flag it. Change the type in `src/lib/schema.ts` if Mario wants it.
+
+**Resume:** `npm run build` (the last line prints the heaviest image), then `npm run check:production`, then `node scripts/serve-static.mjs 4399` and `BASE_URL=http://localhost:4399 npm run check:layout`. Look at the hero and a 1440px figure on a 2x screen before pushing.
+
 ## 2026-12-06: Ricardo's flat roof answers and DC repair photos (ADR-027 addendum)
 
 **Done**

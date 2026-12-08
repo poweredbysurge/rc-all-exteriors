@@ -21,14 +21,25 @@ interface Crop {
   position?: string;
 }
 
+// No image on a page may weigh more than 300 KB (ADR-028). Bytes grow with the
+// pixel count, so quality steps down as a derivative gets bigger. The big ones
+// are drawn at 2x density, where the lower quality does not show.
+// scripts/fit-image-budget.mjs catches whatever still lands over the line.
+function qualityFor(format: 'avif' | 'webp', pixels: number): number {
+  const mp = pixels / 1e6;
+  if (format === 'avif') return mp <= 1.1 ? 52 : mp <= 1.6 ? 46 : mp <= 2.2 ? 40 : 34;
+  return mp <= 0.7 ? 72 : mp <= 1.1 ? 64 : mp <= 1.6 ? 56 : mp <= 2.2 ? 48 : 40;
+}
+
 async function one(src: ImageMetadata, width: number, format: 'avif' | 'webp', crop: Crop) {
   const height = crop.ratio ? Math.round(width / crop.ratio) : undefined;
+  const pixels = width * (height ?? Math.round((width * src.height) / src.width));
   return getImage({
     src,
     width,
     ...(height ? { height, fit: 'cover' as const, position: crop.position ?? 'center' } : {}),
     format,
-    quality: format === 'avif' ? 52 : 72,
+    quality: qualityFor(format, pixels),
   });
 }
 
