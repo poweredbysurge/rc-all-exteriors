@@ -244,7 +244,7 @@ Roofing and Exterior Services \| RC All Exteriors, Woodbridge
 
 [META DESCRIPTION]
 
-Roof replacement, roof repair, storm damage, gutters, siding, windows, and doors for homes and businesses in Woodbridge and Northern Virginia.
+Roofing and exterior services in Woodbridge and Northern Virginia: roof replacement, roof repair, storm damage, gutters, and siding. Book a free inspection.
 
 Primary keyword
 
@@ -256,7 +256,7 @@ roofing company woodbridge va, exterior contractors northern virginia
 
 [SCHEMA]
 
-CollectionPage · ItemList of services · BreadcrumbList
+CollectionPage · ItemList of services · BreadcrumbList · FAQPage
 
 Kept from current site
 
@@ -266,9 +266,15 @@ Hero
 
 [H1] Roofing and Exterior Services
 
-[SUBHEAD] Complete exterior services for homes and businesses in Woodbridge and Northern Virginia. From roofing to windows, one licensed contractor.
+[SUBHEAD] Something is wrong on the outside of your house, and you don't know who to call. We fix roofs, gutters, siding, windows, and doors across Woodbridge and Northern Virginia.
 
 [CTA PRIMARY] Book a Free Roof Inspection
+
+[TRUST BAR] Virginia Class A Contractor #2705196138 · BBB Accredited · Financing available · Open Monday to Saturday
+
+Intro
+
+[P] RC All Exteriors replaces and repairs roofs, gutters, siding, windows, and doors for homes and businesses in Woodbridge and across Northern Virginia. On an inspection, Ricardo walks the roof and traces the problem himself. Pick your service below, or go to "Start with what you're seeing" if you can't name the fix yet.
 
 Roofing
 
@@ -306,11 +312,100 @@ Exteriors
 
 [CARD] Siding \| Vinyl, fiber cement, and wood siding, with color-matched repairs. \| /siding/
 
+How to choose
+
+[H2] Start with what you're seeing
+
+[P] You probably came here with a problem and no name for the fix. Find what you're seeing in this list and start on that page.
+
+[LIST]
+
+- If water is coming in during a storm, call (703) 677-1976 and start with [emergency roof repair](/emergency-roof-repair/).
+- If you see a stain on the ceiling or a drip, start with [roof repair](/roof-repair/).
+- If shingles are missing after a windy night, start with [storm damage](/storm-damage-roof-repair/). If you plan to file a claim, read [insurance claims](/insurance-claims/) next.
+- If your roof is 20 years old or more, start with a [free roof inspection](/free-roof-inspection/). It tells you whether the roof needs repairs or a [roof replacement](/roof-replacement/).
+- If puddles sit on a flat roof or a porch roof, start with [flat roof repair](/flat-roof-repair/).
+- If the trouble is around the roof, pick the part: [gutters](/gutters/) that overflow, [windows](/windows-doors/) that let in a draft, or a [skylight](/skylights/) that leaks.
+
+How a job works
+
+[H2] How a job works, from inspection to warranty
+
+[STEPS]
+
+1. Free inspection. We inspect the roof and take photos of what we find, so you see the problem yourself instead of taking our word for it.
+2. Written price. You get the price in writing before any work starts. On an insurance claim, we write an itemized estimate and meet your adjuster.
+3. The work. Repairs are made with matching materials. Most roof replacements on a typical house take one day.
+4. Final check and warranty. You get photos of the finished work. Every roof we install carries a 10-year workmanship warranty that transfers once, and repairs carry a 60-day warranty. The terms are on our [warranty](/warranty/) page.
+
 One contractor
 
 [H2] One contractor for the whole outside of your house
 
 [P] Roof, gutters, siding, windows, and doors all work together to keep water out. When one licensed crew handles all of it, nothing gets missed between trades.
+
+[P] It also means one inspection, one written price and one number to call when the job covers more than the roof. You don't have to line up a roofer, a gutter company and a window company and hope they agree. If you'd rather pay over time, see [financing](/financing/).
+
+Proof
+
+[H2] Who you're hiring
+
+[P] Ricardo Castro owns RC All Exteriors. He has worked in roofing and construction since 2014. He started on the roof, then spent years with a major roofing supplier, so he learned the installation first and the materials second. He started the company in 2025. Read more [about Ricardo](/about/).
+
+[LIST]
+
+- CertainTeed ShingleMaster. We install CertainTeed Landmark and Landmark Pro shingles on most roofs.
+- Integrity Roof System available, with CertainTeed's SureStart PLUS 3-Star extended warranty.
+- Brava Cedar Shake Level 1 certified installer.
+- Fully insured.
+
+Recent jobs
+
+[H2] Three jobs, with the place and the date
+
+[P] These are jobs we did ourselves. Each one links to the page that tells more.
+
+[LIST]
+
+- Arlington, 10th Road North, November 2025. We did a [full roof replacement](/service-areas/arlington-va/) on a home on this street.
+- Washington, DC, October 2026. A flat roof edge was leaking where the membrane was held by a screwed-down termination bar. We installed a new white metal edge and sealed the membrane over it to [stop the leak](/flat-roof-repair/).
+- Old Town Alexandria, Duke Street, April 2023. We replaced the roof, rebuilt the roof beams underneath, and installed a [full TPO flat roof system](/service-areas/alexandria-va/).
+
+Reviews
+
+[H2] What customers wrote on Google
+
+[REVIEW] "Ricardo's determined efforts in dealing with the insurer resulted in a new full roof." John W Allen, Google review, October 2025
+
+[REVIEW] "Arrived on time and were respectful of our tender young lawn and our established hydrangeas. Cleanup was very well done." C John Long, Google review, May 2025
+
+[REVIEW] "Ricardo is an effective communicator, worked directly with our insurance company, and kept us informed every step of the way." Rick Day, Google review, June 2026
+
+[LINK] Read more reviews → /reviews/
+
+FAQ
+
+[H2] Questions about our services
+
+[FAQ Q] What areas do you serve?
+
+[FAQ A] Woodbridge and Northern Virginia. That covers Woodbridge, Lake Ridge, Lorton, Fairfax Station, Fairfax, Springfield, Alexandria, Arlington, McLean and Great Falls. The [service areas](/service-areas/) page lists them all. If you're close to one of these towns and not sure, call (703) 677-1976 and ask.
+
+[FAQ Q] Do you work on commercial buildings?
+
+[FAQ A] Yes. We replace and repair roofs on commercial buildings as well as homes. On flat and low-slope roofs we work with TPO, EPDM and modified bitumen, and we apply Gaco roof coatings. We also install metal and shingle roofs on commercial buildings. See [commercial roofing](/commercial-roofing/) and [flat roof repair](/flat-roof-repair/).
+
+[FAQ Q] How do I know if I need a repair or a new roof?
+
+[FAQ A] The free inspection answers that. We look at the whole roof, take photos and tell you what needs attention and what doesn't. Then you get a written price for the work we recommend, before anything starts. The decision stays with you. Start with a [free roof inspection](/free-roof-inspection/).
+
+[FAQ Q] Does insurance pay for roof work?
+
+[FAQ A] It can, when a storm caused the damage. Your insurer decides what is covered. Our part is the evidence: we photograph the roof, write an itemized estimate and meet your adjuster. The [insurance claims](/insurance-claims/) page walks through how a claim goes.
+
+[FAQ Q] Do you offer financing?
+
+[FAQ A] Yes, through Enhancify. Enhancify matches you with lenders, so you can pay for a roof or exterior job over time. Rates and terms vary by lender and by applicant, so we don't quote them on this page. The [financing](/financing/) page explains how it works.
 
 CTA
 
@@ -322,7 +417,7 @@ CTA
 
 [CTA SECONDARY] Call or text (703) 677-1976
 
-Internal links on this page: all 13 service pages · /financing/ · / (breadcrumb)
+Internal links on this page: all 14 service pages · /financing/ · /service-areas/ · /about/ · /warranty/ · /reviews/ · / (breadcrumb)
 
 ------------------------------------------------------------------------
 

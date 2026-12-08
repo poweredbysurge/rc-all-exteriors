@@ -1,8 +1,25 @@
 ---
-// Services hub. Copy: batch-4 section 3.
+// Services hub. Copy: batch-4 section 3 (expanded Dec 8, ADR-028).
 import TrustPage from '@/components/TrustPage.astro';
+import type { PhotoKey } from '@/data/photos';
 import { services } from '@/data/nav';
 import { itemListSchema } from '@/lib/schema';
+
+// One real job photo per card, none repeated on the page (PAGE-TEMPLATES 4.5).
+// Metal roofing, windows, gutters and siding have no matching RC photo yet, so
+// those cards keep their icon (never stock).
+const cardPhotos: Record<string, PhotoKey> = {
+  '/roof-replacement/': 'twoStory',
+  '/roof-repair/': 'chimneyFlashing',
+  '/storm-damage-roof-repair/': 'redRidge',
+  '/insurance-claims/': 'newVsOld1',
+  '/emergency-roof-repair/': 'newDecking',
+  '/free-roof-inspection/': 'proOnRoof',
+  '/certainteed-roofing/': 'crewRidgeCap',
+  '/commercial-roofing/': 'flatTpo',
+  '/flat-roof-repair/': 'flatDcEdgeAfter',
+  '/skylights/': 'fsSkylightAfter',
+};
 ---
 
-<TrustPage path="/services/" pageType="CollectionPage" schema={[itemListSchema(services.map((s) => ({ name: s.label, href: s.href })))]} />
+<TrustPage path="/services/" pageType="CollectionPage" cardPhotos={cardPhotos} schema={[itemListSchema(services.map((s) => ({ name: s.label, href: s.href })))]} />

@@ -45,8 +45,10 @@ interface Props {
   cardTag?: 'h2' | 'h3';
   /** The ShingleMaster badge under the H2 of a split section (ADR-016). */
   badge?: boolean;
+  /** Real job photos for linked cards, by href (hub pages, ADR-028). A card with none keeps its icon. */
+  cardPhotos?: Record<string, PhotoKey>;
 }
-const { section, bg = 'surface', quiet = false, eyebrow, media, images, cardTag = 'h3', photo = null, badge = false } = Astro.props;
+const { section, bg = 'surface', quiet = false, eyebrow, media, images, cardTag = 'h3', photo = null, badge = false, cardPhotos = {} } = Astro.props;
 const onDark = bg === 'contrast';
 
 const kind = kindOf(section);
@@ -156,7 +158,7 @@ const cardCols = cards.length >= 4 && cards.length % 3 !== 0 ? 'md:grid-cols-2 x
         <div class:list={['grid grid-cols-1 gap-5 lg:gap-6', cardCols]}>
           {cards.map((card, i) => (
             <div class="reveal" style={`--reveal-i:${Math.min(i, 5)}`}>
-              <ServiceCard title={card.title} text={card.inline} href={card.href!} tag={cardTag} />
+              <ServiceCard title={card.title} text={card.inline} href={card.href!} tag={cardTag} photo={cardPhotos[card.href!]} sizes="(min-width: 1280px) 300px, (min-width: 768px) 46vw, 92vw" />
             </div>
           ))}
         </div>

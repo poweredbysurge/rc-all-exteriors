@@ -27,8 +27,10 @@ interface Props {
   /** A real photo for the hero [IMAGE] slot, shown under the hero. */
   heroPhoto?: PhotoKey;
   hasLeadCard?: boolean;
+  /** Real job photos for the hub's service cards, by href (ADR-028). */
+  cardPhotos?: Record<string, PhotoKey>;
 }
-const { path, pageType = 'WebPage', schema = [], skip = [], heroPhoto, hasLeadCard = false } = Astro.props;
+const { path, pageType = 'WebPage', schema = [], skip = [], heroPhoto, hasLeadCard = false, cardPhotos = {} } = Astro.props;
 const page = getPage(path);
 const meta = metaFor(page);
 
@@ -82,7 +84,7 @@ const { plans: plan } = planRhythm(body, {
     )
   }
 
-  {body.map((s, i) => <ContentSection section={s} bg={plan[i].bg} photo={plan[i].photo} cardTag="h3" badge={BADGE_SECTIONS[path] === s.name} />)}
+  {body.map((s, i) => <ContentSection section={s} bg={plan[i].bg} photo={plan[i].photo} cardTag="h3" badge={BADGE_SECTIONS[path] === s.name} cardPhotos={cardPhotos} />)}
 
   <slot />
 
