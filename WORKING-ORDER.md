@@ -8,7 +8,7 @@
 
 **Open**
 - Request indexing for /services/ (Dec 8).
-- Duke Street 2023 wording (see ADR-028).
+- Duke Street 2023 wording: keep "we replaced" (Mario, Dec 8).
 
 **Resume:** `git checkout claude/services-hub-upgrade && npm run build && npm run check`, then `node scripts/serve-static.mjs 4399` and open `http://localhost:4399/services/`.
 

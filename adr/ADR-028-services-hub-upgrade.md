@@ -11,4 +11,4 @@ The Nov 2 WQA flagged `/services/` as a thin money page (496 words): "expand to 
 
 ## Open
 - The hero `[TRUST BAR]` line is not rendered by `TrustPage` (PageHero has no trust strip). Left in the copy for when hubs get one.
-- The Duke Street job (April 2023) predates the company (2025); same wording is already live on Alexandria and flat roof pages. Mario to decide whether it reads "Ricardo replaced" instead.
+- Duke Street job (April 2023) wording: Mario decided Dec 8 to keep "we replaced" as is.
