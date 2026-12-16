@@ -11,7 +11,9 @@ Trailing slash: **yes** (the copy's `[URL]` values all carry one). Astro config 
 | Brand + Woodbridge contractor | `/` | roofing contractor woodbridge va |
 | Replacement | `/roof-replacement/` | roof replacement woodbridge va, new roof |
 | Repair | `/roof-repair/` | roof repair woodbridge va |
-| Leak / emergency | `/emergency-roof-repair/` | roof leak repair, emergency roof repair |
+| Emergency | `/emergency-roof-repair/` | emergency roof repair, roof leaking now, roof tarping (water coming in right now) |
+| Leak repair | `/roof-leak-repair/` | roof leak repair, roof leak repair woodbridge va (finding and fixing a leak that is not an emergency). Split Dec 16, 2026, ADR-029 |
+| Woodbridge city page | `/service-areas/woodbridge-va/` | roofing company woodbridge va, roofers in woodbridge va, Dale City and Lake Ridge. The homepage keeps roofing contractor woodbridge va |
 | Storm / insurance | `/storm-damage-roof-repair/` | storm damage roof repair, hail, insurance claim |
 | Inspection offer | `/free-roof-inspection/` | free roof inspection (2,500/mo US) |
 | Materials | `/certainteed-roofing/`, `/metal-roofing/` | certainteed roofing contractor, metal roofing northern virginia |
@@ -29,7 +31,7 @@ Trailing slash: **yes** (the copy's `[URL]` values all carry one). Astro config 
 | 3 | `/roof-repair/` | Service hub | roof repair woodbridge va | batch-1 §4 | Roof Repair in Woodbridge, VA |
 | 4 | `/storm-damage-roof-repair/` | Service hub | storm damage roof repair | batch-1 §5 | Storm Damage Roof Repair in Northern Virginia |
 | 5 | `/free-roof-inspection/` | Offer / form page | free roof inspection | batch-1 §6 | Free Roof Inspection in Woodbridge, VA |
-| 6 | `/emergency-roof-repair/` | Service hub (urgent variant) | roof leak repair | batch-2 §1 | Roof Leaking? Emergency Roof Repair in Woodbridge, VA |
+| 6 | `/emergency-roof-repair/` | Service hub (urgent variant) | emergency roof repair | batch-2 §1 | Roof Leaking? Emergency Roof Repair in Woodbridge, VA |
 | 7 | `/warranty/` | Trust page | roofing warranty woodbridge va | batch-2 §2 | A 10-Year Workmanship Warranty on Every Roof |
 | 8 | `/financing/` | Trust page | roof financing | batch-2 §3 | Roof Financing for Woodbridge Homeowners |
 | 9 | `/about/` | About | brand | batch-2 §4 | About RC All Exteriors |

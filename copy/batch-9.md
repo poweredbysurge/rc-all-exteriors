@@ -22,11 +22,11 @@ Value
 
 [META TITLE]
 
-Roofing Contractor in Woodbridge, VA \| RC All Exteriors
+Roofing Company in Woodbridge, VA \| RC All Exteriors
 
 [META DESCRIPTION]
 
-Roof repair and replacement from a roofer based in Woodbridge. Class A licensed, written estimates, 10-year workmanship warranty. Book a free inspection.
+Woodbridge roofing company for Dale City, Lake Ridge and nearby. Class A licensed, written estimates, 10-year workmanship warranty. Book a free inspection.
 
 [SCHEMA]
 
@@ -34,9 +34,9 @@ RoofingContractor (areaServed: Woodbridge, VA) · FAQPage · BreadcrumbList
 
 Hero
 
-[H1] Roofing Contractor in Woodbridge, VA
+[H1] Roofing Company in Woodbridge, VA
 
-[SUBHEAD] Woodbridge is our home base. Roof repair, replacement and storm damage help from a Class A licensed roofer, with the owner on every job.
+[SUBHEAD] We're based right here. Ricardo inspects your roof himself, shows you the photos and tells you whether it needs a repair, a new roof or nothing yet.
 
 [CTA PRIMARY] Book a Free Roof Inspection
 
@@ -46,19 +46,17 @@ Hero
 
 Intro
 
-[P] RC All Exteriors is a roofing contractor based in Woodbridge, VA. Ricardo Castro, who has worked in roofing since 2014, founded the company in 2025. Every job starts with a free inspection and a written, itemized estimate.
+[P] RC All Exteriors is a roofing company based in Woodbridge, VA. Ricardo Castro, who has worked in roofing since 2014, founded the company in 2025. We repair and replace roofs in Dale City, Lake Ridge and the rest of Woodbridge, and every job starts with a free inspection and a written, itemized estimate.
 
 [P] Maybe a stain showed up on the ceiling after the last hard rain. Maybe you found shingles in the yard, or the roof is the one the builder put on and a neighbor just replaced theirs. You want someone local to get on the roof and tell you plainly what it needs.
 
-[P] That's the call we take every week. Most inspections are scheduled within 24 to 48 hours.
+[P] Most inspections are scheduled within 24 to 48 hours.
 
 Why so many Woodbridge roofs are coming due
 
 [H2] Why so many Woodbridge roofs are coming due
 
-[P] Much of Dale City and Lake Ridge was built decades ago. Builder-grade shingles last roughly 20 to 30 years, so many of these homes are past their first roof and coming up on the next one.
-
-[FILL] woodbridge-build-dates
+[P] Dale City opened in June 1965, and Prince William County's own history counts 1,789 occupied homes there by September 1968. The first Lake Ridge neighborhoods were under way by 1969, and building went on in both for decades. Builder-grade shingles last roughly 20 to 30 years. So the oldest homes here are on at least their second roof, and many of the newer ones are reaching their first replacement now.
 
 [P] The trouble with an aging roof is that it fails quietly. Shingles lose their grit, the seals let go, and water finds the flashing around a chimney or vent first. By the time a stain shows on the ceiling, the plywood above it has usually been wet for a while. Wet plywood rots, and rotted decking adds cost to every roof job.
 
@@ -116,7 +114,7 @@ What drives the price
 - Steepness and shape. Hips, valleys and dormers take more time and safety gear than a simple gable.
 - Material. CertainTeed Landmark architectural shingles cost least. Metal, cedar and Brava synthetic shake cost more.
 
-[P] One customer summed up our pricing this way: "Best of all their prices are 10-15% less than everyone else's." Bob Gull, Google review, May 2025.
+[P] We don't put prices on the website, because two same-size houses can need very different roofs. You get one written number after Ricardo has been on yours. A customer who hired us for a roof and later for windows wrote: "His prices were competitive, and he always picks up the phone or calls you back fast which is appreciated." Tricia Wright, Google review, November 2026.
 
 Why us
 
@@ -148,7 +146,7 @@ FAQ
 
 [FAQ Q] How fast can you get to my house?
 
-[FAQ A] We're based in Woodbridge, so quickly. Most inspections are scheduled within 24 to 48 hours of your call or text to (703) 677-1976. If water is coming in right now, tell us and we tarp first.
+[FAQ A] We're based in Woodbridge, so quickly. Most inspections are scheduled within 24 to 48 hours of your call or text to (703) 677-1976. If water is coming in right now, tell us and we tarp first. Our [roof leak repair](/roof-leak-repair/) page explains how we track a leak to its source.
 
 [FAQ Q] I'm in a Lake Ridge or Dale City townhouse. Can you replace just my roof?
 
@@ -166,13 +164,13 @@ CTA
 
 [H2] Get a straight answer about your Woodbridge roof
 
-[P] Free inspection, photos of what we find and a written price. Call or text (703) 677-1976.
+[P] If a stain has already shown up, the wood above it has been wet for a while, and every rain adds to it. The inspection is free and takes one visit. You get photos of what we find and a written price. Call or text (703) 677-1976.
 
 [CTA PRIMARY] Book a Free Roof Inspection
 
 [CTA SECONDARY] Call or text (703) 677-1976
 
-Internal links on this page: /service-areas/lorton-va/ · /roof-repair/ · /roof-replacement/ · /guides/roof-repair-or-replacement/
+Internal links on this page: /service-areas/lorton-va/ · /roof-repair/ · /roof-replacement/ · /roof-leak-repair/ · /guides/roof-repair-or-replacement/
 
 ------------------------------------------------------------------------
 
@@ -220,7 +218,7 @@ Intro
 
 [P] Most leaks are a small repair if they're caught early. The ones that get expensive are the ones that sit.
 
-[P] If water is coming in right now, call (703) 677-1976. We tarp first and repair after, and we answer emergency calls after hours and on weekends.
+[P] If water is coming in right now, call (703) 677-1976. We tarp first and repair after, and we answer emergency calls after hours and on weekends. Our [emergency roof repair](/emergency-roof-repair/) page covers what to do while you wait.
 
 Why the stain is rarely under the leak
 
@@ -249,23 +247,25 @@ How we fix a leak
 1. We find the source. Ricardo inspects the roof for hidden damage and the real cause of the leak, and shows you photos of it.
 2. You get a written price. The repair plan lists the work and the materials. We don't quote repairs online, because the fix depends on what we find.
 3. We repair it with matching materials. New flashing, a new boot, replacement shingles matched to the roof, or new decking where the wood has rotted.
-4. We stand behind it. The repaired area carries a 60-day warranty. If it leaks there again, call (703) 677-1976 with your address and what you're seeing, and we come out and find the cause.
+4. We stand behind it. The repaired area carries a 60-day warranty. If it leaks there again within 60 days, call (703) 677-1976 with your address and what you're seeing. We come out and find the cause, and if it's our repair, the fix is on us.
 
 What a fixed leak looks like
 
 [H2] What a fixed leak looks like
 
+[P] In December 2026 a homeowner called us about water damage on a powder room ceiling. Ricardo inspected the roof and traced it to the chimney, where the flashing and some shingles needed replacing. He showed her photos of the roof before and after the repair.
+
+[REVIEW] "I had water damage on a the ceiling of a powder room. Ricardo came out and inspected the roof and informed me that the flashing and some shingles needed replaced around the chimney. He took time to show me pictures of how the roof looked before and after the work was completed." Patricia Byrne, Google review, December 2026
+
+[P] Some leaks are past a repair. On a home in Fairfax Station, water was getting in around an old skylight and had damaged the area around it. That job finished with a new roof and new VELUX solar-powered venting skylights.
+
+[FILL] fairfax-station-date
+
 [IMAGE] Before, water damage around the old skylight, Fairfax Station
 
 [IMAGE] After, new roof and VELUX solar-powered venting skylights, Fairfax Station
 
-[P] On a home in Fairfax Station, water was getting in around an old skylight and had damaged the area around it. The job finished with a new roof and new VELUX solar-powered venting skylights.
-
-[FILL] fairfax-station-date
-
 [FILL] leak-repair-job
-
-[P] A customer whose job included new skylights and a leaky window wrote: "They replaced our roof, fixed a leaky window, replaced skylights, and some damaged siding. Simply put, they did what they promised and then some." Rick Day, Google review, June 2026.
 
 What's included in a leak repair
 
@@ -281,15 +281,17 @@ What's included in a leak repair
 
 [P] Not included: interior repairs like drywall and paint. We tell you what we saw inside so your painter or your insurer knows.
 
-The three worries we hear most
+The four worries we hear most
 
-[H2] The three worries we hear most
+[H2] The four worries we hear most
 
 [P] "You'll tell me I need a whole new roof." If a repair will do, we say so and quote the repair. A customer wrote in December 2025: "Fixed my roof, didn't try to sell me a bunch of stuff I didn't need." When a roof is worn out everywhere and the leaks keep moving, we explain why a patch won't hold. The decision stays yours.
 
 [P] "The price will change once you're up there." You get the written price first. If we open the roof and find rotted wood we couldn't see, you see it and its price before we go further.
 
-[P] "The last roofer patched it and it leaked again." That usually means the patch went over the stain and not the source. We trace the water first, and the repair is warrantied for 60 days.
+[P] "The last roofer patched it and it leaked again." That usually means the patch went over the stain and missed the source. We trace the water first and show you the entry point in photos before we fix it.
+
+[P] "The patch will stick out." We match the shingles to the roof you have. A customer who had us replace six skylights wrote in November 2026: "The work included re-shingling around the new skylights which matched the current roof perfectly." Michael McDermott, Google review.
 
 Who stands behind the repair
 
@@ -359,7 +361,7 @@ Brava Synthetic Cedar Shake Roofing in Northern VA \| RC
 
 [META DESCRIPTION]
 
-The look of cedar shake without the upkeep. Class 4 hail rated Brava roofing, installed by a Brava-trained, Class A licensed contractor. Book a free estimate.
+The look of cedar shake with far less upkeep. Class 4 hail rated Brava roofing, installed by a Brava-trained, Class A licensed contractor. Book a free estimate.
 
 [SCHEMA]
 
@@ -369,7 +371,7 @@ Hero
 
 [H1] Brava Synthetic Cedar Shake Roofing in Northern Virginia
 
-[SUBHEAD] The look of hand-split cedar, in a composite that carries the top hail rating and, by Brava's account, doesn't absorb water. Installed by an owner who trained with Brava.
+[SUBHEAD] The look of hand-split cedar in a composite with the top hail rating, and without the sealing and treating that wood needs. Installed by an owner who trained with Brava.
 
 [CTA PRIMARY] Book a Free Estimate
 
@@ -420,7 +422,7 @@ How we install it
 2. Full tear-off. Brava requires the old roofing to come off to keep its warranty, so we never lay it over old shingles. That also lets us see the decking.
 3. Decking and underlayment. Rotted plywood is replaced, with five sheets included in our estimate, and new underlayment goes down.
 4. The tiles go on to Brava's spacing. Brava requires at least 3/16 inch between field tiles, and we install only when it's above freezing, as Brava's warranty calls for.
-5. Sign-off. Ricardo checks the roof himself, the crew cleans up, and you get our 10-year workmanship warranty.
+5. Sign-off. Ricardo checks the roof himself, the crew cleans up, and you get our 10-year workmanship warranty. To use it, call (703) 677-1976 with your address and what you're seeing. We come out and find the cause, and if it's our workmanship, the fix is on us.
 
 A Brava roof we finished in October 2026
 
@@ -455,7 +457,9 @@ Questions we hear before people choose Brava
 
 [P] "Is the installer trained on it?" Ricardo completed Brava's Cedar Shake Installation Training, Level 1, in May 2026. Brava doesn't require certified installers. We took the training anyway, because the spacing and fastening are not the same as shingles.
 
-[P] "What about my HOA?" That's your association's call, so ask before you fall in love with a color. Send us the guidelines and we'll bring samples and product sheets you can submit.
+[P] "What about my HOA?" In the Annandale neighborhood above, the association approved Brava as an alternative to real cedar, and we have now installed two Brava roofs there. Every association decides for itself, so ask before you fall in love with a color. Send us the guidelines and we'll bring samples and product sheets you can submit.
+
+[P] "Will a premium roof get a careful price?" A customer who chose premium materials for a roof and siding project wrote in December 2026: "Even when we asked for premium materials, he worked to get us the best price without cutting corners." Shiji, Google review.
 
 Who stands behind it
 
@@ -467,7 +471,7 @@ What a Brava roof costs
 
 [H2] What a Brava roof costs
 
-[P] More than an asphalt shingle roof, and the gap depends on your roof. Mansards and steep slopes take more labor. Decking repairs add to any job. We don't publish prices, because two same-size houses can need very different roofs. You get one written, itemized number after we've been on yours.
+[P] More than an asphalt shingle roof, and the gap depends on your roof. Mansards and steep slopes take more labor. Decking repairs add to any job. For comparison, Angi's 2026 guide puts a real cedar shake roof at $6 to $15 per square foot installed, before the years of sealing and treating. We don't publish our own prices, because two same-size houses can need very different roofs. You get one written, itemized number after we've been on yours. Our [Brava vs real cedar guide](/guides/brava-vs-cedar-shake/) sets the two side by side.
 
 [FILL] brava-price
 
@@ -477,29 +481,29 @@ FAQ
 
 [FAQ Q] What is Brava cedar shake made of?
 
-[FAQ A] Brava says its tiles are made of compressed recycled plastics, natural mineral colorants and UV stabilizers, using up to 95% recycled plastic. They're molded to look like hand-split cedar and don't absorb water the way wood does.
+[FAQ A] Brava says its tiles are made of compressed recycled plastics, natural mineral colorants and UV stabilizers, using up to 95% recycled plastic. They're molded to look like hand-split cedar and don't absorb water the way wood does. Brava Cedar Shake weighs about 321 pounds per square.
 
 [FAQ Q] Is a Brava roof hail resistant?
 
-[FAQ A] Brava Cedar Shake carries a Class 4 impact rating, the highest rating for impact resistance. Ask your insurance agent whether a Class 4 roof changes your premium. That depends on your insurer and your policy.
+[FAQ A] Yes. Brava Cedar Shake carries a Class 4 impact rating, the highest rating for impact resistance. It is also tested to 188 mph wind with nails and up to 211 mph with the high-wind screw installation. Ask your insurance agent whether a Class 4 roof changes your premium. That depends on your insurer and your policy.
 
 [FAQ Q] Can Brava go over my existing roof?
 
-[FAQ A] No. Brava requires the previous roofing to be removed to keep its warranty. We tear off every Brava job down to the decking, replace any rotted plywood and start from clean wood.
+[FAQ A] No. Brava requires the previous roofing to be removed to keep its warranty. We tear off every Brava job down to the decking, replace any rotted plywood and start from clean wood. Up to five sheets of new decking are included in our estimate.
 
 [FAQ Q] Does Brava work on a low-slope roof?
 
-[FAQ A] Brava recommends a slope of at least 4:12. At 3:12 it requires a self-adhered underlayment across the whole slope. Below that it's the wrong product, and we'd point you to a flat-roof membrane.
+[FAQ A] Brava recommends a slope of at least 4:12. At 3:12 it requires a self-adhered underlayment across the whole slope. Below that it's the wrong product, and we'd tell you so at the inspection. Our [flat roof repair](/flat-roof-repair/) page covers the membranes made for low slopes.
 
 [FAQ Q] How long does a Brava roof last?
 
-[FAQ A] Brava covers its products with a Limited Lifetime Warranty. Our own 10-year workmanship warranty covers how we installed it. Ask us for Brava's warranty document with your estimate, so you can read the terms before you decide.
+[FAQ A] Brava covers its products with a Limited Lifetime Warranty and says the built-in UV protection keeps the tiles from degrading. Our own 10-year workmanship warranty covers how we installed it, and it transfers once if you sell. Ask us for Brava's warranty document with your estimate, so you can read the terms before you decide.
 
 CTA
 
 [H2] See if Brava fits your roof
 
-[P] Free inspection, samples in your hand and a written price. Ask for Brava's warranty document and ours with the estimate, so you can read both before you decide. Call or text (703) 677-1976.
+[P] Brava goes on only when it's above freezing, so measuring in winter gets your roof ready for the first warm stretch. Free inspection, samples in your hand and a written price. Ask for Brava's warranty document and ours with the estimate, so you can read both before you decide. Call or text (703) 677-1976.
 
 [CTA PRIMARY] Book a Free Estimate
 

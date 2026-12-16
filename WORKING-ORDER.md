@@ -1,5 +1,19 @@
 # Working order: RC All Exteriors
 
+## 2026-12-16: January pages ready to launch (ADR-029). On branch `claude/january-pages-launch`, NOT merged
+
+**Done**
+- Six launch issues fixed: Woodbridge title and H1 ("Roofing Company in Woodbridge, VA"), leak vs emergency lanes split and cross-linked, house number blurred in both mansard photos, last Brava "50-year" lines, Dale City and Lake Ridge dates verified and written in, no RC prices.
+- Seven real Google reviews placed word for word. Ricardo's Woodbridge photos added (`wbCompassTruck`, `wbSouthgateRidge`).
+- Copy re-scored with surge-copy-max: 88 to 89 on all six, gates pass.
+- `JANUARY_PAGES_LIVE = true` on the branch. Gates: build, `check`, `check:production` pass, `audit:rhythm` advisory only. `check:layout`: see the PR.
+
+**Open**
+- Mario's OK, then merge the branch to main (that publishes). After the merge: request indexing for the six URLs, set the Page Tracker rows to Live, note HQ card e549915d.
+- From Ricardo, not blocking: photos of the December chimney flashing repair (`leak-repair-job`), a review from the Annandale Brava customer, more Brava photos.
+
+**Resume:** `git checkout claude/january-pages-launch && npm run build && npm run check:production`, then `node scripts/serve-static.mjs 4399`.
+
 ## 2026-12-08: Services hub expanded (ADR-028). Published to main (Mario approved Dec 8)
 
 **Done**
