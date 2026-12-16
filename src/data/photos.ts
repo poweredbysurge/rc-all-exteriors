@@ -45,6 +45,10 @@ import chimneyFlashing from '@/assets/photos/rc-chimney-flashing.jpg';
 // 2026-10-30: Ricardo's Fairfax Station skylight job (ADR-021 addendum).
 import fsSkylightBefore from '@/assets/photos/rc-fairfax-station-skylight-old-deck.jpg';
 import fsSkylightAfter from '@/assets/photos/rc-fairfax-station-skylights-finished.jpg';
+// 2026-12-16: Ricardo's Woodbridge job photos (Drive Media > Woodbridge, VA, uploaded Dec 4; ADR-029).
+// Compass Circle is dated July 17, 2026 and Southgate Court Nov 20, 2023 in the camera data. No house numbers.
+import wbCompassTruck from '@/assets/photos/rc-woodbridge-compass-circle-new-roof-truck.jpg';
+import wbSouthgateRidge from '@/assets/photos/rc-woodbridge-southgate-court-new-ridge.jpg';
 // 2026-11-12: AI illustrations for the guide bodies (ADR-023 addendum). Never an
 // RC job: captions end "(illustration)", job 'Illustration', out of the pool and
 // the gallery. Swap for Ricardo's job photos as they arrive.
@@ -254,6 +258,22 @@ export const photos = {
     job: 'Roof replacement',
     position: 'center',
     town: 'Fairfax Station',
+  },
+  wbCompassTruck: {
+    src: wbCompassTruck,
+    alt: 'RC All Exteriors truck parked in front of a brick two-story home in Woodbridge with its new dark shingle roof',
+    caption: 'New roof on Compass Circle, Woodbridge, July 2026',
+    job: 'Roof replacement',
+    position: 'center 62%',
+    town: 'Woodbridge',
+  },
+  wbSouthgateRidge: {
+    src: wbSouthgateRidge,
+    alt: 'New gray architectural shingles and ridge cap on a Woodbridge home, looking down the street from the roof',
+    caption: 'New shingles and ridge cap on Southgate Court, Woodbridge, November 2023',
+    job: 'Roof replacement',
+    position: 'center',
+    town: 'Woodbridge',
   },
   newVsOld1: {
     src: newVsOld1,

@@ -36,11 +36,11 @@ Roof leaking right now? Call or text (703) 677-1976. Leak detection, temporary t
 
 Primary keyword
 
-roof leak repair
+emergency roof repair
 
 Supporting keywords
 
-emergency roof repair, roof leaking, emergency roof tarp
+roof leaking now, emergency roof tarp, roof tarping (roof leak repair moved to /roof-leak-repair/ on Dec 16, 2026, ADR-029)
 
 [SCHEMA]
 
@@ -92,6 +92,8 @@ What we do
 
 [LINK] Storm damage and insurance → /storm-damage-roof-repair/
 
+[P] Not an emergency? If you have a stain or a slow drip and time to plan, our [roof leak repair](/roof-leak-repair/) page shows how we find the source and fix it.
+
 Common causes
 
 [H2] Where most roof leaks start
@@ -134,7 +136,7 @@ CTA
 
 [CTA SECONDARY] Book a Free Roof Inspection
 
-Internal links on this page: /roof-repair/ · /storm-damage-roof-repair/ · /roof-replacement/ · /contact/ · / (breadcrumb)
+Internal links on this page: /roof-repair/ · /roof-leak-repair/ · /storm-damage-roof-repair/ · /roof-replacement/ · /contact/ · / (breadcrumb)
 
 ------------------------------------------------------------------------
 

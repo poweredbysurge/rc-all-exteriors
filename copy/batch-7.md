@@ -72,7 +72,7 @@ Shake roofs
 
 [H2] Cedar shake, or something that looks like it
 
-[P] Some Fairfax Station homes still wear cedar shake. Wood roofs have an estimated life of about 25 years (InterNACHI), and when one is done, you have three choices: new cedar, architectural shingles, or a synthetic shake. Ricardo completed Brava's Cedar Shake Installation Training, Level 1, in May 2026. Brava synthetic shake looks like cedar, carries a 50-year limited warranty, and does not need the upkeep wood does.
+[P] Some Fairfax Station homes still wear cedar shake. Wood roofs have an estimated life of about 25 years (InterNACHI), and when one is done, you have three choices: new cedar, architectural shingles, or a synthetic shake. Ricardo completed Brava's Cedar Shake Installation Training, Level 1, in May 2026. Brava synthetic shake looks like cedar, is covered by Brava's Limited Lifetime Warranty, and does not need the upkeep wood does.
 
 [P] Check your HOA first. Under rules like Pohick Station's, a synthetic shake counts as "any other roofing material" and needs approval, while cedar and architectural shingles do not. We give every homeowner Brava samples and product literature, so you have what your committee asks for.
 
@@ -136,7 +136,7 @@ FAQ
 
 [FAQ Q] My cedar shake roof is worn out. What should I replace it with?
 
-[FAQ A] New cedar, architectural shingles or a synthetic shake. Cedar keeps the original look but needs upkeep. Architectural shingles cost least. Brava synthetic shake looks like cedar and carries a 50-year limited warranty. We price the options side by side at your inspection.
+[FAQ A] New cedar, architectural shingles or a synthetic shake. Cedar keeps the original look but needs upkeep. Architectural shingles cost least. Brava synthetic shake looks like cedar and is covered by Brava's Limited Lifetime Warranty. We price the options side by side at your inspection.
 
 [FAQ Q] How fast can you get to Fairfax Station for an inspection?
 

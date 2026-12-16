@@ -16,7 +16,7 @@
 // both can read it.
 import type { PhotoKey } from '@/data/photos';
 
-export const JANUARY_PAGES_LIVE = false;
+export const JANUARY_PAGES_LIVE = true;
 
 /** What a filled placeholder can carry. Every field is optional. */
 export interface Fill {
@@ -47,10 +47,11 @@ export const placeholders: Placeholder[] = [
     missing: '1 or 2 real Woodbridge jobs (street name only, month and year, work done, photos)',
     whileNull: 'The "Recent work in Woodbridge" section is hidden',
     value: {
-      // Ricardo, email Dec 4 2026. Photos to follow (Media > Roofing > Roof Replacement > Woodbridge).
+      // Ricardo, email Dec 4 2026. Photos from his Dec 4 upload (Drive Media > Woodbridge, VA), added Dec 16 (ADR-029).
+      photos: ['wbCompassTruck', 'wbSouthgateRidge'],
       text: [
-        'In July 2026 we replaced the whole roof on a home on Compass Circle, in the 22191 part of Woodbridge. Jose, the homeowner, left the review below.',
-        'In November 2023 we did a full roof replacement on Southgate Court, in 22193.',
+        'In July 2026 we replaced the whole roof on a brick two-story home on Compass Circle, in the 22191 part of Woodbridge. The old shingles came off down to the decking and a new dark architectural shingle roof went on. Jose, the homeowner, left the review below.',
+        'In November 2023 Ricardo replaced the full roof on a home on Southgate Court, in 22193. The photo shows the new shingles and ridge cap from the top of that roof.',
       ],
     },
   },
@@ -75,16 +76,9 @@ export const placeholders: Placeholder[] = [
     },
   },
   {
-    id: 'woodbridge-build-dates',
-    pages: ['/service-areas/woodbridge-va/'],
-    missing: 'Surge to verify the decade Dale City and Lake Ridge were built',
-    whileNull: 'The copy\'s own sentence stays as written ("built decades ago")',
-    value: null,
-  },
-  {
     id: 'leak-repair-job',
     pages: ['/roof-leak-repair/', '/guides/roof-leak-repair-cost/'],
-    missing: 'One repair-only leak job (not a full roof): the cause, what was found, a before and after photo',
+    missing: 'Before and after photos of a repair-only leak job. The copy already tells the December 2026 chimney flashing repair from the customer\'s Google review (ADR-029)',
     whileNull: 'The leak page keeps the Fairfax Station example. The cost guide shows no example',
     value: null,
   },
@@ -95,7 +89,7 @@ export const placeholders: Placeholder[] = [
     whileNull: 'The example shows without a date or a review',
     value: {
       // Ricardo, email Dec 4 2026: October 2022. No review from this customer yet (he can ask).
-      text: ['We finished this job in October 2022.'],
+      text: ['Ricardo finished that job in October 2022.'],
     },
   },
   {
@@ -107,7 +101,7 @@ export const placeholders: Placeholder[] = [
       // Ricardo, email Dec 4 2026. October 2026 confirmed. No review yet.
       text: [
         'This one is in Annandale, and the roof took four days. A mansard is slow work, because the steep walls take longer than the top. The color is Brava Shake in Natural Cedar.',
-        'Every home in that neighborhood has a real cedar shake roof. The HOA approved Brava and DaVinci as alternatives to cedar, and after looking at the Brava product, the homeowners chose it. We have now put two Brava roofs on in that neighborhood.',
+        'That neighborhood was built with real cedar shake roofs. The HOA approved Brava and DaVinci as alternatives to cedar, and after looking at the Brava product, the homeowners chose it. We have now put two Brava roofs on in that neighborhood.',
       ],
     },
   },

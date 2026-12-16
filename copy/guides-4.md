@@ -52,7 +52,9 @@ Intro
 
 [P] Angi puts most roof leak repairs between $700 and $3,000, and says many homeowners pay about $900. Its separate roof repair guide lists a typical leak at $360 to $1,550. Where the water gets in, and how long it has been getting in, decide where your repair lands.
 
-[P] Those are Angi's national figures, not our quote. We don't publish our own prices, because the fix depends on what we find. This guide shows what moves the number, so the estimate you get makes sense.
+[P] Those are Angi's national figures. We don't publish our own prices, because the fix depends on what we find on your roof. I wrote this guide so you can see what moves the number before anyone hands you an estimate.
+
+[P] The leak itself is usually the cheap part. The wood it soaked while nobody noticed is what runs up the bill.
 
 Cost by what caused the leak
 
@@ -73,6 +75,10 @@ Cost by what caused the leak
 
 [P] The bottom rows are wide because they stop being a leak repair. "Aging materials" at $22,000 is a new roof.
 
+[P] In December 2026 a homeowner called us about water damage on a powder room ceiling. I traced it to the chimney, where the flashing and some shingles needed replacing. The cause was flashing at the chimney and the rest of the roof was sound, so it stayed a repair.
+
+[REVIEW] "Ricardo came out and inspected the roof and informed me that the flashing and some shingles needed replaced around the chimney. He took time to show me pictures of how the roof looked before and after the work was completed." Patricia Byrne, Google review, December 2026
+
 [FILL] leak-repair-job
 
 What moves the price
@@ -91,7 +97,7 @@ Repair it, or is this a new roof?
 
 [H2] Repair it, or is this a new roof?
 
-[P] If the roof has good years left and the leak is in one spot, repair it. If the shingles are worn out everywhere and the leaks keep moving, a repair buys months, not years. Our [roof repair or replacement guide](/guides/roof-repair-or-replacement/) walks through the signs.
+[P] If the roof has good years left and the leak is in one spot, repair it. If the shingles are worn out everywhere and the leaks keep moving, a repair only buys you a few months. Our [roof repair or replacement guide](/guides/roof-repair-or-replacement/) walks through the signs.
 
 [P] We'd rather quote the repair when a repair will do. One customer wrote: "Fixed my roof, didn't try to sell me a bunch of stuff I didn't need." Google review, December 2025.
 
@@ -105,11 +111,11 @@ What a leak repair looks like with us
 
 [H2] What a leak repair looks like with us
 
-[P] The inspection is free. Ricardo finds where the water gets in and shows you photos. You get a written repair price before work starts. Most repairs are done within 24 hours of the call, and the repaired area carries a 60-day warranty. See our [roof leak repair page](/roof-leak-repair/) for the steps.
+[P] The inspection is free. I find where the water gets in and show you photos. You get a written repair price before work starts. Most repairs are done within 24 hours of the call, and the repaired area carries a 60-day warranty. If it leaks there again within 60 days, call (703) 677-1976 with your address and what you're seeing. We come out and find the cause, and if it's our repair, the fix is on us. See our [roof leak repair page](/roof-leak-repair/) for the steps.
 
 CTA
 
-[CTA] Want a real number for your leak? Book a free inspection. You get photos of the source and a written repair price. Call or text (703) 677-1976.
+[CTA] The only real number for your leak comes from the roof itself. Book a free inspection and you get photos of the source and a written repair price. Call or text (703) 677-1976.
 
 FAQ
 
@@ -177,7 +183,7 @@ Wind damage to your roof
 
 Hero
 
-[H1] Wind Damage to Your Roof: The Signs, and What Insurance Usually Covers
+[H1] Roof Wind Damage: The Signs, and What Insurance Usually Covers
 
 [BYLINE] By Ricardo Castro, owner of RC All Exteriors, in roofing since 2014, Virginia Class A Contractor #2705196138 · Published December 2026
 
@@ -230,7 +236,7 @@ What insurance usually covers
 
 [H2] What insurance usually covers
 
-[P] Virginia's Bureau of Insurance publishes a consumer guide to homeowners policies. It answers the two questions that come up after a windstorm.
+[P] Virginia's Bureau of Insurance publishes a consumer guide to homeowners policies, and two parts of it matter after a windstorm.
 
 [P] Wind is a covered cause of loss. "Windstorm" and "Hail" are on the list of perils in the standard policy forms the guide describes.
 
@@ -242,11 +248,11 @@ When a patch isn't enough
 
 [H2] When a patch isn't enough
 
-[P] After a windstorm in 2025, one homeowner's insurer first approved patching sections of shingles. His shingles were no longer made, and the new ones were a different size, so a patch could never match. Ricardo showed the insurer the problem, and the claim was revised to a full new roof.
+[P] After a windstorm in 2025, one homeowner's insurer first approved patching sections of shingles. His shingles were no longer made, and the new ones were a different size, so a patch could never match. I showed the insurer the problem, and the claim was revised to a full new roof.
 
 [REVIEW] "Ricardo's determined efforts in dealing with the insurer resulted in a new full roof." John W Allen, Google review, October 2025
 
-[P] We document the damage and stand behind our estimate. You and your insurer agree the settlement. In Virginia, only a licensed public adjuster can negotiate a claim for you.
+[P] We document the damage and stand behind our estimate. You and your insurer agree the settlement. A contractor can't negotiate your claim for you in Virginia. That takes a licensed public adjuster.
 
 What to do this week
 
@@ -259,17 +265,21 @@ What to do this week
 3. Get the roof inspected before you file. You learn whether it's wind or age, and whether the repair is bigger than your deductible.
 4. If it is, open the claim and get your adjuster's name. We meet them on the roof.
 
-[P] Our [storm damage checklist](/guides/storm-damage-checklist/) covers the first hour, day and week in more detail.
+[P] One customer described that step this way: "Ricardo met with my adjuster to make sure my estimate was fair." J Bean, Google review, August 2025.
+
+[P] What the repair costs depends on how many shingles are gone, whether yours are still made, and whether water reached the decking. You get that as a written price after the inspection. Our [storm damage checklist](/guides/storm-damage-checklist/) covers the first hour, day and week in more detail.
 
 Watch who knocks on your door
 
 [H2] Watch who knocks on your door
 
-[P] After wind damage, crews from out of the area show up fast. Look up any roofer's license on [Virginia DPOR's lookup](https://www.dpor.virginia.gov/LicenseLookup) before they touch your roof. From January 1, 2027, [Virginia Code § 59.1-618](https://law.lis.virginia.gov/vacode/title59.1/chapter61/section59.1-618/) bars contractors from paying or waiving your deductible.
+[P] After wind damage, contractors come to you. One homeowner whose roof took wind damage was approached by several of them, and he checked before he hired: "I went hunting for a credible and competent contractor by seeking input from the companies that sell the products. They recommended Ricardo and RC All Exteriors." Rick Day, Google review, June 2026.
+
+[P] Do your own checking the same way. Look up any roofer's license on [Virginia DPOR's lookup](https://www.dpor.virginia.gov/LicenseLookup) before they touch your roof. From January 1, 2027, [Virginia Code § 59.1-618](https://law.lis.virginia.gov/vacode/title59.1/chapter61/section59.1-618/) bars contractors from paying or waiving your deductible.
 
 CTA
 
-[CTA] Not sure the wind did anything? Book a free storm inspection. You get dated photos and a plain answer: wind damage, age, or nothing. Call or text (703) 677-1976.
+[CTA] If you can't tell whether the wind did anything, book a free storm inspection. You get dated photos and a plain answer: wind damage, age, or nothing. Repairs carry a 60-day warranty and every roof we install carries our 10-year workmanship warranty. Call or text (703) 677-1976.
 
 FAQ
 
@@ -293,7 +303,7 @@ FAQ
 
 [FAQ Q] How long do I have to file a wind damage claim?
 
-[FAQ A] Your policy sets the deadlines, so check it and report damage promptly. Waiting also lets more water in, and damage that grows while you wait can fall outside the claim. Get the inspection and the photos done within days, not months.
+[FAQ A] Your policy sets the deadlines, so check it and report damage promptly. Waiting also lets more water in. Get the inspection and the photos done in the first few days.
 
 Note
 
@@ -347,13 +357,13 @@ Hero
 
 Intro
 
-[P] Real cedar shake costs $6 to $15 per square foot installed and can last up to 60 years with steady upkeep, by Angi's 2026 figures. Brava synthetic shake copies the look in a recycled composite that carries a Class 4 hail rating and doesn't absorb water. Cedar wins on being the real thing. Brava wins on upkeep, hail and fire.
+[P] Real cedar shake costs $6 to $15 per square foot installed and can last up to 60 years with steady upkeep, by Angi's 2026 figures. Brava synthetic shake copies the look in a recycled composite that carries a Class 4 hail rating and doesn't absorb water. Cedar wins on being the real thing. Brava wins on upkeep and hail, and a Class A fire rating is available.
 
-[P] I completed Brava's Cedar Shake Installation Training in May 2026, and we installed a Brava mansard roof that October. This is how I'd lay it out for a homeowner at the kitchen table.
+[P] I completed Brava's Cedar Shake Installation Training in May 2026, and we installed a Brava mansard roof that October. I've set the two against each other below the way I would for a homeowner at the kitchen table.
 
 Side by side
 
-[H2] Side by side
+[H2] Brava and cedar, side by side
 
 [TABLE]
 | | Real cedar shake | Brava synthetic shake |
@@ -375,7 +385,7 @@ Cost: the day you buy it and the years after
 
 [P] Then come the years after. The same guide lists weatherproofing sealant at $2 to $5 per square foot and fireproofing or algae treatments at $200 to $1,000 each. Its average cedar repair runs about $750.
 
-[P] Brava's tiles aren't wood. Brava says they don't absorb water and cut long-term maintenance. So compare the cedar quote plus its upkeep, for the years you plan to own the house, against the Brava quote. We price Brava per roof after an inspection, and we'll put both numbers on one page if you want them.
+[P] Brava's tiles aren't wood. Brava says they don't absorb water and cut long-term maintenance. So compare the cedar quote plus its upkeep, for the years you plan to own the house, against the Brava quote. We price Brava per roof after an inspection, and we'll set our Brava number next to your cedar quote if you bring it.
 
 Upkeep: what cedar asks of you
 
@@ -383,7 +393,7 @@ Upkeep: what cedar asks of you
 
 [P] Cedar is wood. In Northern Virginia's humid summers, shaded slopes grow moss and hold moisture. Shakes split and cup as they dry. Reaching the long end of cedar's lifespan takes cleaning, treating and replacing shakes as they fail.
 
-[P] Brava says its tiles handle heat and freeze/thaw cycles without absorbing water or mold concerns. You still want the roof looked at after big storms, like any roof.
+[P] Brava says its tiles handle heat and freeze/thaw cycles and don't absorb water. You still want the roof looked at after big storms, like any roof.
 
 Hail, wind and fire
 
@@ -395,7 +405,7 @@ Hail, wind and fire
 
 Looks
 
-[H2] Looks
+[H2] How each one looks on the house
 
 [P] Cedar changes. It goes from honey to silver-gray over the years, and no two roofs age the same way. Some people love that, and nothing else gives it to you.
 
@@ -405,7 +415,7 @@ Looks
 
 [IMAGE] Finished Brava shake mansard roof
 
-[P] In October 2026 we replaced a worn mansard roof on a brick home with Brava synthetic shake. The rotted decking under the old roof was replaced, CertainTeed underlayment went down, and the Brava went on over it.
+[P] In October 2026 we replaced a worn mansard roof on a brick home with Brava synthetic shake. I quoted that job and signed off on it. The rotted decking under the old roof was replaced, CertainTeed underlayment went down, and the Brava went on over it.
 
 [FILL] brava-job-details
 
@@ -415,13 +425,17 @@ Which should you choose?
 
 [P] Choose real cedar if you want the natural material and its weathering, you'll keep up with the cleaning and treating, and your budget covers that upkeep.
 
-[P] Choose Brava if you want the cedar look without the upkeep, hail and fire ratings matter to you or your insurer, or you've already replaced cedar once and don't want to do it again.
+[P] Choose Brava if you want the cedar look with far less upkeep, hail and fire ratings matter to you or your insurer, or you've already replaced cedar once and don't want to do it again.
 
 [P] Neither is right for a low-slope roof. Brava recommends at least a 4:12 slope.
 
+[P] Whichever you pick, the installation matters as much as the material. Every roof we install carries our 10-year workmanship warranty, and it transfers once if you sell. To use it, call (703) 677-1976 with your address and what you're seeing. We come out and find the cause, and if it's our workmanship, the fix is on us.
+
+[P] A customer who chose premium materials for a roof and siding project wrote in December 2026: "Even when we asked for premium materials, he worked to get us the best price without cutting corners." Shiji, Google review.
+
 CTA
 
-[CTA] Want to see Brava next to your roof? Book a free inspection and we'll bring samples and a written price. Call or text (703) 677-1976.
+[CTA] The fair test is a Brava sample held against your own house. Book a free inspection and we'll bring samples and a written price. Brava installs only above freezing, so winter is the time to measure for a spring roof. Call or text (703) 677-1976.
 
 FAQ
 
@@ -429,7 +443,7 @@ FAQ
 
 [FAQ Q] Is synthetic cedar shake cheaper than real cedar?
 
-[FAQ A] Not always up front. Angi's 2026 range for real cedar is $6 to $15 per square foot installed. Brava is priced per roof. Where Brava can save money is later. Angi prices cedar's sealant at $2 to $5 per square foot and its fire and algae treatments at $200 to $1,000 each, and Brava says its tiles don't absorb water and reduce long-term maintenance.
+[FAQ A] Not always up front. Angi's 2026 range for real cedar is $6 to $15 per square foot installed, and Brava is priced per roof. Where Brava can save money is later. Angi prices cedar's sealant at $2 to $5 per square foot, and Brava says its tiles reduce long-term maintenance.
 
 [FAQ Q] How long does a cedar shake roof last?
 
