@@ -6,7 +6,7 @@
 - Six launch issues fixed: Woodbridge title and H1 ("Roofing Company in Woodbridge, VA"), leak vs emergency lanes split and cross-linked, house number blurred in both mansard photos, last Brava "50-year" lines, Dale City and Lake Ridge dates verified and written in, no RC prices.
 - Seven real Google reviews placed word for word. Ricardo's Woodbridge photos added (`wbCompassTruck`, `wbSouthgateRidge`).
 - Copy re-scored with surge-copy-max: 88 to 89 on all six, gates pass.
-- `JANUARY_PAGES_LIVE = true` on the branch. Gates: build, `check`, `check:production` pass, `audit:rhythm` advisory only. `check:layout`: see the PR.
+- `JANUARY_PAGES_LIVE = true` on the branch. Gates: build, `check`, `check:production` pass, `audit:rhythm` advisory only. `check:layout` passes.
 
 **Open**
 - Mario's OK, then merge the branch to main (that publishes). After the merge: request indexing for the six URLs, set the Page Tracker rows to Live, note HQ card e549915d.
