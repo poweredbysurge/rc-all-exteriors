@@ -1,21 +1,28 @@
 ---
-// Site footer (footer-390, footer-1440). Four columns on desktop, stacked on
-// mobile with the 12 services in an accordion. Every link row is 44px tall
-// (Gate A review finding 6). The NAP block carries data-dni-skip so call
-// tracking can never rewrite the canonical number. No street address: this is
-// a service-area business.
+// Site footer (footer-390, footer-1440). Five columns on desktop, two link groups
+// a row on mobile. Since ADR-030 each link group shows a shortlist and ends in a
+// "View all" link to its hub, so the footer stays short as pages are added.
+// Every link row is 44px tall (Gate A review finding 6). The NAP block carries
+// data-dni-skip so call tracking can never rewrite the canonical number. No
+// street address: this is a service-area business.
 import CredentialBadge from './CredentialBadge.astro';
-import Icon from './Icon.astro';
 import RatingChip from './RatingChip.astro';
 import business from '@/data/business.json';
 import { shingleMaster } from '@/data/brands';
-import { footerAreas, footerCompany, legalLinks, resourceLinks, services, soonCities } from '@/data/nav';
+import { footerAreaPicks, footerCompany, footerGuides, footerServices, guides, legalLinks, services } from '@/data/nav';
 import { confirmHtml, decorate } from '@/lib/render';
 import { MAILTO, PHONE, TEL } from '@/lib/site';
 
 const year = new Date().getFullYear();
 const linkRow = 'flex min-h-11 items-center text-body-sm font-medium text-fg-inverse-muted hover:text-fg-inverse hover:underline underline-offset-4';
+const moreRow = 'flex min-h-11 items-center text-body-sm font-bold text-fg-inverse underline underline-offset-4 hover:no-underline';
 const colTitle = 'mb-2 text-body-sm font-bold tracking-[0.02em] text-fg-inverse';
+const groups = [
+  { title: 'Services', links: footerServices.map((s) => ({ href: s.href, label: s.label })), more: { href: '/services/', label: `All ${services.length} services` } },
+  { title: 'Service areas', links: footerAreaPicks, more: { href: '/service-areas/', label: 'All service areas' } },
+  { title: 'Company', links: footerCompany, more: null },
+  { title: 'Resources', links: footerGuides, more: { href: '/resources/', label: `All ${guides.length} guides` } },
+];
 ---
 
 <footer class="on-dark section-y-quiet gutter relative bg-surface-contrast pb-[calc(100px+84px)] nav:pb-[100px] lg:pb-16">
@@ -26,11 +33,14 @@ const colTitle = 'mb-2 text-body-sm font-bold tracking-[0.02em] text-fg-inverse'
   </div>
 
   <div class="container-site">
-    <div class="flex flex-col gap-10 lg:grid lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:gap-12">
-      <div class="flex flex-col gap-5" data-dni-skip="true">
-        <img src="/logos/logo-white.svg" alt="RC All Exteriors" width="119" height="56" loading="lazy" decoding="async" class="block h-14 w-auto self-start" />
+    <div class="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.45fr_0.95fr_0.85fr_0.75fr_1.25fr] lg:gap-10">
+      <div class="col-span-2 flex flex-col gap-5 lg:col-span-1" data-dni-skip="true">
+        {/* The ShingleMaster badge sits beside the logo since ADR-030 (was under the licence line, ADR-016). */}
+        <div class="flex items-center gap-6">
+          <img src="/logos/logo-white.svg" alt="RC All Exteriors" width="119" height="56" loading="lazy" decoding="async" class="block h-14 w-auto" />
+          <CredentialBadge size="footer" />
+        </div>
         <p class="text-body-sm text-fg-inverse-muted" data-sm>
-          {business.legalName}<br />
           {business.serviceAreaLine}<br />
           <Fragment set:html={decorate(business.hours.display, { linkPhone: false })} />
         </p>
@@ -42,83 +52,35 @@ const colTitle = 'mb-2 text-body-sm font-bold tracking-[0.02em] text-fg-inverse'
           {business.licence.label}{' '}
           {business.licence.number ? <span>#{business.licence.number}</span> : <Fragment set:html={confirmHtml('licence number')} />}
           <br />
-          {/* ShingleMaster is drawn as its badge, right under this line (ADR-016). */}
+          {/* ShingleMaster is drawn as its badge, beside the logo (ADR-016, ADR-030). */}
           {business.accreditations.filter((a) => a !== shingleMaster.claim).join(' · ')}
         </p>
-        <CredentialBadge size="footer" class="-mt-2" />
         <RatingChip variant="dark" class="self-start" />
       </div>
 
-      <div>
-        <h2 class={colTitle}>Services</h2>
-        <button
-          type="button"
-          class="flex min-h-12 w-full cursor-pointer items-center justify-between border-y border-fg-inverse/[0.14] text-body-sm font-semibold text-fg-inverse lg:hidden"
-          aria-expanded="false"
-          aria-controls="footer-services"
-          data-action="accordion"
-        >
-          <span>{services.length} services</span>
-          <Icon name="chevron-down" size={20} />
-        </button>
-        <ul id="footer-services" class="footer-services flex flex-col">
-          {
-            services.map((s) => (
-              <li>
-                <a href={s.href} class={linkRow}>
-                  {s.label}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-
-      <div>
-        <h2 class={colTitle}>Service areas</h2>
-        <ul class="flex flex-col">
-          {
-            footerAreas.map((a) => (
-              <li>
-                <a href={a.href} class={linkRow}>
-                  {a.label}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-        <p class="mt-3 text-body-sm text-fg-inverse-muted" data-sm>
-          Coming soon: {soonCities.map((c) => c.name).join(', ')}
-        </p>
-      </div>
-
-      <div>
-        <h2 class={colTitle}>Company</h2>
-        <ul class="flex flex-col">
-          {
-            footerCompany.map((c) => (
-              <li>
-                <a href={c.href} class={linkRow}>
-                  {c.label}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-        {/* The Resources group sits under Company in the same column (ADR-018). */}
-        <h2 class:list={[colTitle, 'mt-8']}>Resources</h2>
-        <ul class="flex flex-col">
-          {
-            resourceLinks.map((r) => (
-              <li>
-                <a href={r.href} class={linkRow}>
-                  {r.label}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
+      {
+        groups.map((g) => (
+          <div>
+            <h2 class={colTitle}>{g.title}</h2>
+            <ul class="flex flex-col">
+              {g.links.map((l) => (
+                <li>
+                  <a href={l.href} class={linkRow}>
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+              {g.more && (
+                <li>
+                  <a href={g.more.href} class={moreRow}>
+                    {g.more.label}&nbsp;&rarr;
+                  </a>
+                </li>
+              )}
+            </ul>
+          </div>
+        ))
+      }
     </div>
 
     <div class="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-fg-inverse/[0.14] pt-6">
@@ -157,18 +119,3 @@ const colTitle = 'mb-2 text-body-sm font-bold tracking-[0.02em] text-fg-inverse'
     </div>
   </div>
 </footer>
-
-<style is:global>
-  /* Collapsed on mobile only once JS is running, so the links are never unreachable. */
-  @media (max-width: 63.9375rem) {
-    .js .footer-services:not(.is-open) {
-      display: none;
-    }
-  }
-  footer [data-action="accordion"] svg {
-    transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  footer [data-action="accordion"][aria-expanded="true"] svg {
-    transform: rotate(180deg);
-  }
-</style>

@@ -94,15 +94,25 @@ export const primaryNav = [
   { href: '/about/', label: 'About' },
 ];
 
-export const footerAreas = [
+// Footer shortlists (ADR-030): the most-searched links per group (Search
+// Console impressions, 90 days to 2026-12-16), each followed by a "View all"
+// link to its hub. Change the picks here, never in the footer markup.
+const footerServicePicks = [
+  '/roof-replacement/',
+  '/roof-repair/',
+  '/storm-damage-roof-repair/',
+  '/emergency-roof-repair/',
+  '/commercial-roofing/',
+  '/windows-doors/',
+];
+export const footerServices = footerServicePicks.map((h) => serviceByHref.get(h)!).filter(Boolean);
+
+export const footerAreaPicks = [
   { href: woodbridgeHref, label: 'Woodbridge' },
   { href: '/service-areas/lorton-va/', label: 'Lorton' },
-  { href: '/service-areas/fairfax-va/', label: 'Fairfax' },
   { href: '/service-areas/springfield-va/', label: 'Springfield' },
-  { href: '/service-areas/alexandria-va/', label: 'Alexandria' },
-  { href: '/service-areas/fairfax-station-va/', label: 'Fairfax Station' },
+  { href: '/service-areas/fairfax-va/', label: 'Fairfax' },
   { href: '/service-areas/arlington-va/', label: 'Arlington' },
-  { href: '/service-areas/', label: 'All service areas' },
 ];
 
 export const footerCompany = [
@@ -194,6 +204,19 @@ export const resourceLinks = [
   ...guides.map((g) => ({ href: g.href, label: g.shortTitle })),
   ...(hasBlog ? [{ href: '/blog/', label: 'Blog' }] : []),
 ];
+
+const footerGuidePicks = [
+  '/guides/does-insurance-cover-roof-replacement/',
+  '/guides/roof-replacement-cost/',
+  '/guides/gutter-installation-cost/',
+  '/guides/certainteed-landmark-shingles/',
+  '/guides/storm-damage-checklist/',
+];
+/** Footer Resources column: the picks that are live, in pick order. */
+export const footerGuides = footerGuidePicks
+  .map((h) => guides.find((g) => g.href === h))
+  .filter((g): g is (typeof guides)[number] => Boolean(g))
+  .map((g) => ({ href: g.href, label: g.shortTitle }));
 
 // City pages after the launch three live in their own batch.
 const cityBatch: Record<string, string> = { 'alexandria-va': 'batch-6.md', 'fairfax-station-va': 'batch-7.md', 'arlington-va': 'batch-8.md' };
