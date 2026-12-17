@@ -220,6 +220,15 @@ const [authorLead, ...authorRest] = plain(byline?.author ?? []).split(', ');
                     return <h2 id={idOf(b.inline)} class="heading mt-6 scroll-mt-28 text-h2 text-fg"><Rich inline={b.inline} linkPhone={false} /></h2>;
                   case 'p':
                     return <p class:list={['rich text-fg', si === 0 && bi === 0 && 'text-body-lg']}><Rich inline={b.inline} /></p>;
+                  case 'faq':
+                    // A question answered in the article body (ADR-031): an H2 with
+                    // its answer under it. faqs(page) puts the same pair in FAQPage.
+                    return (
+                      <Fragment>
+                        <h2 id={slugify(b.q)} class="heading mt-6 scroll-mt-28 text-h2 text-fg" data-faq-question>{b.q}</h2>
+                        <p class="rich text-fg" data-faq-answer><Rich inline={b.a} /></p>
+                      </Fragment>
+                    );
                   case 'list':
                     return <Bullets items={b.items} />;
                   case 'steps':

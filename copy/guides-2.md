@@ -187,6 +187,12 @@ Intro
 
 [P] Here is how we decide, so you can check our thinking against your own roof.
 
+Short answer
+
+[FAQ Q] How do I know if I need a roof repair or a full replacement?
+
+[FAQ A] Repair usually fits when the damage is limited to one area and the rest of the roof is sound. Replacement makes sense when damage is widespread, leaks keep returning or the roof is near the end of its life. RC All Exteriors in Woodbridge, VA offers a free roof inspection to tell you which one you need.
+
 Quick test
 
 [H2] The quick test

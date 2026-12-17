@@ -1,5 +1,17 @@
 # Working order: RC All Exteriors
 
+## 2026-12-17: Question refresh on the repair or replacement guide (ADR-031). On branch `task/ed42c1b6`, NOT merged
+
+**Done**
+- `/guides/roof-repair-or-replacement/`: new H2 "How do I know if I need a roof repair or a full replacement?" with its answer, after the intro and before "The quick test". Copy in `copy/guides-2.md` ("Short answer"), drawn by the new `faq` case in `src/components/ArticlePage.astro`. The same pair is the first FAQPage entry.
+
+**Open**
+- Mario or Sam: push `task/ed42c1b6` and merge to main (that publishes), then request indexing for the URL.
+- The page was not looked at in a browser at 390 and 1440 in this run (no browser). Check it on the preview deploy.
+- No `[MODIFIED]` date added, so the hero shows no "Updated" line. Say if it should.
+
+**Resume:** `npm run build && npm run check:production`, then `node scripts/serve-static.mjs 4399` and open `http://localhost:4399/guides/roof-repair-or-replacement/`.
+
 ## 2026-12-16: Shorter footer (ADR-030). Published to main (Mario approved Dec 16)
 
 **Done**
