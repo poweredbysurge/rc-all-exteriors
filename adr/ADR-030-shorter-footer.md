@@ -1,7 +1,7 @@
 # ADR-030: Shorter footer, shortlists plus "View all"
 
 **Date:** 2026-12-16
-**Status:** Accepted by Mario (picked option 1 of 3 mockups, Dec 16). Built on branch `claude/footer-shortlist`.
+**Status:** Accepted by Mario (picked option 1 of 3 mockups, Dec 16). Published to main Dec 16, 2026 after Mario approved the built screenshots.
 
 ## Context
 

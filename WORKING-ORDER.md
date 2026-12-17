@@ -1,13 +1,13 @@
 # Working order: RC All Exteriors
 
-## 2026-12-16: Shorter footer (ADR-030). On branch `claude/footer-shortlist`, NOT pushed to main
+## 2026-12-16: Shorter footer (ADR-030). Published to main (Mario approved Dec 16)
 
 **Done**
 - Footer rebuilt as Mario's option 1: each group shows a shortlist plus a "View all" link. Desktop 657px (was about 1,150px). Picks in `src/data/nav.ts`.
 - Gates: build, `check`, `check:production`, `check:layout` pass.
 
 **Open**
-- Mario's OK on the built screenshots, then merge to main (that publishes).
+- Nothing. Check the live footer after the Vercel deploy.
 
 **Resume:** `npm run build && npm run check:production`, then `node scripts/serve-static.mjs 4399` and open any page's footer.
 
