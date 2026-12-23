@@ -8,7 +8,7 @@
 import CredentialBadge from './CredentialBadge.astro';
 import RatingChip from './RatingChip.astro';
 import business from '@/data/business.json';
-import { shingleMaster } from '@/data/brands';
+import { rooferId, shingleMaster } from '@/data/brands';
 import { footerAreaPicks, footerCompany, footerGuides, footerServices, guides, legalLinks, services } from '@/data/nav';
 import { confirmHtml, decorate } from '@/lib/render';
 import { MAILTO, PHONE, TEL } from '@/lib/site';
@@ -56,6 +56,9 @@ const groups = [
           {business.accreditations.filter((a) => a !== shingleMaster.claim).join(' · ')}
         </p>
         <RatingChip variant="dark" class="self-start" />
+        <a href={rooferId.profile} target="_blank" rel="noopener" class="self-start">
+          <img src={rooferId.badge} alt={rooferId.claim} width="253" height="56" loading="lazy" decoding="async" class="block h-14 w-auto" />
+        </a>
       </div>
 
       {

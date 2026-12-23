@@ -57,6 +57,7 @@ Seeded from `design/DESIGN-DEBT.md` (Gate A export, 2026-10-07). `design/` is re
 - **Roofline mark is a pitch and eave (`M2 18 L14 4 L26 18 H46`), not the bare caret in the export.** ADR-015. The caret read as an accordion or dropdown control beside the eyebrow and as a back-to-top button at the footer top. Same path on the eyebrow, the footer and the pullquote card. Artboards: every section eyebrow, footer-1440, reviews pullquote.
 
 - **Footer shows shortlists plus "View all" links in five columns, ShingleMaster badge beside the logo.** ADR-030. footer-1440 lists every service, town and guide in four columns; footer-390 shows the services accordion, which is gone. Artboards: footer-1440, footer-390.
+- **RooferID "Verified Owner" badge under the rating chip in the footer.** ADR-032. Not on the artboards. Artboards: footer-1440, footer-390.
 
 ## Pages with no artboard (built from the templates and primitives)
 

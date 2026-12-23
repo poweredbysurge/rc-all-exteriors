@@ -45,6 +45,14 @@ export const shingleMaster = {
   image: shingleMasterBadge,
 };
 
+// RooferID directory listing, claimed by Ricardo Dec 2026 (ADR-032). The badge is
+// hosted here, not hotlinked: RooferID's own image URL changes its wording.
+export const rooferId = {
+  claim: 'Verified Owner on RooferID',
+  profile: 'https://rooferid.com/va/prince-william-county/rc-all-exteriors-woodbridge/',
+  badge: '/logos/rooferid-verified-owner.svg',
+};
+
 /** Route to the copy section name that carries the badge under its H2. */
 export const BADGE_SECTIONS: Record<string, string> = {
   '/certainteed-roofing/': 'Why CertainTeed',

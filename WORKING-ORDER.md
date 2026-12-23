@@ -1,5 +1,15 @@
 # Working order: RC All Exteriors
 
+## 2026-12-23: RooferID badge in the footer (ADR-032). Published to main (Mario asked for it Dec 23)
+
+**Done**
+- "Verified Owner · 2026" badge under the Google rating chip, linked to the RooferID listing. Hosted at `public/logos/rooferid-verified-owner.svg`, because RooferID's own image address now shows "Top 10 in Prince William County".
+
+**Open**
+- Swap the SVG when RooferID issues a 2027 badge.
+
+**Resume:** `npm run build && npm run check:production`, then `node scripts/serve-static.mjs 4399` and open any page's footer.
+
 ## 2026-12-17: Question refresh on the repair or replacement guide (ADR-031). On branch `task/ed42c1b6`, NOT merged
 
 **Done**
