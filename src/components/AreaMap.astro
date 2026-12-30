@@ -20,7 +20,8 @@ const { only, ratio = 600 / 540, caption, class: className } = Astro.props;
 type Place = { name: string; lat: number; lon: number; kind: 'base' | 'live' | 'area'; href?: string | null; label: 'right' | 'left' | 'top'; hideLabelOnPhone?: boolean };
 const all: Place[] = [
   { ...homeBase, kind: 'base', label: 'right' },
-  { ...lakeRidge, kind: 'area', label: 'left', hideLabelOnPhone: true },
+  // Lake Ridge has its own page since Feb 2027 (ADR-034); it is drawn from `cities` then.
+  ...(cities.some((c) => c.name === lakeRidge.name) ? [] : [{ ...lakeRidge, kind: 'area' as const, label: 'left' as const, hideLabelOnPhone: true }]),
   ...cities.map(
     (c): Place => ({
       name: c.name,
@@ -28,8 +29,8 @@ const all: Place[] = [
       lon: c.lon,
       kind: c.href ? 'live' : 'area',
       href: c.href,
-      label: c.name === 'Fairfax' || c.name === 'Fairfax Station' ? 'left' : c.name === 'Alexandria' ? 'top' : 'right',
-      hideLabelOnPhone: c.name === 'Fairfax Station',
+      label: c.name === 'Fairfax' || c.name === 'Fairfax Station' || c.name === 'Lake Ridge' ? 'left' : c.name === 'Alexandria' ? 'top' : 'right',
+      hideLabelOnPhone: c.name === 'Fairfax Station' || c.name === 'Lake Ridge',
     }),
   ),
 ];

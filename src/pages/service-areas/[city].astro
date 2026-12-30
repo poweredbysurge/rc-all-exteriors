@@ -76,6 +76,9 @@ const proofPhotos: Record<string, PhotoKey[]> = {
   // had not arrived at build time. One general RC roof replacement stands in:
   // its caption and alt text name no town. Never show a house number.
   Arlington: ['twoStoryWalk'],
+  // Ricardo's own jobs in these towns (ADR-034): Lake Ridge June 2023, McLean Sept 2026.
+  'Lake Ridge': ['lrDecking', 'lrVents'],
+  McLean: ['mcRoll', 'mcDrain'],
 };
 // A proof section filled from a placeholder brings its own photos (ADR-026).
 const proofKeys: PhotoKey[] = proof ? [...blocksOf(proof, 'image').flatMap((b) => (b.photo ? [b.photo as PhotoKey] : [])), ...(proofPhotos[name] ?? [])] : [];
@@ -87,6 +90,7 @@ const neighborhoods: Record<string, string[]> = {
   Fairfax: ['Mosby Woods', 'Mantua', 'Kings Park West', 'Greenbriar', 'Country Club Hills', 'Fairfax Villa', 'Fair Oaks'],
   Springfield: ['North Springfield', 'West Springfield', 'Kings Park', 'Rolling Valley', 'Saratoga', 'Cardinal Forest', 'Springfield Estates'],
   Lorton: ['Lorton Station', 'Laurel Hill', 'Lorton Valley', 'Crosspointe', 'Newington Forest', 'Gunston Manor', 'Pohick Estates'],
+  'Lake Ridge': ['Fairfield', 'Fairfield Green', "Christopher's Cove", 'Cascades', 'Salemtowns', 'Thousand Oaks', 'The Point', 'Plantation Harbor', 'The Village of Lake Ridge', 'The Hamlet', 'Ridgeleigh'],
   Alexandria: ['Old Town', 'Del Ray', 'Rosemont', 'West End', 'Kingstowne', 'Franconia', 'Groveton', 'Belle View', 'Fort Hunt'],
 };
 // A local-angle section may carry one registry photo, so two text-only bands never
@@ -96,6 +100,8 @@ const extraPhotos: Record<string, Record<string, PhotoKey>> = {
   'Fairfax Station': { 'Shake roofs': 'shakeInstall' },
   // Arlington's permit rule turns on the decking, so that section shows decking.
   Arlington: { Permits: 'newDecking' },
+  'Lake Ridge': { 'County permits': 'underlaymentCertainteed' },
+  McLean: { 'Two kinds of roof': 'mcTrees' },
   // Woodbridge (ADR-026): an aging roof beside the aging-roofs section, decking beside the decking permit rule.
   Woodbridge: { 'Why so many Woodbridge roofs are coming due': 'redRidge', "Permits in Prince William County: what's required": 'newDecking' },
 };

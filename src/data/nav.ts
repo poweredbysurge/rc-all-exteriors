@@ -73,7 +73,8 @@ export const cities: City[] = [
   { name: 'Alexandria', slug: 'alexandria-va', href: '/service-areas/alexandria-va/', lat: 38.8048, lon: -77.0469 },
   { name: 'Fairfax Station', slug: 'fairfax-station-va', href: '/service-areas/fairfax-station-va/', lat: 38.8007, lon: -77.3255 },
   { name: 'Arlington', slug: 'arlington-va', href: '/service-areas/arlington-va/', lat: 38.8816, lon: -77.091 },
-  { name: 'McLean', slug: 'mclean-va', href: null, lat: 38.9339, lon: -77.1773 },
+  { name: 'Lake Ridge', slug: 'lake-ridge-va', href: '/service-areas/lake-ridge-va/', lat: 38.6879, lon: -77.2978 },
+  { name: 'McLean', slug: 'mclean-va', href: '/service-areas/mclean-va/', lat: 38.9339, lon: -77.1773 },
   { name: 'Great Falls', slug: 'great-falls-va', href: null, lat: 38.9982, lon: -77.2883 },
 ];
 export const homeBase = { name: 'Woodbridge', lat: 38.6582, lon: -77.2497 };
@@ -219,7 +220,7 @@ export const footerGuides = footerGuidePicks
   .map((g) => ({ href: g.href, label: g.shortTitle }));
 
 // City pages after the launch three live in their own batch.
-const cityBatch: Record<string, string> = { 'alexandria-va': 'batch-6.md', 'fairfax-station-va': 'batch-7.md', 'arlington-va': 'batch-8.md' };
+const cityBatch: Record<string, string> = { 'alexandria-va': 'batch-6.md', 'fairfax-station-va': 'batch-7.md', 'arlington-va': 'batch-8.md', 'lake-ridge-va': 'batch-11.md', 'mclean-va': 'batch-11.md' };
 
 export const routes: RouteEntry[] = [
   { path: '/', label: 'Home', kind: 'home', sources: ['src/pages/index.astro', 'copy/batch-1.md'] },

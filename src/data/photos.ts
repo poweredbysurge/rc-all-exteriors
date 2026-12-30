@@ -53,6 +53,18 @@ import mcSkylightAfter from '@/assets/photos/rc-montclair-skylight-finished.jpg'
 // Compass Circle is dated July 17, 2026 and Southgate Court Nov 20, 2023 in the camera data. No house numbers.
 import wbCompassTruck from '@/assets/photos/rc-woodbridge-compass-circle-new-roof-truck.jpg';
 import wbSouthgateRidge from '@/assets/photos/rc-woodbridge-southgate-court-new-ridge.jpg';
+// 2026-12-30: February 2027 pages (ADR-034). Ricardo's Lake Ridge job (June 2023),
+// his McLean TPO job (Shipman Lane, Sept 19 2026) and his Fairfax Hardie gables
+// (Nov 2026, cropped so no house number shows). Metadata stripped.
+import lrDecking from '@/assets/photos/rc-lake-ridge-roof-decking.jpg';
+import lrFinished from '@/assets/photos/rc-lake-ridge-roof-finished.jpg';
+import lrVents from '@/assets/photos/rc-lake-ridge-roof-new-vents.jpg';
+import mcCrew from '@/assets/photos/rc-mclean-shipman-lane-crew-insulation.jpg';
+import mcTrees from '@/assets/photos/rc-mclean-shipman-lane-insulation-trees.jpg';
+import mcRoll from '@/assets/photos/rc-mclean-shipman-lane-tpo-roll.jpg';
+import mcDrain from '@/assets/photos/rc-mclean-shipman-lane-tpo-finished-drain.jpg';
+import ffxHardieWrap from '@/assets/photos/rc-fairfax-hardie-gables-house-wrap.jpg';
+import ffxHardieDone from '@/assets/photos/rc-fairfax-hardie-gable-finished-trim.jpg';
 // 2026-11-12: AI illustrations for the guide bodies (ADR-023 addendum). Never an
 // RC job: captions end "(illustration)", job 'Illustration', out of the pool and
 // the gallery. Swap for Ricardo's job photos as they arrive.
@@ -75,6 +87,7 @@ import guideLandmarkAlgae from '@/assets/photos/guide-landmark-algae.webp';
 import guideGuttersCorner from '@/assets/photos/guide-gutters-corner.webp';
 import guideGuardsCleaning from '@/assets/photos/guide-guards-cleaning.webp';
 import guideInsuranceTree from '@/assets/photos/guide-insurance-tree.webp';
+import guideSidingRepair from '@/assets/photos/guide-siding-repair-panels.webp';
 
 export interface Photo {
   src: ImageMetadata;
@@ -296,6 +309,89 @@ export const photos = {
     job: 'Roof replacement',
     position: 'center 62%',
     town: 'Woodbridge',
+  },
+  lrFinished: {
+    src: lrFinished,
+    alt: 'New CertainTeed Landmark shingle roof in Weathered Wood on a Lake Ridge, Virginia townhouse, with a ridge vent and new flashing at the shared wall',
+    caption: 'New Weathered Wood roof on a Lake Ridge townhouse, June 2023',
+    job: 'Roof replacement',
+    position: 'center',
+    town: 'Lake Ridge',
+  },
+  lrDecking: {
+    src: lrDecking,
+    alt: 'Old roofing torn off down to the wood decking on a Lake Ridge, Virginia townhouse, with bundles of CertainTeed Landmark shingles stacked on the roof',
+    caption: 'Morning of the job: old roof off, Landmark shingles on the deck, Lake Ridge',
+    job: 'Roof replacement',
+    position: 'center',
+    town: 'Lake Ridge',
+    pool: false,
+    gallery: false,
+  },
+  lrVents: {
+    src: lrVents,
+    alt: 'New Weathered Wood shingles, ridge vent, attic fan and roof vents on a Lake Ridge, Virginia townhouse roof',
+    caption: 'Late afternoon, same day: new shingles, ridge vent, attic fan and roof vents',
+    job: 'Roof replacement',
+    position: 'center',
+    town: 'Lake Ridge',
+  },
+  mcCrew: {
+    src: mcCrew,
+    alt: 'Crew of four fastening gray insulation boards over new sheathing on a large flat roof in McLean',
+    caption: 'Our crew on Shipman Lane, McLean, 8:17 am, September 19, 2026',
+    job: 'Flat roof',
+    position: 'center',
+    focus: 'top',
+    town: 'McLean',
+    pool: false,
+    gallery: false,
+  },
+  mcTrees: {
+    src: mcTrees,
+    alt: 'Insulation boards going down over new wood sheathing on a flat roof with tall trees behind',
+    caption: 'Same McLean roof, 8:20 am',
+    job: 'Flat roof',
+    position: 'center',
+    town: 'McLean',
+    pool: false,
+    gallery: false,
+  },
+  mcRoll: {
+    src: mcRoll,
+    alt: 'Roll of white TPO membrane laid out across fastened insulation boards on a McLean flat roof',
+    caption: '3:07 pm, the same day: insulation fastened, a roll of white TPO laid out',
+    job: 'Flat roof',
+    position: 'center',
+    town: 'McLean',
+    pool: false,
+    gallery: false,
+  },
+  mcDrain: {
+    src: mcDrain,
+    alt: 'Finished white TPO flat roof with a roof drain strainer and a scupper at the wall',
+    caption: '5:20 pm: finished membrane, a strainer on the roof drain and a scupper at the wall',
+    job: 'Flat roof',
+    position: 'center',
+    town: 'McLean',
+  },
+  ffxHardieWrap: {
+    src: ffxHardieWrap,
+    alt: 'Townhouse gables wrapped in house wrap before new fiber cement siding goes on, brick walls below',
+    caption: 'Fairfax townhouse gables in house wrap, before the Hardie plank, November 2026',
+    job: 'Siding',
+    position: 'center',
+    town: 'Fairfax',
+    pool: false,
+    gallery: false,
+  },
+  ffxHardieDone: {
+    src: ffxHardieDone,
+    alt: 'Finished gable with new Hardie lap siding and new white trim on a brick townhouse in Fairfax',
+    caption: 'Same Fairfax townhouse: Hardie plank on the gable, new trim and soffit',
+    job: 'Siding',
+    position: 'center',
+    town: 'Fairfax',
   },
   wbSouthgateRidge: {
     src: wbSouthgateRidge,
@@ -556,6 +652,16 @@ export const photos = {
     pool: false,
     gallery: false,
   },
+  guideSidingRepair: {
+    src: guideSidingRepair,
+    alt: 'A worker replacing cracked siding panels on the wall of a house',
+    caption: 'Cracked panels being replaced, a repair and not a full replacement (illustration)',
+    job: 'Illustration',
+    position: 'center',
+    town: null,
+    pool: false,
+    gallery: false,
+  },
   guideRepairAging: {
     src: guideRepairAging,
     alt: "Aging shingles with curled edges, granule loss and moss",
@@ -688,6 +794,10 @@ export const LCP_MAP: Record<string, PhotoKey | 'text'> = {
   '/service-areas/arlington-va/': 'newVsOld1',
   // January pages (ADR-026).
   '/service-areas/woodbridge-va/': 'newVsOld2',
+  '/service-areas/lake-ridge-va/': 'lrFinished',
+  '/service-areas/mclean-va/': 'mcCrew',
+  '/guides/how-long-does-a-roof-replacement-take/': 'text',
+  '/guides/siding-replacement-cost/': 'text',
   '/roof-leak-repair/': 'chimneyFlashing',
   '/brava-cedar-shake/': 'mansardShakeYardSign',
   // Guides open on a text hero; the H1 is the LCP (ADR-018).

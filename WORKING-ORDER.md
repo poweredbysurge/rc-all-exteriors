@@ -1,5 +1,18 @@
 # Working order: RC All Exteriors
 
+## 2026-12-30: February 2027 pages preview (ADR-034). On branch `claude/february-pages-preview`, NOT merged
+
+**Done**
+- Built `/service-areas/lake-ridge-va/`, `/service-areas/mclean-va/`, `/guides/how-long-does-a-roof-replacement-take/`, `/guides/siding-replacement-cost/` with Ricardo's photos. Copy in `copy/batch-11.md` and `copy/guides-5.md`.
+- Gates: build, `check`, `check:production`, `check:layout` (51 pages x 15 widths) pass. Looked at all four at 1280 in headless Chrome.
+
+**Open**
+- Mario's OK, then merge to main (that publishes). After: request indexing for the four URLs, Page Tracker rows to Live, note HQ card ca2a77e8.
+- Check the LRPRA quotes on Lake Ridge against the PDF before merging.
+- Not built: Great Falls (needs month, work, photos from Ricardo) and Flat Roof Coating (on hold).
+
+**Resume:** `git checkout claude/february-pages-preview && npm run build && npm run check:production`, then `node scripts/serve-static.mjs 4399`.
+
 ## 2026-12-23: RooferID badge in the footer (ADR-032). Published to main (Mario asked for it Dec 23)
 
 **Done**
