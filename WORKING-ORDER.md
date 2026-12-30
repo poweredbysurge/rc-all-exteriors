@@ -401,3 +401,7 @@ node scripts/generate-og.mjs        # after a hero photo or logo change
 ### Dec 4 2026 (evening): January copy updated with Ricardo's answers
 - Done: 5 of 8 January placeholders filled (ADR-026 addendum, PLACEHOLDERS-JANUARY.md). Pages still hidden until Dec 18.
 - Waiting: leak repair job and photos, Woodbridge photos, Brava price unit, flat roof answers and photos.
+
+### Dec 30 2026: Montclair skylight job on /skylights/ (ADR-033)
+- Done on branch `claude/montclair-skylight-job`: new section with Ricardo's 3 job form photos, copy in batch-4. build, check, check:production, check:layout pass.
+- Waiting: Mario's OK to merge the PR (merge = live). After merge: request indexing for /skylights/, note HQ card 0deec4a9.

@@ -45,6 +45,10 @@ import chimneyFlashing from '@/assets/photos/rc-chimney-flashing.jpg';
 // 2026-10-30: Ricardo's Fairfax Station skylight job (ADR-021 addendum).
 import fsSkylightBefore from '@/assets/photos/rc-fairfax-station-skylight-old-deck.jpg';
 import fsSkylightAfter from '@/assets/photos/rc-fairfax-station-skylights-finished.jpg';
+// 2026-12-29: Ricardo's Montclair skylight leak repair, sent through the job form (ADR-033).
+import mcSkylightBefore from '@/assets/photos/rc-montclair-skylight-old-vent.jpg';
+import mcSkylightDuring from '@/assets/photos/rc-montclair-skylight-curb-membrane.jpg';
+import mcSkylightAfter from '@/assets/photos/rc-montclair-skylight-finished.jpg';
 // 2026-12-16: Ricardo's Woodbridge job photos (Drive Media > Woodbridge, VA, uploaded Dec 4; ADR-029).
 // Compass Circle is dated July 17, 2026 and Southgate Court Nov 20, 2023 in the camera data. No house numbers.
 import wbCompassTruck from '@/assets/photos/rc-woodbridge-compass-circle-new-roof-truck.jpg';
@@ -258,6 +262,32 @@ export const photos = {
     job: 'Roof replacement',
     position: 'center',
     town: 'Fairfax Station',
+  },
+  mcSkylightBefore: {
+    src: mcSkylightBefore,
+    alt: 'Old brown roof vent sitting right against the top of a VELUX skylight on a shingle roof, before the repair',
+    caption: 'Before: the old vent sat right against the top of the skylight',
+    job: 'Roof repair',
+    position: 'center',
+    town: 'Montclair',
+    gallery: false,
+  },
+  mcSkylightDuring: {
+    src: mcSkylightDuring,
+    alt: 'Skylight opening with its curb wrapped in white waterproof membrane and new plywood beside it, during the repair',
+    caption: 'During: new plywood, and the curb wrapped in waterproof membrane',
+    job: 'Roof repair',
+    position: 'center',
+    town: 'Montclair',
+    gallery: false,
+  },
+  mcSkylightAfter: {
+    src: mcSkylightAfter,
+    alt: 'VELUX skylight with a new flashing kit, new shingles around it and new roof vents set clear of it',
+    caption: 'After: new flashing kit, new shingles, and vents set clear of the skylight',
+    job: 'Roof repair',
+    position: 'center',
+    town: 'Montclair',
   },
   wbCompassTruck: {
     src: wbCompassTruck,

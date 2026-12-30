@@ -202,6 +202,20 @@ Services
 
 [P] Replacing your roof? That's the best time to replace an older skylight, since the flashing gets redone anyway. [LINK] roof replacement → /roof-replacement/
 
+A leak fixed in Montclair
+
+[H2] A skylight leak fixed without a new skylight
+
+[P] In December 2026 a homeowner in Montclair had a leak at a VELUX skylight. On the roof, an old vent sat right against the top of the skylight. In the attic, the plywood nearby was water-stained.
+
+[P] This was a repair, not a replacement. We lifted the skylight, took off the shingles around it, replaced the plywood above it, wrapped the curb in waterproof membrane and installed a new flashing kit. The skylight went back on, new vents went in clear of it, and we finished with GAF Timberline shingles in Weathered Wood.
+
+[IMAGE] Before, old roof vent right against the top of the skylight, Montclair
+
+[IMAGE] During, new plywood and the curb wrapped in waterproof membrane, Montclair
+
+[IMAGE] After, new flashing kit, new shingles and vents set clear of the skylight, Montclair
+
 FAQ
 
 [H2] Skylight questions
