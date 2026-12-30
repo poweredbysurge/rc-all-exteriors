@@ -404,4 +404,4 @@ node scripts/generate-og.mjs        # after a hero photo or logo change
 
 ### Dec 30 2026: Montclair skylight job on /skylights/ (ADR-033)
 - Done on branch `claude/montclair-skylight-job`: new section with Ricardo's 3 job form photos, copy in batch-4. build, check, check:production, check:layout pass.
-- Waiting: Mario's OK to merge the PR (merge = live). After merge: request indexing for /skylights/, note HQ card 0deec4a9.
+- Mario approved Dec 30. PR 3 merged, production deploy succeeded, HQ card 0deec4a9 noted. Google post from the same job goes out Sat Jan 9 (Google posts thread).

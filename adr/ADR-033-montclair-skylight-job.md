@@ -1,7 +1,7 @@
 # ADR-033: Montclair skylight leak repair on the Skylights page
 
 Date: 2026-12-30
-Status: Proposed (PR open, waiting for Mario's OK to merge)
+Status: Accepted. Mario approved Dec 30, 2026; PR 3 merged.
 
 ## Context
 
