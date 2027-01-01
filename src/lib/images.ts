@@ -19,7 +19,17 @@ interface Crop {
   ratio?: number;
   /** Sharp crop anchor keyword ('top', 'bottom', ...). Photos with people set one in photos.ts (`focus`). */
   position?: string;
+  /** Encoder quality per format. Omit for the site default. */
+  quality?: Quality;
 }
+
+type Quality = Record<'avif' | 'webp', number>;
+const QUALITY: Quality = { avif: 52, webp: 72 };
+// The phone hero sits behind a 45 percent scrim and the headline, so it can
+// be encoded harder than a photo shown on its own. It is the LCP image on
+// every hero page, and on a throttled phone its bytes are most of the LCP
+// time (ADR-034).
+const HERO_MOBILE_QUALITY: Quality = { avif: 40, webp: 60 };
 
 async function one(src: ImageMetadata, width: number, format: 'avif' | 'webp', crop: Crop) {
   const height = crop.ratio ? Math.round(width / crop.ratio) : undefined;
@@ -28,7 +38,7 @@ async function one(src: ImageMetadata, width: number, format: 'avif' | 'webp', c
     width,
     ...(height ? { height, fit: 'cover' as const, position: crop.position ?? 'center' } : {}),
     format,
-    quality: format === 'avif' ? 52 : 72,
+    quality: (crop.quality ?? QUALITY)[format],
   });
 }
 
@@ -80,7 +90,7 @@ const HERO_DESKTOP_WIDTHS = [1200, 1440, 1920];
 export async function heroSources(key: PhotoKey) {
   const photo = photos[key];
   const [mobile, desktop] = await Promise.all([
-    sourceSet(photo.src, HERO_MOBILE_WIDTHS, { ratio: 3 / 4 }),
+    sourceSet(photo.src, HERO_MOBILE_WIDTHS, { ratio: 3 / 4, quality: HERO_MOBILE_QUALITY }),
     sourceSet(photo.heroSrc ?? photo.src, HERO_DESKTOP_WIDTHS, { ratio: 16 / 9 }),
   ]);
   return { photo, mobile, desktop };

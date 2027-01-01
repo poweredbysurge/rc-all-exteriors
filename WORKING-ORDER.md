@@ -1,5 +1,22 @@
 # Working order: RC All Exteriors
 
+## 2027-01-01: 300 KB image budget and lighter phone heroes (ADR-034). On branch `task/eaf10074`, NOT merged, NOT built
+
+**Done (code only)**
+- SEO-12 on-page check: only the speed kind failed (47 homepage image files over 300 KB, LCP 2.7 to 2.8 s on Springfield, Lorton and Alexandria). Noindex and schema had no findings, so nothing changed there.
+- `scripts/fit-images.mjs` (new) runs at the end of `npm run build` and encodes any AVIF or WebP over 300 KB again until it is under 285 KB. Same file names, so the HTML does not change.
+- `scripts/check-integrity.mjs` fails on any AVIF or WebP over 300 KB.
+- `src/lib/images.ts`: phone hero files at AVIF 40 and WebP 60 (was 52 and 72). Desktop hero and body photos unchanged.
+
+**Not verified**
+- The build did not finish in this run: the check tool stopped after 347 seconds with no output (a cold build is about 25 minutes). So `fit-images`, `check` and `check:production` have not run on this change, and no page was looked at.
+- LCP was not re-measured (no browser, no Lighthouse).
+
+**Open**
+- Mario or Sam: build on the Mac, confirm `fit-images` prints its list and `check:production` passes, look at three phone heroes (home, Springfield, Lorton) at 390, then push and merge. Re-run the site-health check after the deploy for the LCP numbers.
+
+**Resume:** `npm run build && npm run check:production`, then `node scripts/serve-static.mjs 4399` and `BASE_URL=http://localhost:4399 npm run check:layout`.
+
 ## 2026-12-23: RooferID badge in the footer (ADR-032). Published to main (Mario asked for it Dec 23)
 
 **Done**

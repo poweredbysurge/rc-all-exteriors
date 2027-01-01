@@ -294,6 +294,8 @@ for (let i = 0; i < cityPages.length; i++) {
 for (const file of files) {
   const rel = '/' + relative(out, file);
   if (/\.(jpe?g|png)$/i.test(file) && !/^\/(og\/|email\/|favicon|apple-touch-icon)/.test(rel)) fail(rel, 'JPG or PNG in the output (only favicons, OG images and email logos may be)');
+  // The SEO-12 speed check: no page image over 300 KB (ADR-034). fit-images runs after the build to hold it.
+  if (/\.(webp|avif)$/i.test(file) && statSync(file).size > 300 * 1000) fail(rel, `image is ${Math.round(statSync(file).size / 1000)} KB, over the 300 KB budget (npm run fit-images)`);
 }
 for (const font of ['archivo-expanded-700-latin.woff2', 'manrope-variable-latin.woff2']) {
   if (!existsSync(join(out, 'fonts', font))) fail('/fonts/', `missing self-hosted font ${font}`);
